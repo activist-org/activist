@@ -4,33 +4,65 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from communities.organizations.factories import OrganizationFactory
-from communities.organizations.models import OrganizationSupport
+from communities.organizations.models import OrganizationSupportFromUser
 
 pytestmark = pytest.mark.django_db
 
+ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT = (
+    "/v1/communities/organization_support_from_orgs"
+)
+ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
+    "/v1/communities/organization_support_from_users"
+)
 
-def test_org_support_created_201(authenticated_client):
+
+# Note: Tests for later when organizations can support entities.
+# def test_org_support_from_org_created_201(authenticated_client):
+#     client, user = authenticated_client
+#     org = OrganizationFactory()
+
+#     response = client.post(
+#         path=f"{ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT}/{org.id}", data={}
+#     )
+
+#     assert response.status_code == status.HTTP_201_CREATED
+#     assert OrganizationSupportFromOrg.objects.filter(org=org, org_supporter=user).exists()
+
+
+def test_org_support_from_user_created_201(authenticated_client):
     client, user = authenticated_client
-    organization = OrganizationFactory()
+    org = OrganizationFactory()
 
     response = client.post(
-        path=f"/v1/communities/org_supports/{organization.id}",
-        data={"supporter_type": "user"},
+        path=f"{ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT}/{org.id}", data={}
     )
 
     assert response.status_code == status.HTTP_201_CREATED
-    assert OrganizationSupport.objects.filter(
-        organization=organization, user_supporter=user
+    assert OrganizationSupportFromUser.objects.filter(
+        org=org, user_supporter=user
     ).exists()
 
 
-def test_org_support_create_unauthorized_401():
+# Note: Tests for later when organizations can support entities.
+# def test_org_support_from_org_create_unauthorized_401():
+#     client = APIClient()
+#     org = OrganizationFactory()
+
+#     response = client.post(
+#         path=f"{ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT}/{org.id}", data={}
+#     )
+#     response_body = response.json()
+
+#     assert response.status_code == status.HTTP_401_UNAUTHORIZED
+#     assert response_body["detail"] == "Authentication credentials were not provided."
+
+
+def test_org_support_from_user_create_unauthorized_401():
     client = APIClient()
-    organization = OrganizationFactory()
+    org = OrganizationFactory()
 
     response = client.post(
-        path=f"/v1/communities/org_supports/{organization.id}",
-        data={"supporter_type": "user"},
+        path=f"{ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT}/{org.id}", data={}
     )
     response_body = response.json()
 

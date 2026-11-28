@@ -11,7 +11,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from events.factories import EventFactory
-from events.models import EventSupport
+from events.models import EventSupportFromUser
 from events.serializers import EventSerializer
 
 pytestmark = pytest.mark.django_db
@@ -44,7 +44,8 @@ def test_event_retrieve_unauthenticated_ok_200() -> None:
 def test_event_retrieve_supported_by_authenticated_user(authenticated_client) -> None:
     client, user = authenticated_client
     event = EventFactory()
-    EventSupport.objects.create(event=event, supporter_user=user)
+    # EventSupportFromOrg.objects.create(event=event, user_supporter=user)
+    EventSupportFromUser.objects.create(event=event, user_supporter=user)
 
     response = client.get(path=f"/v1/events/events/{event.id}")
     response_body = response.json()

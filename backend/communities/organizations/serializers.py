@@ -184,6 +184,36 @@ class OrganizationSupportFromOrgSerializer(
     class Meta:
         model = OrganizationSupportFromOrg
         fields = "__all__"
+        extra_kwargs = {
+            "org": {"read_only": True},
+            "org_supporter": {"read_only": True},
+            "creation_date": {"read_only": True},
+        }
+
+    def validate_org(self, value: Organization | UUID | str) -> Organization:
+        """
+        Validate that the organization exists.
+
+        Parameters
+        ----------
+        value : Organization | UUID | str
+            The value to validate: an Organization instance, UUID, or string id.
+
+        Returns
+        -------
+        Organization
+            The validated Organization instance.
+
+        Raises
+        ------
+        serializers.ValidationError
+            If the organization does not exist.
+        """
+        return validate_entity_exists(
+            manager=Organization.objects,
+            value=value,
+            not_found_message="Organization not found.",
+        )
 
 
 class OrganizationSupportFromUserSerializer(
@@ -196,6 +226,36 @@ class OrganizationSupportFromUserSerializer(
     class Meta:
         model = OrganizationSupportFromUser
         fields = "__all__"
+        extra_kwargs = {
+            "org": {"read_only": True},
+            "user_supporter": {"read_only": True},
+            "creation_date": {"read_only": True},
+        }
+
+    def validate_org(self, value: Organization | UUID | str) -> Organization:
+        """
+        Validate that the organization exists.
+
+        Parameters
+        ----------
+        value : Organization | UUID | str
+            The value to validate: an Organization instance, UUID, or string id.
+
+        Returns
+        -------
+        Organization
+            The validated Organization instance.
+
+        Raises
+        ------
+        serializers.ValidationError
+            If the organization does not exist.
+        """
+        return validate_entity_exists(
+            manager=Organization.objects,
+            value=value,
+            not_found_message="Organization not found.",
+        )
 
 
 class OrganizationSupportedOrgsSerializer(serializers.ModelSerializer["Organization"]):

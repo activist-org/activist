@@ -425,6 +425,34 @@ class EventSupportFromOrgSerializer(serializers.ModelSerializer[EventSupportFrom
     class Meta:
         model = EventSupportFromOrg
         fields = "__all__"
+        extra_kwargs = {
+            "event": {"read_only": True},
+            "org_supporter": {"read_only": True},
+            "creation_date": {"read_only": True},
+        }
+
+    def validate_event(self, value: Event | UUID | str) -> Event:
+        """
+        Validate that the event exists.
+
+        Parameters
+        ----------
+        value : Event | UUID | str
+            The value to validate: an Event instance, UUID, or string id.
+
+        Returns
+        -------
+        Event
+            The validated Event instance.
+
+        Raises
+        ------
+        serializers.ValidationError
+            If the event does not exist.
+        """
+        return validate_entity_exists(
+            manager=Event.objects, value=value, not_found_message="Event not found."
+        )
 
 
 class EventSupportFromUserSerializer(serializers.ModelSerializer[EventSupportFromUser]):
@@ -435,6 +463,34 @@ class EventSupportFromUserSerializer(serializers.ModelSerializer[EventSupportFro
     class Meta:
         model = EventSupportFromUser
         fields = "__all__"
+        extra_kwargs = {
+            "event": {"read_only": True},
+            "user_supporter": {"read_only": True},
+            "creation_date": {"read_only": True},
+        }
+
+    def validate_event(self, value: Event | UUID | str) -> Event:
+        """
+        Validate that the event exists.
+
+        Parameters
+        ----------
+        value : Event | UUID | str
+            The value to validate: an Event instance, UUID, or string id.
+
+        Returns
+        -------
+        Event
+            The validated Event instance.
+
+        Raises
+        ------
+        serializers.ValidationError
+            If the event does not exist.
+        """
+        return validate_entity_exists(
+            manager=Event.objects, value=value, not_found_message="Event not found."
+        )
 
 
 # MARK: Event

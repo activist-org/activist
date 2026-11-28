@@ -7,7 +7,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from communities.organizations.factories import OrganizationFactory
-from communities.organizations.models import OrganizationSupport
+from communities.organizations.models import OrganizationSupportFromUser
 
 pytestmark = pytest.mark.django_db
 
@@ -40,7 +40,8 @@ def test_org_retrieve_unauthenticated_ok_200() -> None:
 def test_org_retrieve_supported_by_authenticated_user(authenticated_client) -> None:
     client, user = authenticated_client
     org = OrganizationFactory()
-    OrganizationSupport.objects.create(organization=org, user_supporter=user)
+    # OrganizationSupportFromOrg.objects.create(org=org, user_supporter=user)
+    OrganizationSupportFromUser.objects.create(org=org, user_supporter=user)
 
     response = client.get(path=f"/v1/communities/organizations/{org.id}")
     response_body = response.json()

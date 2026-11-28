@@ -5,29 +5,62 @@ import pytest
 from rest_framework import status
 
 from communities.organizations.factories import OrganizationFactory
-from communities.organizations.models import OrganizationSupport
+from communities.organizations.models import OrganizationSupportFromUser
 
 pytestmark = pytest.mark.django_db
 
+ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT = (
+    "/v1/communities/organization_support_from_orgs"
+)
+ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
+    "/v1/communities/organization_support_from_users"
+)
 
-def test_org_support_delete_no_content_204(authenticated_client):
+
+# Note: Tests for later when organizations can support entities.
+# def test_org_support_from_org_delete_no_content_204(authenticated_client):
+#     client, user = authenticated_client
+#     org = OrganizationFactory()
+#     support = OrganizationSupportFromOrg.objects.create(org=org, org_supporter=user)
+
+#     response = client.delete(path=f"{ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT}/{org.id}")
+
+#     assert response.status_code == status.HTTP_204_NO_CONTENT
+#     assert not OrganizationSupportFromOrg.objects.filter(id=support.id).exists()
+
+
+def test_org_support_from_user_delete_no_content_204(authenticated_client):
     client, user = authenticated_client
-    organization = OrganizationFactory()
-    support = OrganizationSupport.objects.create(
-        organization=organization, user_supporter=user
-    )
+    org = OrganizationFactory()
+    support = OrganizationSupportFromUser.objects.create(org=org, user_supporter=user)
 
-    response = client.delete(path=f"/v1/communities/org_supports/{organization.id}")
+    response = client.delete(path=f"{ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT}/{org.id}")
 
     assert response.status_code == status.HTTP_204_NO_CONTENT
-    assert not OrganizationSupport.objects.filter(id=support.id).exists()
+    assert not OrganizationSupportFromUser.objects.filter(id=support.id).exists()
 
 
-def test_org_support_delete_not_found_404(authenticated_client):
+# Note: Tests for later when organizations can support entities.
+# def test_org_support_from_org_delete_not_found_404(authenticated_client):
+#     client, user = authenticated_client
+
+#     response = client.delete(path=f"{ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT}/{uuid4()}")
+#     response_body = response.json()
+
+#     assert response.status_code == status.HTTP_404_NOT_FOUND
+#     assert response_body["detail"] == "OrganizationSupport for org from organization does not exist for the delete action."
+
+
+def test_org_support_from_user_delete_not_found_404(authenticated_client):
     client, user = authenticated_client
 
-    response = client.delete(path=f"/v1/communities/org_supports/{uuid4()}")
+    response = client.delete(
+        path=f"{ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT}/{uuid4()}"
+    )
     response_body = response.json()
 
     assert response.status_code == status.HTTP_404_NOT_FOUND
-    assert response_body["detail"] == "Support for this organization not found."
+    assert (
+        response_body["detail"]
+        == "OrganizationSupport for organization from user does not exist for the delete action."
+    )
