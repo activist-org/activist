@@ -12,7 +12,7 @@ EVENT_SUPPORT_FROM_ORG_ENDPOINT = "/v1/events/event_support_from_orgs"
 EVENT_SUPPORT_FROM_USER_ENDPOINT = "/v1/events/event_support_from_users"
 
 # Note: Tests for later when organizations can support entities.
-# def test_event_support_from_org_list_ok_200(authenticated_client):
+# def test_event_support_list_from_org_ok_200(authenticated_client):
 #     client, user = authenticated_client
 #     event = EventFactory()
 #     support = EventSupportFromOrg.objects.create(event=event, org_supporter=user)
@@ -29,7 +29,7 @@ EVENT_SUPPORT_FROM_USER_ENDPOINT = "/v1/events/event_support_from_users"
 #     assert results["orgSupporter"] == str(user.id)
 
 
-def test_event_support_from_user_list_ok_200(authenticated_client):
+def test_event_support_list_from_user_ok_200(authenticated_client):
     client, user = authenticated_client
     event = EventFactory()
     support = EventSupportFromUser.objects.create(event=event, user_supporter=user)
@@ -47,7 +47,7 @@ def test_event_support_from_user_list_ok_200(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_event_support_from_org_list_empty_ok_200(authenticated_client):
+# def test_event_support_list_from_org_empty_ok_200(authenticated_client):
 #     client, user = authenticated_client
 
 #     response = client.get(path=EVENT_SUPPORT_FROM_ORG_ENDPOINT)
@@ -58,7 +58,7 @@ def test_event_support_from_user_list_ok_200(authenticated_client):
 #     assert response_body["results"] == []
 
 
-def test_event_support_from_user_list_empty_ok_200(authenticated_client):
+def test_event_support_list_from_user_empty_ok_200(authenticated_client):
     client, user = authenticated_client
 
     response = client.get(path=EVENT_SUPPORT_FROM_USER_ENDPOINT)
@@ -70,7 +70,7 @@ def test_event_support_from_user_list_empty_ok_200(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_event_support_from_org_list_unauthenticated_ok_200():
+# def test_event_support_list_from_org_unauthenticated_ok_200():
 #     client = APIClient()
 
 #     response = client.get(path=EVENT_SUPPORT_FROM_ORG_ENDPOINT)
@@ -81,7 +81,7 @@ def test_event_support_from_user_list_empty_ok_200(authenticated_client):
 #     assert response_body["results"] == []
 
 
-def test_event_support_from_user_list_unauthenticated_unauthorized_401():
+def test_event_support_list_from_user_unauthenticated_unauthorized_401():
     client = APIClient()
     response = client.get(path=EVENT_SUPPORT_FROM_USER_ENDPOINT)
 

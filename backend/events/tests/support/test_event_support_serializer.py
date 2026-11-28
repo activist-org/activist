@@ -13,7 +13,7 @@ from events.serializers import (
 pytestmark = pytest.mark.django_db
 
 
-def test_event_support_from_org_serializer_fields_are_read_only():
+def test_event_support_serializer_from_org_fields_are_read_only():
     serializer = EventSupportFromOrgSerializer()
 
     assert serializer.fields["event"].read_only is True
@@ -21,7 +21,7 @@ def test_event_support_from_org_serializer_fields_are_read_only():
     assert serializer.fields["creation_date"].read_only is True
 
 
-def test_event_support_from_user_serializer_fields_are_read_only():
+def test_event_support_serializer_from_user_fields_are_read_only():
     serializer = EventSupportFromUserSerializer()
 
     assert serializer.fields["event"].read_only is True
@@ -29,7 +29,7 @@ def test_event_support_from_user_serializer_fields_are_read_only():
     assert serializer.fields["creation_date"].read_only is True
 
 
-def test_event_support_from_org_serializer_validate_event_returns_existing_event():
+def test_event_support_serializer_from_org_validate_event_returns_existing_event():
     event = EventFactory()
     serializer = EventSupportFromOrgSerializer()
 
@@ -37,7 +37,7 @@ def test_event_support_from_org_serializer_validate_event_returns_existing_event
     assert serializer.validate_event(event) == event
 
 
-def test_event_support_from_user_serializer_validate_event_returns_existing_event():
+def test_event_support_serializer_from_user_validate_event_returns_existing_event():
     event = EventFactory()
     serializer = EventSupportFromUserSerializer()
 
@@ -45,14 +45,14 @@ def test_event_support_from_user_serializer_validate_event_returns_existing_even
     assert serializer.validate_event(event) == event
 
 
-def test_event_support_from_org_serializer_validate_event_rejects_missing_event():
+def test_event_support_serializer_from_org_validate_event_rejects_missing_event():
     serializer = EventSupportFromOrgSerializer()
 
     with pytest.raises(serializers.ValidationError, match="Event not found."):
         serializer.validate_event("00000000-0000-0000-0000-000000000000")
 
 
-def test_event_support_from_user_serializer_validate_event_rejects_missing_event():
+def test_event_support_serializer_from_user_validate_event_rejects_missing_event():
     serializer = EventSupportFromUserSerializer()
 
     with pytest.raises(serializers.ValidationError, match="Event not found."):
@@ -60,7 +60,7 @@ def test_event_support_from_user_serializer_validate_event_rejects_missing_event
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_event_support_from_org_serializer_create():
+# def test_event_support_serializer_from_org_create():
 #     event = EventFactory()
 #     user = UserFactory()
 
@@ -73,7 +73,7 @@ def test_event_support_from_user_serializer_validate_event_rejects_missing_event
 #     assert EventSupportFromOrg.objects.filter(id=support.id).exists()
 
 
-def test_event_support_from_user_serializer_create():
+def test_event_support_serializer_from_user_create():
     event = EventFactory()
     user = UserFactory()
 

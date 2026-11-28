@@ -17,7 +17,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_created_201(authenticated_client):
+# def test_org_support_create_from_org_created_201(authenticated_client):
 #     client, user = authenticated_client
 #     org = OrganizationFactory()
 
@@ -29,7 +29,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 #     assert OrganizationSupportFromOrg.objects.filter(org=org, org_supporter=user).exists()
 
 
-def test_org_support_from_user_created_201(authenticated_client):
+def test_org_support_create_from_user_created_201(authenticated_client):
     client, user = authenticated_client
     org = OrganizationFactory()
 
@@ -44,7 +44,7 @@ def test_org_support_from_user_created_201(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_create_unauthorized_401():
+# def test_org_support_create_from_org_unauthorized_401():
 #     client = APIClient()
 #     org = OrganizationFactory()
 
@@ -57,7 +57,7 @@ def test_org_support_from_user_created_201(authenticated_client):
 #     assert response_body["detail"] == "Authentication credentials were not provided."
 
 
-def test_org_support_from_user_create_unauthorized_401():
+def test_org_support_create_from_user_unauthorized_401():
     client = APIClient()
     org = OrganizationFactory()
 

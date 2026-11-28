@@ -13,7 +13,7 @@ from communities.organizations.serializers import (
 pytestmark = pytest.mark.django_db
 
 
-def test_org_support_from_org_serializer_fields_are_read_only():
+def test_org_support_serializer_from_org_fields_are_read_only():
     serializer = OrganizationSupportFromOrgSerializer()
 
     assert serializer.fields["org"].read_only is True
@@ -21,7 +21,7 @@ def test_org_support_from_org_serializer_fields_are_read_only():
     assert serializer.fields["creation_date"].read_only is True
 
 
-def test_org_support_from_user_serializer_fields_are_read_only():
+def test_org_support_serializer_from_user_fields_are_read_only():
     serializer = OrganizationSupportFromUserSerializer()
 
     assert serializer.fields["org"].read_only is True
@@ -29,7 +29,7 @@ def test_org_support_from_user_serializer_fields_are_read_only():
     assert serializer.fields["creation_date"].read_only is True
 
 
-def test_org_support_from_org_serializer_validate_org_returns_existing_org():
+def test_org_support_serializer_from_org_validate_org_returns_existing_org():
     org = OrganizationFactory()
     serializer = OrganizationSupportFromOrgSerializer()
 
@@ -37,7 +37,7 @@ def test_org_support_from_org_serializer_validate_org_returns_existing_org():
     assert serializer.validate_org(org) == org
 
 
-def test_org_support_from_user_serializer_validate_org_returns_existing_org():
+def test_org_support_serializer_from_user_validate_org_returns_existing_org():
     org = OrganizationFactory()
     serializer = OrganizationSupportFromUserSerializer()
 
@@ -45,14 +45,14 @@ def test_org_support_from_user_serializer_validate_org_returns_existing_org():
     assert serializer.validate_org(org) == org
 
 
-def test_org_support_from_org_serializer_validate_org_rejects_missing_org():
+def test_org_support_serializer_from_org_validate_org_rejects_missing_org():
     serializer = OrganizationSupportFromOrgSerializer()
 
     with pytest.raises(serializers.ValidationError, match="Organization not found."):
         serializer.validate_org("00000000-0000-0000-0000-000000000000")
 
 
-def test_org_support_from_user_serializer_validate_org_rejects_missing_org():
+def test_org_support_serializer_from_user_validate_org_rejects_missing_org():
     serializer = OrganizationSupportFromUserSerializer()
 
     with pytest.raises(serializers.ValidationError, match="Organization not found."):
@@ -60,7 +60,7 @@ def test_org_support_from_user_serializer_validate_org_rejects_missing_org():
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_serializer_create():
+# def test_org_support_serializer_from_org_create():
 #     org = OrganizationFactory()
 #     user = UserFactory()
 
@@ -73,7 +73,7 @@ def test_org_support_from_user_serializer_validate_org_rejects_missing_org():
 #     assert OrganizationSupportFromOrg.objects.filter(id=support.id).exists()
 
 
-def test_org_support_from_user_serializer_create():
+def test_org_support_serializer_from_user_create():
     org = OrganizationFactory()
     user = UserFactory()
 

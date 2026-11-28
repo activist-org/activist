@@ -18,7 +18,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_delete_no_content_204(authenticated_client):
+# def test_org_support_delete_from_org_no_content_204(authenticated_client):
 #     client, user = authenticated_client
 #     org = OrganizationFactory()
 #     support = OrganizationSupportFromOrg.objects.create(org=org, org_supporter=user)
@@ -29,7 +29,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 #     assert not OrganizationSupportFromOrg.objects.filter(id=support.id).exists()
 
 
-def test_org_support_from_user_delete_no_content_204(authenticated_client):
+def test_org_support_delete_from_user_no_content_204(authenticated_client):
     client, user = authenticated_client
     org = OrganizationFactory()
     support = OrganizationSupportFromUser.objects.create(org=org, user_supporter=user)
@@ -41,7 +41,7 @@ def test_org_support_from_user_delete_no_content_204(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_delete_not_found_404(authenticated_client):
+# def test_org_support_delete_from_org_not_found_404(authenticated_client):
 #     client, user = authenticated_client
 
 #     response = client.delete(path=f"{ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT}/{uuid4()}")
@@ -51,7 +51,7 @@ def test_org_support_from_user_delete_no_content_204(authenticated_client):
 #     assert response_body["detail"] == "OrganizationSupport for org from organization does not exist for the delete action."
 
 
-def test_org_support_from_user_delete_not_found_404(authenticated_client):
+def test_org_support_delete_from_user_not_found_404(authenticated_client):
     client, user = authenticated_client
 
     response = client.delete(

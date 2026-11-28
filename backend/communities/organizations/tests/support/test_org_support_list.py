@@ -16,7 +16,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 )
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_list_ok_200(authenticated_client):
+# def test_org_support_list_from_org_ok_200(authenticated_client):
 #     client, user = authenticated_client
 #     org = OrganizationFactory()
 #     support = OrganizationSupportFromOrg.objects.create(org=org, org_supporter=user)
@@ -33,7 +33,7 @@ ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT = (
 #     assert results["orgSupporter"] == str(user.id)
 
 
-def test_org_support_from_user_list_ok_200(authenticated_client):
+def test_org_support_list_from_user_ok_200(authenticated_client):
     client, user = authenticated_client
     org = OrganizationFactory()
     support = OrganizationSupportFromUser.objects.create(org=org, user_supporter=user)
@@ -51,7 +51,7 @@ def test_org_support_from_user_list_ok_200(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_list_empty_ok_200(authenticated_client):
+# def test_org_support_list_from_org_empty_ok_200(authenticated_client):
 #     client, user = authenticated_client
 
 #     response = client.get(path=ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT)
@@ -62,7 +62,7 @@ def test_org_support_from_user_list_ok_200(authenticated_client):
 #     assert response_body["results"] == []
 
 
-def test_org_support_from_user_list_empty_ok_200(authenticated_client):
+def test_org_support_list_from_user_empty_ok_200(authenticated_client):
     client, user = authenticated_client
 
     response = client.get(path=ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT)
@@ -74,18 +74,14 @@ def test_org_support_from_user_list_empty_ok_200(authenticated_client):
 
 
 # Note: Tests for later when organizations can support entities.
-# def test_org_support_from_org_list_unauthenticated_ok_200():
+# def test_org_support_list_from_org_unauthenticated_unauthorized_401():
 #     client = APIClient()
-
 #     response = client.get(path=ORGANIZATION_SUPPORT_FROM_ORG_ENDPOINT)
-#     response_body = response.json()
 
-#     assert response.status_code == status.HTTP_200_OK
-#     # assert response_body["count"] == 0  # Note: For pagination later
-#     assert response_body["results"] == []
+#     assert response.status_code == status.HTTP_401_UNAUTHORIZED
 
 
-def test_org_support_from_user_list_unauthenticated_unauthorized_401():
+def test_org_support_list_from_user_unauthenticated_unauthorized_401():
     client = APIClient()
     response = client.get(path=ORGANIZATION_SUPPORT_FROM_USER_ENDPOINT)
 
