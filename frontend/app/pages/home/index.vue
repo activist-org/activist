@@ -29,7 +29,7 @@
         v-if="isOrganizationsNeedsToLoadMore"
         @click="loadMoreOrganizations = true"
         :aria-label="
-          t('i18n.pages.home.index.load_more_aria_label_organizations')
+          t('i18n.pages.home.index.load_more_organizations_aria_label')
         "
         class="mt-1 font-semibold text-link-text focus-brand"
       >
@@ -47,7 +47,7 @@
       <button
         v-if="isEventsNeedsToLoadMore"
         @click="loadMoreEvents = true"
-        :aria-label="t('i18n.pages.home.index.load_more_aria_label_events')"
+        :aria-label="t('i18n.pages.home.index.load_more_events_aria_label')"
         class="mt-1 font-semibold text-link-text focus-brand"
       >
         {{ t("i18n.pages.home.index.load_more") }}
