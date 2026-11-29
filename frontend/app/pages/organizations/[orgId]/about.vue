@@ -113,6 +113,7 @@ const isOrganizationSupportedByUser = computed(() => {
 const { t } = useI18n();
 
 // MARK: Support Event Functions
+
 const createSupportEvent = () => {
   createSupport();
 };
