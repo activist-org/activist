@@ -115,6 +115,7 @@ const { downloadEventCalendar } = useDownloadEventCalendar();
 const { t } = useI18n();
 
 // MARK: Support Event Functions
+
 const createSupport = () => {
   createSupportEvent();
 };
@@ -127,12 +128,15 @@ const handleSupport = () => {
 };
 
 // MARK: Text Expansion Functions
+
 const textExpanded = ref(false);
 const expandReduceText = () => {
   textExpanded.value = !textExpanded.value;
 };
 
 const windowWidth = ref(window.innerWidth);
+
+// MARK: Share Button Functions
 
 const shareButtonLabel = ref("");
 
@@ -145,7 +149,6 @@ function updateShareBtnLabel() {
   }
 }
 
-// MARK: Share Button Functions
 const downloadCalendarEntry = () => downloadEventCalendar(eventId);
 
 onMounted(() => {
