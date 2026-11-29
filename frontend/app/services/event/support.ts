@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // MARK: List
+
 export async function listEventSupports(): Promise<Support[]> {
   try {
-    const response = await get(`/events/event_supports`);
+    const response = await get(`/events/event_support_from_users`);
     return response.data;
   } catch (e) {
     const err = errorHandler(e);
     throw err;
   }
 }
+
 // MARK: Create
 
 export async function createEventUserSupport(
