@@ -12,13 +12,13 @@ import { setupMutationMocks } from "../setup";
 // MARK: Hoisted Mocks
 
 const {
-  createEventSupport,
-  deleteEventSupport,
+  createEventUserSupport,
+  deleteEventUserSupport,
   invalidateEventCache,
   invalidateUserCache,
 } = vi.hoisted(() => ({
-  createEventSupport: vi.fn(),
-  deleteEventSupport: vi.fn(),
+  createEventUserSupport: vi.fn(),
+  deleteEventUserSupport: vi.fn(),
   invalidateEventCache: vi.fn(),
   invalidateUserCache: vi.fn(),
 }));
@@ -26,8 +26,10 @@ const {
 // MARK: Module Mocks
 
 vi.mock("../../../../app/services/event/support", () => ({
-  createEventSupport: (...args: unknown[]) => createEventSupport(...args),
-  deleteEventSupport: (...args: unknown[]) => deleteEventSupport(...args),
+  createEventUserSupport: (...args: unknown[]) =>
+    createEventUserSupport(...args),
+  deleteEventUserSupport: (...args: unknown[]) =>
+    deleteEventUserSupport(...args),
 }));
 
 vi.mock("../../../../app/composables/cache/useEventCache", () => ({
@@ -49,8 +51,8 @@ describe("useEventSupportMutations", () => {
   beforeEach(() => {
     eventId.value = "event-123";
     setupMutationMocks([
-      createEventSupport,
-      deleteEventSupport,
+      createEventUserSupport,
+      deleteEventUserSupport,
       invalidateEventCache,
       invalidateUserCache,
     ]);
@@ -62,7 +64,7 @@ describe("useEventSupportMutations", () => {
 
       await createSupport();
 
-      expect(createEventSupport).toHaveBeenCalledWith("event-123");
+      expect(createEventUserSupport).toHaveBeenCalledWith("event-123");
     });
 
     it("invalidates the event and user cache on success", async () => {
@@ -80,7 +82,7 @@ describe("useEventSupportMutations", () => {
 
       await createSupport();
 
-      expect(createEventSupport).not.toHaveBeenCalled();
+      expect(createEventUserSupport).not.toHaveBeenCalled();
     });
 
     it("optimistically increments the supporter count before the request settles", async () => {
@@ -106,7 +108,7 @@ describe("useEventSupportMutations", () => {
     });
 
     it("rolls back the query cache and does not invalidate when the request fails", async () => {
-      createEventSupport.mockRejectedValue(new Error("Create failed"));
+      createEventUserSupport.mockRejectedValue(new Error("Create failed"));
       const queryCache = globalThis.useQueryCacheMock();
       const previousEvent = {
         id: "event-123",
@@ -132,7 +134,7 @@ describe("useEventSupportMutations", () => {
 
       await deleteSupport();
 
-      expect(deleteEventSupport).toHaveBeenCalledWith("event-123");
+      expect(deleteEventUserSupport).toHaveBeenCalledWith("event-123");
     });
 
     it("invalidates the event and user cache on success", async () => {
@@ -150,7 +152,7 @@ describe("useEventSupportMutations", () => {
 
       await deleteSupport();
 
-      expect(deleteEventSupport).not.toHaveBeenCalled();
+      expect(deleteEventUserSupport).not.toHaveBeenCalled();
     });
 
     it("optimistically decrements the supporter count before the request settles", async () => {
@@ -176,7 +178,7 @@ describe("useEventSupportMutations", () => {
     });
 
     it("rolls back the query cache and does not invalidate when the request fails", async () => {
-      deleteEventSupport.mockRejectedValue(new Error("Delete failed"));
+      deleteEventUserSupport.mockRejectedValue(new Error("Delete failed"));
       const queryCache = globalThis.useQueryCacheMock();
       const previousEvent = {
         id: "event-123",

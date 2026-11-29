@@ -12,13 +12,13 @@ import { setupMutationMocks } from "../setup";
 // MARK: Hoisted Mocks
 
 const {
-  createOrganizationSupport,
-  deleteOrganizationSupport,
+  createOrganizationUserSupport,
+  deleteOrganizationUserSupport,
   invalidateOrganizationCache,
   invalidateUserCache,
 } = vi.hoisted(() => ({
-  createOrganizationSupport: vi.fn(),
-  deleteOrganizationSupport: vi.fn(),
+  createOrganizationUserSupport: vi.fn(),
+  deleteOrganizationUserSupport: vi.fn(),
   invalidateOrganizationCache: vi.fn(),
   invalidateUserCache: vi.fn(),
 }));
@@ -26,10 +26,10 @@ const {
 // MARK: Module Mocks
 
 vi.mock("../../../../app/services/communities/organization/support", () => ({
-  createOrganizationSupport: (...args: unknown[]) =>
-    createOrganizationSupport(...args),
-  deleteOrganizationSupport: (...args: unknown[]) =>
-    deleteOrganizationSupport(...args),
+  createOrganizationUserSupport: (...args: unknown[]) =>
+    createOrganizationUserSupport(...args),
+  deleteOrganizationUserSupport: (...args: unknown[]) =>
+    deleteOrganizationUserSupport(...args),
 }));
 
 vi.mock("../../../../app/composables/cache/useOrganizationCache", () => ({
@@ -51,8 +51,8 @@ describe("useOrganizationSupportMutations", () => {
   beforeEach(() => {
     orgId.value = "org-123";
     setupMutationMocks([
-      createOrganizationSupport,
-      deleteOrganizationSupport,
+      createOrganizationUserSupport,
+      deleteOrganizationUserSupport,
       invalidateOrganizationCache,
       invalidateUserCache,
     ]);
@@ -62,15 +62,15 @@ describe("useOrganizationSupportMutations", () => {
     it("calls createOrganizationSupport with orgId and supporterType on success", async () => {
       const { createSupport } = useOrganizationSupportMutations(orgId);
 
-      await createSupport("user");
+      await createSupport();
 
-      expect(createOrganizationSupport).toHaveBeenCalledWith("org-123", "user");
+      expect(createOrganizationUserSupport).toHaveBeenCalledWith("org-123");
     });
 
     it("invalidates the organization and user cache on success", async () => {
       const { createSupport } = useOrganizationSupportMutations(orgId);
 
-      await createSupport("user");
+      await createSupport();
 
       expect(invalidateOrganizationCache).toHaveBeenCalledWith("org-123");
       expect(invalidateUserCache).toHaveBeenCalled();
@@ -80,56 +80,41 @@ describe("useOrganizationSupportMutations", () => {
       orgId.value = "";
       const { createSupport } = useOrganizationSupportMutations(orgId);
 
-      await createSupport("user");
+      await createSupport();
 
-      expect(createOrganizationSupport).not.toHaveBeenCalled();
+      expect(createOrganizationUserSupport).not.toHaveBeenCalled();
     });
 
     it("optimistically increments the user supporter count before the request settles", async () => {
       const queryCache = globalThis.useQueryCacheMock();
       const previousOrg = {
         id: "org-123",
-        supporterUserCount: 1,
+        supporterCount: 1,
         isSupportedByUser: false,
       };
       queryCache.getQueryData.mockReturnValueOnce(previousOrg);
       const { createSupport } = useOrganizationSupportMutations(orgId);
 
-      await createSupport("user");
+      await createSupport();
 
       expect(queryCache.setQueryData).toHaveBeenCalledWith(
         ["organization", "org-123"],
         {
           ...previousOrg,
-          supporterUserCount: 2,
+          supporterCount: 2,
           isSupportedByUser: true,
         }
       );
     });
 
-    it("optimistically increments the org supporter count before the request settles", async () => {
-      const queryCache = globalThis.useQueryCacheMock();
-      const previousOrg = { id: "org-123", supporterOrgCount: 1 };
-      queryCache.getQueryData.mockReturnValueOnce(previousOrg);
-      const { createSupport } = useOrganizationSupportMutations(orgId);
-
-      await createSupport("org");
-
-      expect(queryCache.setQueryData).toHaveBeenCalledWith(
-        ["organization", "org-123"],
-        {
-          ...previousOrg,
-          supporterOrgCount: 2,
-        }
-      );
-    });
-
     it("rolls back the query cache and does not invalidate when the request fails", async () => {
-      createOrganizationSupport.mockRejectedValue(new Error("Create failed"));
+      createOrganizationUserSupport.mockRejectedValue(
+        new Error("Create failed")
+      );
       const queryCache = globalThis.useQueryCacheMock();
       const previousOrg = {
         id: "org-123",
-        supporterUserCount: 1,
+        supporterCount: 1,
         isSupportedByUser: false,
       };
       queryCache.getQueryData.mockReturnValueOnce(previousOrg);
@@ -149,15 +134,15 @@ describe("useOrganizationSupportMutations", () => {
     it("calls deleteOrganizationSupport with orgId on success", async () => {
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
-      await deleteSupport("user");
+      await deleteSupport();
 
-      expect(deleteOrganizationSupport).toHaveBeenCalledWith("org-123");
+      expect(deleteOrganizationUserSupport).toHaveBeenCalledWith("org-123");
     });
 
     it("invalidates the organization and user cache on success", async () => {
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
-      await deleteSupport("user");
+      await deleteSupport();
 
       expect(invalidateOrganizationCache).toHaveBeenCalledWith("org-123");
       expect(invalidateUserCache).toHaveBeenCalled();
@@ -167,62 +152,46 @@ describe("useOrganizationSupportMutations", () => {
       orgId.value = "";
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
-      await deleteSupport("user");
+      await deleteSupport();
 
-      expect(deleteOrganizationSupport).not.toHaveBeenCalled();
+      expect(deleteOrganizationUserSupport).not.toHaveBeenCalled();
     });
 
     it("optimistically decrements the user supporter count before the request settles", async () => {
       const queryCache = globalThis.useQueryCacheMock();
       const previousOrg = {
         id: "org-123",
-        supporterUserCount: 2,
+        supporterCount: 2,
         isSupportedByUser: true,
       };
       queryCache.getQueryData.mockReturnValueOnce(previousOrg);
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
-      await deleteSupport("user");
+      await deleteSupport();
 
       expect(queryCache.setQueryData).toHaveBeenCalledWith(
         ["organization", "org-123"],
         {
           ...previousOrg,
-          supporterUserCount: 1,
-        }
-      );
-    });
-
-    it("optimistically decrements the org supporter count before the request settles", async () => {
-      const queryCache = globalThis.useQueryCacheMock();
-      const previousOrg = { id: "org-123", supporterOrgCount: 2 };
-      queryCache.getQueryData.mockReturnValueOnce(previousOrg);
-      const { deleteSupport } = useOrganizationSupportMutations(orgId);
-
-      await deleteSupport("org");
-
-      expect(queryCache.setQueryData).toHaveBeenCalledWith(
-        ["organization", "org-123"],
-        {
-          ...previousOrg,
-          supporterOrgCount: 1,
-          isSupportedByUser: false,
+          supporterCount: 1,
         }
       );
     });
 
     it("rolls back the query cache and does not invalidate when the request fails", async () => {
-      deleteOrganizationSupport.mockRejectedValue(new Error("Delete failed"));
+      deleteOrganizationUserSupport.mockRejectedValue(
+        new Error("Delete failed")
+      );
       const queryCache = globalThis.useQueryCacheMock();
       const previousOrg = {
         id: "org-123",
-        supporterUserCount: 2,
+        supporterCount: 2,
         isSupportedByUser: true,
       };
       queryCache.getQueryData.mockReturnValueOnce(previousOrg);
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
-      await deleteSupport("user").catch(() => {});
+      await deleteSupport().catch(() => {});
 
       expect(queryCache.setQueryData).toHaveBeenLastCalledWith(
         ["organization", "org-123"],

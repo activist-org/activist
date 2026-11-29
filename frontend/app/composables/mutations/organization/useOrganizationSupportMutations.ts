@@ -23,6 +23,8 @@ export function useOrganizationSupportMutations(
         if (previousOrganization) {
           previousOrganization.supporterCount =
             (previousOrganization.supporterCount ?? 0) + 1;
+          previousOrganization.isSupportedByUser = true;
+
           queryCache.setQueryData(key, {
             ...previousOrganization,
           });
