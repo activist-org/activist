@@ -22,7 +22,9 @@
       </h2>
       <OrganizationsList
         v-if="organizations?.length"
-        :organizations="organizations"
+        :organizations="
+          loadMoreOrganizations ? organizations : organizations.slice(0, 6)
+        "
         type="grid"
       />
       <button
@@ -31,7 +33,7 @@
         :aria-label="
           t('i18n.pages.home.index.load_more_organizations_aria_label')
         "
-        class="mt-1 font-semibold text-link-text focus-brand"
+        class="mt-1 cursor-pointer font-semibold text-link-text focus-brand"
       >
         {{ t("i18n.pages.home.index.load_more") }}
       </button>
@@ -48,7 +50,7 @@
         v-if="isEventsNeedsToLoadMore"
         @click="loadMoreEvents = true"
         :aria-label="t('i18n.pages.home.index.load_more_events_aria_label')"
-        class="mt-1 font-semibold text-link-text focus-brand"
+        class="mt-1 cursor-pointer font-semibold text-link-text focus-brand"
       >
         {{ t("i18n.pages.home.index.load_more") }}
       </button>
