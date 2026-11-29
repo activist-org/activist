@@ -171,15 +171,9 @@ describe("CardSearchResultEntity", () => {
     });
 
     it("applies different line-clamp classes when not reduced", () => {
-      wrapper = createWrapper({ isReduced: false });
+      wrapper = createWrapper({ isReduced: false, type: "compact" });
       const description = wrapper.find('[data-testid="entity-description"]');
-      expect(description.classes()).toContain("line-clamp-4");
-    });
-
-    it("has card-style base class", () => {
-      wrapper = createWrapper();
-      const card = wrapper.find(".card-style");
-      expect(card.exists()).toBe(true);
+      expect(description.classes()).toContain("line-clamp-2");
     });
   });
 

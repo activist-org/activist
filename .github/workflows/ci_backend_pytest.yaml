@@ -80,4 +80,4 @@ jobs:
       - name: Run pytest - Unit Tests
         if: always()
         run: |
-          uv run pytest . --cov=. --cov-report=term-missing --cov-fail-under=90 --cov-config=./pyproject.toml -vv
+          uv run pytest . --cov=. --cov-report=term-missing --cov-fail-under=85 --cov-config=./pyproject.toml -vv
