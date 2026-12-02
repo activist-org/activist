@@ -39,7 +39,7 @@ const colorMode = useColorMode();
 const isDark = computed(() => colorMode.value === "dark");
 const paletteData = computed(() =>
   commandPaletteData.filter(
-    (command) => command.id != 7 || isUserSignedIn.value
+    (command) => command.path != "home" || isUserSignedIn.value
   )
 );
 
