@@ -120,7 +120,7 @@
   "i18n.components.card_discussion_input.write_aria_label": "Wechseln Sie zum Schreiben in das Textfeld",
   "i18n.components.card_donate.cancel_edit_donation_info_alt_text": "Bearbeitung der Spendeninformationen abbrechen.",
   "i18n.components.card_donate.donate": "Spenden",
-  "i18n.components.card_donate.edit_donation_info_alt_text": "Spendeninformationen bearbeiten",
+  "i18n.components.card_donate.edit_donation_info_alt_text": "Spendeninformationen bearbeiten.",
   "i18n.components.card_donate.go_to_donation_page_aria_label": "Gehen Sie zur Spendenseite der Organisation",
   "i18n.components.card_donate.template_text": "Vielen Dank für Ihr Interesse, diese Organisation zu unterstützen! Über die Schaltfläche unten gelangen Sie zu unserer Finanzierungsseite, auf der Sie eine einmalige oder wiederkehrende Spende tätigen können. Danke noch einmal!",
   "i18n.components.card_faq_entry.delete_aria_label": "FAQ-Eintrag löschen",
