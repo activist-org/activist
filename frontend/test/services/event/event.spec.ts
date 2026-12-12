@@ -8,6 +8,7 @@ import {
   getEventCalendarFile,
   listEvents,
   mapEvent,
+  updateEvent,
 } from "../../../app/services/event/event";
 import { defaultEventText } from "../../../shared/constants/event";
 import { AppError } from "../../../shared/utils/errorHandler";
@@ -185,6 +186,39 @@ describe("services/event", () => {
       topics: newEventInput.topics,
     });
     expect(createdEvent.id).toBe("evt-3");
+  });
+
+  // MARK: Update
+
+  it("updateEvent() PUTs the payload and maps the response", async () => {
+    const { put } = getMocks();
+    const payload = {
+      location_type: "online",
+      online_location_link: "https://example.com/live",
+      times: [
+        {
+          date: "2030-01-01",
+          all_day: false,
+          start_time: "2030-01-01T10:00:00Z",
+          end_time: "2030-01-01T12:00:00Z",
+        },
+      ],
+    } as const;
+    put.mockResolvedValueOnce({
+      id: "evt-9",
+      name: "Event Nine",
+      type: "action",
+      locationType: "online",
+      onlineLocationLink: "https://example.com/live",
+      orgs: { id: "o", name: "O" },
+    });
+
+    const result = await updateEvent("evt-9", payload);
+
+    expect(put).toHaveBeenCalledTimes(1);
+    expectJsonRequest(put, "/events/events/evt-9", "PUT", payload);
+    expect(result.id).toBe("evt-9");
+    expect(result.locationType).toBe("online");
   });
 
   // MARK: Delete
