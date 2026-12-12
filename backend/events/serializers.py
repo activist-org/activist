@@ -214,6 +214,80 @@ class EventGroupSerializer(serializers.ModelSerializer[Group]):
 # MARK: POST
 
 
+def _normalize_event_time(time: dict[str, Any], local_tz: zoneinfo.ZoneInfo) -> None:
+    """
+    Normalize and validate a single event time entry in place.
+
+    Parameters
+    ----------
+    time : dict[str, Any]
+        A single event time entry to normalize.
+
+    local_tz : zoneinfo.ZoneInfo
+        The timezone to anchor all-day entries to.
+
+    Raises
+    ------
+    ValidationError
+        If an all-day entry has no date, or a timed entry is incomplete or
+        has a start that is not before its end.
+    """
+    if time.get("all_day"):
+        date = time.get("date")
+        # For all-day events, create times in the local timezone
+        # so that 00:00:00 to 23:59:59 stays in that timezone.
+        if date is None:
+            raise serializers.ValidationError(
+                "Date must be provided for all-day events."
+            )
+        time["start_time"] = datetime.combine(
+            date, datetime.min.time(), tzinfo=local_tz
+        )
+        time["end_time"] = datetime.combine(
+            date, datetime.min.time(), tzinfo=local_tz
+        ) + timedelta(days=1, seconds=-1)
+
+        return
+
+    start_time = time.get("start_time")
+    end_time = time.get("end_time")
+
+    if not start_time or not end_time:
+        raise serializers.ValidationError(
+            "Both start_time and end_time are required for each event time."
+        )
+
+    if start_time >= end_time:
+        raise serializers.ValidationError(
+            "start_time must be before end_time for each event time."
+        )
+
+
+def _prepare_event_times(times: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Normalize and validate event time entries in place.
+
+    All-day entries are expanded to 00:00:00 through 23:59:59 in the local
+    timezone. Timed entries must provide a start before the end.
+
+    Parameters
+    ----------
+    times : list[dict[str, Any]]
+        Raw event time entries to normalize.
+
+    Returns
+    -------
+    list[dict[str, Any]]
+        The same entries with start_time and end_time populated.
+    """
+    local_tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
+
+    for time in times:
+        _normalize_event_time(time, local_tz)
+
+    return times
+
+
 class EventPOSTLocationSerializer(serializers.Serializer[Any]):
     """
     Serializer for event location during creation.
@@ -296,39 +370,7 @@ class EventPOSTSerializer(serializers.Serializer[Any]):
         orgs = Organization.objects.filter(id__in=orgs)
         data["orgs"] = orgs
 
-        # Get the local timezone from Django settings.
-        local_tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
-
-        for time in times:
-            if time.get("all_day"):
-                date = time.get("date")
-                # For all-day events, create times in the local timezone
-                # so that 00:00:00 to 23:59:59 stays in that timezone.
-                if date is None:
-                    raise serializers.ValidationError(
-                        "Date must be provided for all-day events."
-                    )
-                time["start_time"] = datetime.combine(
-                    date, datetime.min.time(), tzinfo=local_tz
-                )
-                time["end_time"] = datetime.combine(
-                    date, datetime.min.time(), tzinfo=local_tz
-                ) + timedelta(days=1, seconds=-1)
-
-                continue
-
-            start_time = time.get("start_time")
-            end_time = time.get("end_time")
-
-            if not start_time or not end_time:
-                raise serializers.ValidationError(
-                    "Both start_time and end_time are required for each event time."
-                )
-
-            if start_time >= end_time:
-                raise serializers.ValidationError(
-                    "start_time must be before end_time for each event time."
-                )
+        _prepare_event_times(times)
 
         if topics:
             query_topics = Topic.objects.filter(type__in=topics, active=True)
@@ -700,6 +742,196 @@ class EventSerializer(serializers.ModelSerializer[Event]):
             and isinstance(end_dt, datetime)
             and (start_dt >= end_dt or start_dt < curr_dt)
         )
+
+
+# MARK: PUT
+
+
+class EventPUTSerializer(EventSerializer):
+    """
+    Serializer for updating events, including schedule and location.
+
+    Subclasses EventSerializer so every scalar field that PUT already accepts
+    keeps working, while making times and location writable without exposing
+    the ISO_CHOICES constrained LocationSerializer to input.
+    """
+
+    times = EventPOSTTimesSerializer(many=True, required=False, write_only=True)  # type: ignore[assignment]
+    location = EventPOSTLocationSerializer(required=False, write_only=True)
+    physical_location = LocationSerializer(read_only=True)
+
+    class Meta(EventSerializer.Meta):
+        pass
+
+    def validate_times(self, value: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """
+        Validate and normalize the schedule, rejecting an empty list.
+
+        Parameters
+        ----------
+        value : list[dict[str, Any]]
+            The submitted event time entries.
+
+        Returns
+        -------
+        list[dict[str, Any]]
+            Normalized event time entries.
+
+        Raises
+        ------
+        ValidationError
+            If the schedule is empty or an entry is invalid.
+        """
+        if not value:
+            raise serializers.ValidationError("At least one event time is required.")
+
+        return _prepare_event_times(value)
+
+    def validate(self, data: dict[str, Any]) -> dict[str, Any]:
+        """
+        Validate location consistency when the location type is updated.
+
+        Parameters
+        ----------
+        data : dict[str, Any]
+            Event update data dictionary to validate.
+
+        Returns
+        -------
+        dict[str, Any]
+            Validated data dictionary.
+
+        Raises
+        ------
+        ValidationError
+            If an online event has no link or a physical event has no location.
+        """
+        data = super().validate(data)
+
+        location_type = data.get("location_type")
+
+        if location_type == "online":
+            link = data.get("online_location_link") or getattr(
+                self.instance, "online_location_link", None
+            )
+            if not link:
+                raise serializers.ValidationError(
+                    "An online event requires an online location link."
+                )
+
+        elif location_type == "physical":
+            location = data.get("location") or getattr(
+                self.instance, "physical_location", None
+            )
+            if not location:
+                raise serializers.ValidationError(
+                    "A physical event requires a location."
+                )
+
+        return data
+
+    def update(self, instance: Event, validated_data: dict[str, Any]) -> Event:
+        """
+        Update an event and keep its location and schedule consistent.
+
+        Parameters
+        ----------
+        instance : Event
+            The event being updated.
+
+        validated_data : dict[str, Any]
+            Validated update data.
+
+        Returns
+        -------
+        Event
+            The updated event.
+        """
+        times_data = validated_data.pop("times", None)
+        location_data = validated_data.pop("location", None)
+        location_type = validated_data.get("location_type")
+
+        with transaction.atomic():
+            event = super().update(instance, validated_data)
+
+            if location_type == "online":
+                self._clear_physical_location(event)
+
+            elif location_type == "physical" and event.online_location_link:
+                event.online_location_link = None
+                event.save(update_fields=["online_location_link"])
+
+            if location_data and event.location_type == "physical":
+                self._apply_location(event, location_data)
+
+            if times_data is not None:
+                self._apply_times(event, times_data)
+
+        return event
+
+    def _clear_physical_location(self, event: Event) -> None:
+        """
+        Detach and delete the event's physical location, if any.
+
+        Parameters
+        ----------
+        event : Event
+            The event to clear the location from.
+        """
+        location = event.physical_location
+        if location is not None:
+            event.physical_location = None
+            event.save(update_fields=["physical_location"])
+            location.delete()
+
+    def _apply_location(self, event: Event, location_data: dict[str, Any]) -> None:
+        """
+        Update the event's location in place, or create one if missing.
+
+        Parameters
+        ----------
+        event : Event
+            The physical event to set the location on.
+
+        location_data : dict[str, Any]
+            Validated location fields.
+        """
+        location = event.physical_location
+        if location is None:
+            event.physical_location = Location.objects.create(**location_data)
+            event.save(update_fields=["physical_location"])
+
+        else:
+            for key, value in location_data.items():
+                setattr(location, key, value)
+            location.save()
+
+    def _apply_times(self, event: Event, times_data: list[dict[str, Any]]) -> None:
+        """
+        Replace the event's schedule and delete any orphaned EventTime rows.
+
+        Parameters
+        ----------
+        event : Event
+            The event to set the schedule on.
+
+        times_data : list[dict[str, Any]]
+            Normalized event time entries.
+        """
+        old_time_ids = list(event.times.values_list("id", flat=True))
+
+        event_times = [
+            EventTime(
+                start_time=time_data["start_time"],
+                end_time=time_data["end_time"],
+                all_day=time_data.get("all_day", False),
+            )
+            for time_data in times_data
+        ]
+        EventTime.objects.bulk_create(event_times)
+        event.times.set(event_times)
+
+        EventTime.objects.filter(id__in=old_time_ids, event__isnull=True).delete()
 
 
 # MARK: Flag
