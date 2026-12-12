@@ -2,15 +2,16 @@
 <template>
   <TooltipBase class="rounded-md" data-testid="menu-tooltip">
     <div class="space-y-2">
-      <!-- <BtnAction
+      <BtnAction
+        @click="toggleUserSupport"
         @keydown="handleTabPress(false, $event)"
         class="flex max-h-10 w-full"
         :cta="true"
         label="i18n._global.support"
         leftIcon="IconSupport"
         fontSize="lg"
-        ariaLabel="i18n.components.tooltip_menu_search_result_user.support_user_aria_label"
-      /> -->
+        ariaLabel="i18n._global.support_user_aria_label"
+      />
       <BtnAction
         @click="openModalSharePage({ user: user })"
         @keydown="handleTabPress(true, $event)"
@@ -40,4 +41,8 @@ const { openModal: openModalSharePage } = useModalHandlers("ModalSharePage");
 
 const emit = defineEmits(["tab"]);
 const { handleTabPress } = useTabNavigationEmit(emit);
+
+const toggleUserSupport = () => {
+  // User support toggling to be implemented with backend in future
+};
 </script>
