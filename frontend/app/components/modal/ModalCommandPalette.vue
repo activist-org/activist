@@ -87,11 +87,6 @@ const props = defineProps<{
   paletteData: Command[];
 }>();
 
-const { data } = useGetUser();
-const supportedOrgs = computed(() => data.value?.userSupportedOrgs);
-const supportedEvents = computed(() => data.value?.userSupportedEvents);
-const fullPaletteData = props.paletteData.map((val) => {});
-
 const { t } = useI18n();
 
 interface Command {

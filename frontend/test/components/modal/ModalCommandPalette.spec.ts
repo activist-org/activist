@@ -111,7 +111,6 @@ const createWrapper = (props: { paletteData?: Command[] } = {}): VueWrapper =>
       ...props,
     },
     global: {
-      plugins: [createPinia()],
       mocks: {
         t: (key: string) => key,
       },
@@ -270,7 +269,7 @@ describe("ModalCommandPalette component", () => {
       const modals = useModals();
       const wrapper = createWrapper();
 
-      const vm = wrapper as unknown as {
+      const vm = wrapper.vm as unknown as {
         selectedCommand: Command | null;
       };
       vm.selectedCommand = testCommands[3];
