@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-
 import { validate as isValidUUID } from "uuid";
 
 export default defineNuxtRouteMiddleware((to) => {
-  const orgId = to.params.orgId;
+  const { orgId } = to.params;
 
   if (typeof orgId !== "string" || !isValidUUID(orgId)) {
     throw createError({
