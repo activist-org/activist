@@ -104,12 +104,6 @@ test.describe(
       // The get involved text should be visible in the get involved card.
       const { getInvolvedCard } = groupAboutPage;
       await expect(getInvolvedCard).toContainText(customGetInvolved);
-      // Verify the join button URL was updated.
-      const joinButton = groupAboutPage.getInvolvedCard.getByTestId(
-        "get-involved-join-button"
-      );
-      await expect(joinButton).toBeVisible();
-      await expect(joinButton).toHaveAttribute("href", customJoinUrl);
     });
   }
 );

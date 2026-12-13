@@ -21,12 +21,11 @@ export function mapEvent(res: EventResponse): EventResponse {
     creationDate: res.creationDate,
     orgs: res.orgs,
     texts: res.texts ?? [],
+    topics: res.topics ?? [],
+    supporterCount: res.supporterCount ?? 0,
+    isSupportedByUser: res.isSupportedByUser ?? false,
   };
 }
-
-// MARK: Event Base URL
-
-export const eventBaseUrl = "/events";
 
 // MARK: Get by ID
 
