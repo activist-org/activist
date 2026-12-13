@@ -18,7 +18,7 @@ def test_group_image_list_ok_200(client: Client) -> None:
     assert response.status_code == status.HTTP_200_OK
 
 
-def test_group_image_list_invalid_id_404(client: Client) -> None:
+def test_group_image_list_invalid_id_not_found_404(client: Client) -> None:
     response = client.get(
         path="/v1/communities/group/not-a-uuid/images",
     )
