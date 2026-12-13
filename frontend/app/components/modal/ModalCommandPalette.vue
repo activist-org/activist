@@ -90,8 +90,7 @@ const props = defineProps<{
 const { data } = useGetUser();
 const supportedOrgs = computed(() => data.value?.userSupportedOrgs);
 const supportedEvents = computed(() => data.value?.userSupportedEvents);
-const fullPaletteData = props.paletteData.map((val) => {
-});
+const fullPaletteData = props.paletteData.map((val) => {});
 
 const { t } = useI18n();
 
@@ -131,8 +130,7 @@ const closeCommandPalette = () => {
 watch(selectedCommand, (val) => {
   if (val?.action && val?.action.type == "openModal") {
     modals.openModal(val.action.target);
-  }
-  else if (val?.path) {
+  } else if (val?.path) {
     router.push(`/${val.path}`);
   }
 });
