@@ -16,9 +16,7 @@ yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
 
 ## Adding a scenario
 
-1. Run `yarn test:e2e:coverage --new` and answer the three questions.
-2. Paste the tag it prints onto the test that proves the scenario.
-
-To cover a scenario that is already listed, copy its tag from the report's missing table.
+- **Added a feature:** run `yarn test:e2e:coverage --new` once per behavior. Commit the rows even without tests; they show as missing until someone writes them, and they never fail the gate.
+- **Writing a test:** copy the tag for your scenario from the report's missing table, or run `--new` if it is not listed, and paste the tag onto the test.
 
 See FRONTEND_TESTING.md, Checking E2E coverage, for the id legend and the known limitations.

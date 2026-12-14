@@ -10,7 +10,8 @@
   - [Best Practices](#best-practices)
   - [Flaky Tests](#flaky-tests)
   - [Checking E2E coverage](#checking-e2e-coverage)
-    - [Add a scenario to the catalog](#add-a-scenario-to-the-catalog)
+    - [If you added or changed a feature](#if-you-added-or-changed-a-feature)
+    - [If you are writing tests](#if-you-are-writing-tests)
     - [How to run the report](#how-to-run-the-report)
     - [What covered, partial, and missing mean](#what-covered-partial-and-missing-mean)
     - [How to read an id](#how-to-read-an-id)
@@ -184,15 +185,15 @@ See the checklist from `frontend/`:
 yarn test:e2e:coverage
 ```
 
-#### Add a scenario to the catalog
+#### If you added or changed a feature
 
-From `frontend/`, run:
+You do not have to write the E2E tests yourself, but please record what the feature should do, so the gap is visible to whoever writes them. From `frontend/`, run this once per behavior:
 
 ```bash
 yarn test:e2e:coverage --new
 ```
 
-It asks which page the test is for, what kind of test it is, and what the test proves in one sentence. It then adds the row to the right file in [`catalog/`](frontend/test-e2e/e2e-coverage/catalog/) and prints the tag to paste onto your test:
+It asks which page the behavior is on, what kind of test would prove it, and what it should do, in one sentence. For a page that is not listed yet, pick **A new area not listed here** and it asks for a name and a short code. It then adds the row and prints a tag:
 
 ```text
 Added to test-e2e/e2e-coverage/catalog/events.mjs:
@@ -202,15 +203,20 @@ Paste this on the test that proves it:
   { tag: "@EF-PERM-02" }
 ```
 
-A test that already has a tag takes a list: `{ tag: ["@accessibility", "@EA-A11Y-01"] }`. If you know the codes, skip the questions with `yarn test:e2e:coverage --new EF-PERM "Member cannot delete a question"`.
+- **You wrote a test for it:** paste the tag onto that test.
+- **You did not:** commit the row anyway. It shows as missing in every report until someone writes the test. The percentage drops, but the gate does not fail, so recording a gap never blocks your pull request.
+- **You removed a feature:** delete its rows. If some of them were covered, the gate fails and tells you to lower `MIN_COVERED_SCENARIOS` in `coverage.mjs`; do that in the same pull request.
 
-To cover a scenario that is already listed, take its tag from the **Missing scenarios** table in the report. You never need to work out an id by hand.
+#### If you are writing tests
 
-Adding the row on its own is how you record a gap: it shows as missing in every report until someone writes the test. If a test carries a tag that has no row, or a code that does not exist, the report stops and says what to fix.
+1. Run `yarn test:e2e:coverage` and look at **Missing scenarios**. Each row shows the tag to add, so you never work out an id by hand.
+2. Paste the tag onto the test that proves the row. A test that already has a tag takes a list: `{ tag: ["@accessibility", "@EA-A11Y-01"] }`.
+3. Testing something that is not listed? Run `yarn test:e2e:coverage --new` first, then paste the tag it prints.
+4. Run `yarn test:e2e:coverage:gate`. When coverage went up, it prints the new value for `MIN_COVERED_SCENARIOS`. Set it in the same pull request so the new coverage is protected.
+
+If a test carries a tag with no row, or a code that does not exist, the report stops and says what to fix. If you know the codes, skip the questions with `yarn test:e2e:coverage --new EF-PERM "Member cannot delete a question"`. To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM-02`.
 
 Use `c("<id>", "<name>", { required: false })` to list a known gap without it counting toward the percentage, and say why in a comment above the row. Remove the row if the behavior no longer exists.
-
-To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM-02`.
 
 #### How to run the report
 

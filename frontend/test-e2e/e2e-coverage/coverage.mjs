@@ -286,22 +286,75 @@ function formatRow(id, name) {
   return `  c(\n    ${JSON.stringify(id)},\n    ${JSON.stringify(name)}\n  ),`;
 }
 
-/** Adds the row after the last row of the same area and kind (or area), and returns its id. */
-export function addScenario(prefix, category, name) {
+/** Catalog files that hold rows, keyed by file name, with their one-line description. */
+function areaFiles() {
+  const helpers = [
+    "index.mjs",
+    "case.mjs",
+    "categories.mjs",
+    "id-prefixes.mjs",
+  ];
+  return Object.fromEntries(
+    readdirSync(CATALOG_DIR)
+      .filter((file) => file.endsWith(".mjs") && !helpers.includes(file))
+      .sort()
+      .map((file) => {
+        const doc = readFileSync(join(CATALOG_DIR, file), "utf8").match(
+          /\/\*\*\s*(.*?)\s*\*\//
+        );
+        return [file, doc ? doc[1] : file];
+      })
+  );
+}
+
+/** Registers a new area code in the legend and starts its section at the end of `file`. */
+function addArea(code, areaName, file, row) {
+  const legendPath = join(CATALOG_DIR, "id-prefixes.mjs");
+  const legendFile = readFileSync(legendPath, "utf8");
+  writeFileSync(
+    legendPath,
+    legendFile.replace(
+      /\n};\s*$/,
+      `\n  ${code}: ${JSON.stringify(areaName)},\n};\n`
+    )
+  );
+
+  const path = join(CATALOG_DIR, file);
+  const catalog = readFileSync(path, "utf8");
+  writeFileSync(
+    path,
+    catalog.replace(/\n\];\s*$/, `\n\n  // MARK: ${areaName}\n\n${row}\n];\n`)
+  );
+  console.log(
+    `\nAdded area ${code} (${areaName}) to ${relative(process.cwd(), legendPath)}.`
+  );
+  return path;
+}
+
+/**
+ * Adds the row after the last row of the same area and kind (or area), and
+ * returns its id. With `newArea`, the area is created first.
+ */
+export function addScenario(prefix, category, name, newArea) {
   const used = SCENARIOS.map((row) => row.id)
     .filter((id) => id.startsWith(`${prefix}-${category}-`))
     .map((id) => Number(id.split("-")[2]));
   const id = `${prefix}-${category}-${String(Math.max(0, ...used) + 1).padStart(2, "0")}`;
 
-  const file = catalogFileFor(prefix);
-  const lines = readFileSync(file, "utf8").split("\n");
-  const lastIndexOf = (re) => lines.findLastIndex((line) => re.test(line));
-  let at = lastIndexOf(new RegExp(`"${prefix}-${category}-\\d+"`));
-  if (at === -1) at = lastIndexOf(new RegExp(`"${prefix}-[A-Z0-9]+-\\d+"`));
-  // A row Prettier wrapped ends on the first line closing the `c(` call.
-  while (!/\),\s*$/.test(lines[at])) at += 1;
-  lines.splice(at + 1, 0, formatRow(id, name));
-  writeFileSync(file, lines.join("\n"));
+  let file;
+  if (newArea) {
+    file = addArea(prefix, newArea.name, newArea.file, formatRow(id, name));
+  } else {
+    file = catalogFileFor(prefix);
+    const lines = readFileSync(file, "utf8").split("\n");
+    const lastIndexOf = (re) => lines.findLastIndex((line) => re.test(line));
+    let at = lastIndexOf(new RegExp(`"${prefix}-${category}-\\d+"`));
+    if (at === -1) at = lastIndexOf(new RegExp(`"${prefix}-[A-Z0-9]+-\\d+"`));
+    // A row Prettier wrapped ends on the first line closing the `c(` call.
+    while (!/\),\s*$/.test(lines[at])) at += 1;
+    lines.splice(at + 1, 0, formatRow(id, name));
+    writeFileSync(file, lines.join("\n"));
+  }
 
   console.log(
     `\nAdded to ${relative(process.cwd(), file)}:\n${formatRow(id, name)}`
@@ -310,20 +363,57 @@ export function addScenario(prefix, category, name) {
   return id;
 }
 
-async function choose(rl, question, codes) {
+/** Numbered menu over `codes`. With `extra`, a last option that returns null. */
+async function choose(rl, question, codes, extra) {
   const entries = Object.entries(codes);
+  const count = entries.length + (extra ? 1 : 0);
   console.log(`\n${question}`);
   entries.forEach(([code, name], i) =>
     console.log(`  ${String(i + 1).padStart(2)}. ${name} (${code})`)
   );
+  if (extra) console.log(`  ${String(count).padStart(2)}. ${extra}`);
   for (;;) {
     const answer = (await rl.question("> ")).trim();
+    if (extra && Number(answer) === count) return null;
     const pick =
       entries[Number(answer) - 1] ??
       entries.find(([code]) => code === answer.toUpperCase());
     if (pick) return pick[0];
-    console.log(`Type a number from 1 to ${entries.length}.`);
+    console.log(`Type a number from 1 to ${count}.`);
   }
+}
+
+async function ask(rl, question, isValid, hint) {
+  for (;;) {
+    const answer = (await rl.question(`\n${question}\n> `)).trim();
+    if (isValid(answer)) return answer;
+    console.log(hint);
+  }
+}
+
+async function askForNewArea(rl) {
+  const name = await ask(
+    rl,
+    "Name of the new area, as a reader would say it (for example: Event tasks)?",
+    (answer) => answer.length > 0,
+    "Type a name."
+  );
+  const code = (
+    await ask(
+      rl,
+      "Short code for it, 1 to 3 capital letters (for example: ET)?",
+      (answer) =>
+        /^[A-Z]{1,3}$/.test(answer.toUpperCase()) &&
+        !ID_PREFIXES[answer.toUpperCase()],
+      `Use 1 to 3 letters that are not already an area: ${Object.keys(ID_PREFIXES).join(", ")}.`
+    )
+  ).toUpperCase();
+  const file = await choose(
+    rl,
+    "Which catalog file should it go in?",
+    areaFiles()
+  );
+  return { code, name, file };
 }
 
 async function askForScenario() {
@@ -336,7 +426,14 @@ async function askForScenario() {
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const prefix = await choose(rl, "Which page is the test for?", ID_PREFIXES);
+    let prefix = await choose(
+      rl,
+      "Which page is the test for?",
+      ID_PREFIXES,
+      "A new area not listed here"
+    );
+    const newArea = prefix ? undefined : await askForNewArea(rl);
+    prefix ??= newArea.code;
     const category = await choose(rl, "What kind of test is it?", CATEGORIES);
     let name = "";
     while (!name) {
@@ -344,7 +441,7 @@ async function askForScenario() {
         await rl.question("\nIn one sentence, what does the test prove?\n> ")
       ).trim();
     }
-    addScenario(prefix, category, name);
+    addScenario(prefix, category, name, newArea);
   } finally {
     rl.close();
   }
@@ -356,7 +453,7 @@ function newScenario(args) {
   const [prefix, category, extra] = (code ?? "").toUpperCase().split("-");
   if (!ID_PREFIXES[prefix] || !CATEGORIES[category] || extra || !name?.trim()) {
     console.error(
-      `Expected: --new <AREA>-<KIND> "<what the test proves>", for example --new EF-PERM "Member cannot delete a question"\n\n${legend()}`
+      `Expected: --new <AREA>-<KIND> "<what the test proves>", for example --new EF-PERM "Member cannot delete a question". For an area that is not listed, run --new with nothing after it.\n\n${legend()}`
     );
     process.exitCode = 2;
     return;
