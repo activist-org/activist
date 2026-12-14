@@ -186,11 +186,27 @@ yarn test:e2e:coverage
 
 #### Add a scenario to the catalog
 
-1. Open the matching file in [`catalog/`](frontend/test-e2e/e2e-coverage/catalog/) (for example `events.mjs` for event pages) and add one `c(...)` row next to its neighbors. Give it the next free number for that area and kind of test.
-2. Put `{ tag: "@<id>" }` on the test that proves it. A test that already has a tag takes a list: `{ tag: ["@accessibility", "@EA-A11Y-01"] }`.
-3. Run `yarn test:e2e:coverage`. The row is listed under **Missing scenarios** until a test carries its id.
+From `frontend/`, run:
 
-Step 1 on its own is how you record a gap: a row with no test shows as missing in every report until someone writes the test. The steps also work in the other order. If you tag a test before its row exists, the report stops and names the tag that has no row.
+```bash
+yarn test:e2e:coverage --new
+```
+
+It asks which page the test is for, what kind of test it is, and what the test proves in one sentence. It then adds the row to the right file in [`catalog/`](frontend/test-e2e/e2e-coverage/catalog/) and prints the tag to paste onto your test:
+
+```text
+Added to test-e2e/e2e-coverage/catalog/events.mjs:
+  c("EF-PERM-02", "Member cannot delete a question"),
+
+Paste this on the test that proves it:
+  { tag: "@EF-PERM-02" }
+```
+
+A test that already has a tag takes a list: `{ tag: ["@accessibility", "@EA-A11Y-01"] }`. If you know the codes, skip the questions with `yarn test:e2e:coverage --new EF-PERM "Member cannot delete a question"`.
+
+To cover a scenario that is already listed, take its tag from the **Missing scenarios** table in the report. You never need to work out an id by hand.
+
+Adding the row on its own is how you record a gap: it shows as missing in every report until someone writes the test. If a test carries a tag that has no row, or a code that does not exist, the report stops and says what to fix.
 
 Use `c("<id>", "<name>", { required: false })` to list a known gap without it counting toward the percentage, and say why in a comment above the row. Remove the row if the behavior no longer exists.
 
@@ -199,8 +215,9 @@ To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM
 #### How to run the report
 
 ```bash
-yarn test:e2e:coverage            # summary, missing scenarios, breakdown by kind and area
+yarn test:e2e:coverage            # summary, missing scenarios with their tags, breakdowns, id legend
 yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
+yarn test:e2e:coverage --new      # add a scenario, guided
 yarn test:e2e:coverage:gate       # exits 1 below 90% required coverage
 ```
 
@@ -224,7 +241,7 @@ The id is a short label, not a secret code. `EF-PERM-01` means:
 | Kind of test | `PERM` | Permissions (who can see or click what) |
 | Number | `01` | First permissions case on that page |
 
-The full name of each area and kind of test is in `ID_PREFIXES` and `CATEGORIES` under `e2e-coverage/catalog/`. Common kinds:
+You do not need to memorize the codes: `--new` asks in plain words, and every report ends with the full legend. Common kinds:
 
 | Code | In plain words |
 |------|----------------|

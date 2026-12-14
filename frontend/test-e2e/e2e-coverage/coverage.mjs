@@ -9,6 +9,7 @@
 
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "fs";
 import { join, relative } from "path";
+import { createInterface } from "readline/promises";
 import { fileURLToPath } from "url";
 
 import { CATEGORIES, ID_PREFIXES, SCENARIOS } from "./catalog/index.mjs";
@@ -19,13 +20,24 @@ export const MIN_REQUIRED_SCENARIO_PCT = 90;
 const FRONTEND_DIR = fileURLToPath(new URL("../..", import.meta.url));
 const SPECS_DIR = join(FRONTEND_DIR, "test-e2e/specs");
 const REPORT_PATH = join(FRONTEND_DIR, "test-results/e2e-coverage-latest.md");
+const CATALOG_DIR = join(FRONTEND_DIR, "test-e2e/e2e-coverage/catalog");
 
 const USAGE = `Usage, from frontend/: node test-e2e/scripts/e2e-coverage.mjs [flag]
 
-  (no flag)   summary and missing scenarios
-  --verbose   every scenario, plus the tests that claim it
-  --check     exit 1 when required coverage is below ${MIN_REQUIRED_SCENARIO_PCT}%
-  --help      show this message`;
+  (no flag)                        summary and missing scenarios
+  --verbose                        every scenario, plus the tests that claim it
+  --check                          exit 1 when required coverage is below ${MIN_REQUIRED_SCENARIO_PCT}%
+  --new                            add a scenario, asking which page and kind of test
+  --new <AREA>-<KIND> "<sentence>"  add a scenario without the questions
+  --help                           show this message`;
+
+function legend() {
+  const list = (codes) =>
+    Object.entries(codes)
+      .map(([code, name]) => `  ${code.padEnd(6)}${name}`)
+      .join("\n");
+  return `Areas (first part of an id):\n${list(ID_PREFIXES)}\n\nKinds of test (middle part):\n${list(CATEGORIES)}`;
+}
 
 // MARK: Read
 
@@ -59,6 +71,18 @@ export function readTests() {
 
 // MARK: Score
 
+function explainUnknownTag(id, test) {
+  const [prefix, category] = id.split("-");
+  const where = `Tag @${id} on "${test.title}" (${test.file})`;
+  if (!ID_PREFIXES[prefix]) {
+    return `${where}: "${prefix}" is not an area.\n\n${legend()}`;
+  }
+  if (!CATEGORIES[category]) {
+    return `${where}: "${category}" is not a kind of test.\n\n${legend()}`;
+  }
+  return `${where} has no catalog row. Fix the tag, or add the scenario with:\n  yarn test:e2e:coverage --new ${prefix}-${category} "<what the test proves>"\nand use the tag it prints.`;
+}
+
 function pct(covered, required) {
   return required ? Math.round((covered / required) * 100) : 0;
 }
@@ -89,14 +113,10 @@ function tally(rows) {
 export function score(scenarios, tests) {
   const known = new Set(scenarios.map((row) => row.id));
   const unknown = tests.flatMap((t) =>
-    t.ids.filter((id) => !known.has(id)).map((id) => `@${id} in ${t.file}`)
+    t.ids.filter((id) => !known.has(id)).map((id) => explainUnknownTag(id, t))
   );
   // A tag with no catalog row is almost always a typo, and would count for nothing.
-  if (unknown.length > 0) {
-    throw new Error(
-      `Scenario tag with no catalog row: ${unknown.join(", ")}. Add the row to e2e-coverage/catalog/ or fix the tag.`
-    );
-  }
+  if (unknown.length > 0) throw new Error(unknown.join("\n\n"));
 
   const rows = scenarios.map((row) => {
     const [prefix, category] = row.id.split("-");
@@ -148,11 +168,11 @@ function missingLines(result) {
   );
   if (missing.length === 0) return ["_None._"];
   return [
-    "| ID | Area | Scenario | Why |",
-    "|----|------|----------|-----|",
+    "| ID | Area | Scenario | Tag to add to the test that proves it |",
+    "|----|------|----------|----------------------------------------|",
     ...missing.map(
       (row) =>
-        `| ${row.id} | ${ID_PREFIXES[row.prefix]} | ${row.name} | ${row.status === "partial" ? "every test tagged with it is skip/fixme" : `no test is tagged \`@${row.id}\``} |`
+        `| ${row.id} | ${ID_PREFIXES[row.prefix]} | ${row.name} | \`{ tag: "@${row.id}" }\`${row.status === "partial" ? " (tagged tests are all skip/fixme)" : ""} |`
     ),
   ];
 }
@@ -188,6 +208,8 @@ export function render(result, { verbose = false } = {}) {
     "",
     "## Missing scenarios",
     "",
+    "To cover one, paste its tag onto the test that proves it. To add a new scenario, run `yarn test:e2e:coverage --new`.",
+    "",
     ...missingLines(result),
     "",
     "## Coverage by kind of test",
@@ -201,6 +223,14 @@ export function render(result, { verbose = false } = {}) {
     "The first part of an id (`EF` in `EF-PERM-01`).",
     "",
     ...statsTable("Area", result.areas),
+    "",
+    "## Id legend",
+    "",
+    "`EF-PERM-01` is area `EF` (Event FAQ), kind `PERM` (Permissions), first case.",
+    "",
+    "```text",
+    legend(),
+    "```",
     "",
   ];
 
@@ -228,9 +258,114 @@ export function render(result, { verbose = false } = {}) {
   return lines.join("\n");
 }
 
+// MARK: New scenario
+
+/** The catalog file that already holds rows for `prefix`, so a new row lands next to its neighbors. */
+function catalogFileFor(prefix) {
+  const idOfArea = new RegExp(`"${prefix}-[A-Z0-9]+-\\d+"`);
+  const file = readdirSync(CATALOG_DIR)
+    .filter((name) => name.endsWith(".mjs"))
+    .find((name) =>
+      idOfArea.test(readFileSync(join(CATALOG_DIR, name), "utf8"))
+    );
+  if (!file) {
+    throw new Error(
+      `No catalog file has ${prefix} rows yet. Add the first one by hand in e2e-coverage/catalog/.`
+    );
+  }
+  return join(CATALOG_DIR, file);
+}
+
+/** One row in the shape Prettier would write it. */
+function formatRow(id, name) {
+  const oneLine = `  c(${JSON.stringify(id)}, ${JSON.stringify(name)}),`;
+  if (oneLine.length <= 80) return oneLine;
+  return `  c(\n    ${JSON.stringify(id)},\n    ${JSON.stringify(name)}\n  ),`;
+}
+
+/** Adds the row after the last row of the same area and kind (or area), and returns its id. */
+export function addScenario(prefix, category, name) {
+  const used = SCENARIOS.map((row) => row.id)
+    .filter((id) => id.startsWith(`${prefix}-${category}-`))
+    .map((id) => Number(id.split("-")[2]));
+  const id = `${prefix}-${category}-${String(Math.max(0, ...used) + 1).padStart(2, "0")}`;
+
+  const file = catalogFileFor(prefix);
+  const lines = readFileSync(file, "utf8").split("\n");
+  const lastIndexOf = (re) => lines.findLastIndex((line) => re.test(line));
+  let at = lastIndexOf(new RegExp(`"${prefix}-${category}-\\d+"`));
+  if (at === -1) at = lastIndexOf(new RegExp(`"${prefix}-[A-Z0-9]+-\\d+"`));
+  // A row Prettier wrapped ends on the first line closing the `c(` call.
+  while (!/\),\s*$/.test(lines[at])) at += 1;
+  lines.splice(at + 1, 0, formatRow(id, name));
+  writeFileSync(file, lines.join("\n"));
+
+  console.log(
+    `\nAdded to ${relative(process.cwd(), file)}:\n${formatRow(id, name)}`
+  );
+  console.log(`\nPaste this on the test that proves it:\n  { tag: "@${id}" }`);
+  return id;
+}
+
+async function choose(rl, question, codes) {
+  const entries = Object.entries(codes);
+  console.log(`\n${question}`);
+  entries.forEach(([code, name], i) =>
+    console.log(`  ${String(i + 1).padStart(2)}. ${name} (${code})`)
+  );
+  for (;;) {
+    const answer = (await rl.question("> ")).trim();
+    const pick =
+      entries[Number(answer) - 1] ??
+      entries.find(([code]) => code === answer.toUpperCase());
+    if (pick) return pick[0];
+    console.log(`Type a number from 1 to ${entries.length}.`);
+  }
+}
+
+async function askForScenario() {
+  if (!process.stdin.isTTY) {
+    console.error(
+      `--new needs a terminal to ask questions. Without one, run:\n  yarn test:e2e:coverage --new <AREA>-<KIND> "<what the test proves>"\n\n${legend()}`
+    );
+    process.exitCode = 2;
+    return;
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const prefix = await choose(rl, "Which page is the test for?", ID_PREFIXES);
+    const category = await choose(rl, "What kind of test is it?", CATEGORIES);
+    let name = "";
+    while (!name) {
+      name = (
+        await rl.question("\nIn one sentence, what does the test prove?\n> ")
+      ).trim();
+    }
+    addScenario(prefix, category, name);
+  } finally {
+    rl.close();
+  }
+}
+
+function newScenario(args) {
+  if (args.length === 0) return askForScenario();
+  const [code, name] = args;
+  const [prefix, category, extra] = (code ?? "").toUpperCase().split("-");
+  if (!ID_PREFIXES[prefix] || !CATEGORIES[category] || extra || !name?.trim()) {
+    console.error(
+      `Expected: --new <AREA>-<KIND> "<what the test proves>", for example --new EF-PERM "Member cannot delete a question"\n\n${legend()}`
+    );
+    process.exitCode = 2;
+    return;
+  }
+  addScenario(prefix, category, name.trim());
+}
+
 // MARK: CLI
 
 export function main(argv = process.argv.slice(2)) {
+  if (argv[0] === "--new") return newScenario(argv.slice(1));
+
   const flags = ["--verbose", "--check", "--help"];
   const unknown = argv.filter((arg) => !flags.includes(arg));
   if (unknown.length > 0) {
@@ -239,7 +374,7 @@ export function main(argv = process.argv.slice(2)) {
     return;
   }
   if (argv.includes("--help")) {
-    console.log(USAGE);
+    console.log(`${USAGE}\n\n${legend()}`);
     return;
   }
 
