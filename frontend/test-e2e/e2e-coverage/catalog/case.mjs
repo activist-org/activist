@@ -12,10 +12,10 @@
  * `{ required: false }` to keep a row out of the percentage.
  */
 
-export function c(id, category, name, spec, extra = {}) {
+export function c(id, name, spec, extra = {}) {
   return {
     id,
-    category,
+    category: id.split("-")[1],
     name,
     spec: [].concat(spec),
     required: true,

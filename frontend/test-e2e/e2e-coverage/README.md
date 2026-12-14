@@ -5,7 +5,7 @@ This folder scores the E2E suite without starting a browser. Run it from `fronte
 ```bash
 yarn test:e2e:coverage              # compact scenario report
 yarn test:e2e:coverage --uncovered  # every gap and the spec path it expects
-yarn test:e2e:coverage:gate         # Playwright check that coverage stays at 90%
+yarn test:e2e:coverage:gate         # exits 1 if coverage drops below 90%
 ```
 
 `scripts/e2e-coverage.mjs` is a thin wrapper around `run.mjs`.
@@ -23,7 +23,7 @@ yarn test:e2e:coverage:gate         # Playwright check that coverage stays at 90
 ## Adding a scenario
 
 1. Open the matching file in `catalog/flows/` (for example `events.mjs`).
-2. Add a `c("EF-PERM-02", "PERM", "...", "event-faq-permissions")` row.
+2. Add a `c("EF-PERM-02", "...", "event-faq-permissions")` row.
 3. Run `yarn test:e2e:coverage` and search for the id.
 
 See FRONTEND_TESTING.md, Checking E2E coverage, for the id legend.

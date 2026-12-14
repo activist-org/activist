@@ -8,7 +8,6 @@ import { readFileSync } from "fs";
 
 import { posixRel, walkFiles } from "../utils/fs-walk.mjs";
 import { ROOT, SPECS_DIR } from "../utils/paths.mjs";
-import { scenariosFor } from "./scenario-tags.mjs";
 
 /** `test()` titles, flagging the ones that never run. */
 export function extractTests(content) {
@@ -31,24 +30,16 @@ export function specBucket(specPath) {
   return "all";
 }
 
-/** The gate spec scores the catalog, so counting it as suite coverage would be circular. */
-const EXCLUDED_PREFIX = "test-e2e/specs/all/e2e-coverage/";
-
 export function collectSpecs() {
-  return walkFiles(SPECS_DIR, ".spec.ts")
-    .map((file) => ({ file, rel: posixRel(ROOT, file) }))
-    .filter(({ rel }) => !rel.startsWith(EXCLUDED_PREFIX))
-    .map(({ file, rel }) => {
-      const content = readFileSync(file, "utf8");
-      const tests = extractTests(content);
-      const haystack = `${rel} ${tests.map((t) => t.title).join(" ")}`;
-      return {
-        file: rel,
-        bucket: specBucket(rel),
-        tests,
-        testCount: tests.length,
-        skippedCount: tests.filter((t) => t.skipped).length,
-        scenarios: [...new Set(scenariosFor(haystack))],
-      };
-    });
+  return walkFiles(SPECS_DIR, ".spec.ts").map((file) => {
+    const rel = posixRel(ROOT, file);
+    const tests = extractTests(readFileSync(file, "utf8"));
+    return {
+      file: rel,
+      bucket: specBucket(rel),
+      tests,
+      testCount: tests.length,
+      skippedCount: tests.filter((t) => t.skipped).length,
+    };
+  });
 }

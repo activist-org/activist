@@ -166,8 +166,8 @@ await expect(myCard).not.toBeVisible();
 The checklist of behaviors lives in [`frontend/test-e2e/e2e-coverage/catalog/`](frontend/test-e2e/e2e-coverage/catalog/). Each line is one promise:
 
 ```js
-c("L-DISP-01", "DISP", "Page title and hero visible", "landing-page/landing-page.spec")
-//  id           kind    what we promise                 spec path must contain this
+c("L-DISP-01", "Page title and hero visible", "landing-page/landing-page.spec")
+//  id           what we promise                 spec path must contain this
 ```
 
 See the checklist from `frontend/`:
@@ -196,7 +196,7 @@ Writing a test never edits the catalog by itself: if a new spec's path (and titl
 If a spec file covers more than one behavior, add a `title` so the script checks the `test("...")` name, not just the file:
 
 ```js
-c("EF-CRUD-01", "CRUD", "Full FAQ CRUD happy path", "event-faq-page", {
+c("EF-CRUD-01", "Full FAQ CRUD happy path", "event-faq-page", {
   title: "CREATE|UPDATE|DELETE|manage FAQ",
 })
 ```
@@ -211,9 +211,9 @@ yarn test:e2e:coverage --uncovered  # every gap, plus the spec path each one exp
 yarn test:e2e:coverage --verbose    # every row, plus the test() title that counted
 ```
 
-Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). Two more flags for less common needs: `--routes` for the URL table only, and `--json` for machine-readable output.
+Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). Two more flags for less common needs: `--routes` for the URL table only, and `--json` for machine-readable output. `--help` lists them all, and a mistyped flag is an error.
 
-Local gate, fails below 90% required coverage: `yarn test:e2e:coverage:gate`. It reads source files only, no browser, and is not part of the default e2e CI job.
+Local gate, exits 1 below 90% required coverage and lists every gap: `yarn test:e2e:coverage:gate`. It reads source files only, no browser, and is not part of the default e2e CI job.
 
 The same report also lists page URLs a test opened. That only means "we opened the page," it says nothing about which behaviors were tested there, and it is a separate, weaker signal than the checklist above.
 

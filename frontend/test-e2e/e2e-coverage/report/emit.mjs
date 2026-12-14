@@ -7,6 +7,9 @@ import { dirname, join } from "path";
 
 import { ROOT } from "../utils/paths.mjs";
 
+// eslint-disable-next-line no-control-regex
+const ANSI_COLOR = /\x1b\[[0-9;]*m/g;
+
 export function emit(text, args) {
   const body = text.endsWith("\n") ? text : `${text}\n`;
   process.stdout.write(body);
@@ -17,7 +20,8 @@ export function emit(text, args) {
     : "e2e-coverage-latest.md";
   const outPath = join(ROOT, "test-results", filename);
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, body);
+  // Terminal colors are unreadable in a saved file.
+  writeFileSync(outPath, body.replace(ANSI_COLOR, ""));
   // Keep stdout pure so `--json` stays pipeable.
   console.error(`Wrote ${outPath}`);
 }
