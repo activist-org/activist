@@ -23,7 +23,14 @@ export function main(argv = process.argv.slice(2)) {
     return;
   }
 
-  const report = buildReport();
+  let report;
+  try {
+    report = buildReport();
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 2;
+    return;
+  }
 
   if (args.check) {
     check(report, args);

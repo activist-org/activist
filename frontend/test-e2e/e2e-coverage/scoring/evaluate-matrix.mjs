@@ -36,7 +36,26 @@ export function categoryStats(flows) {
   });
 }
 
+/** A tag with no catalog row is almost always a typo, and would silently count for nothing. */
+function assertTagsAreKnown(specFiles) {
+  const known = new Set(
+    SCENARIO_FLOWS.flatMap((flow) => flow.cases.map((item) => item.id))
+  );
+  const unknown = specFiles.flatMap((s) =>
+    s.tests
+      .flatMap((t) => t.ids)
+      .filter((id) => !known.has(id))
+      .map((id) => `@${id} in ${s.file}`)
+  );
+  if (unknown.length > 0) {
+    throw new Error(
+      `Scenario tag with no catalog row: ${unknown.join(", ")}. Add the row to catalog/flows/ or fix the tag.`
+    );
+  }
+}
+
 export function evaluateScenarioMatrix(specFiles) {
+  assertTagsAreKnown(specFiles);
   const flows = SCENARIO_FLOWS.map((flow) => {
     const cases = flow.cases.map((testcase) =>
       evaluateCase(testcase, specFiles)
