@@ -1,29 +1,22 @@
 # E2E coverage
 
-This folder scores the E2E suite without starting a browser. Run it from `frontend/`:
+This folder scores the E2E suite against a checklist of behaviors, without starting a browser. Run it from `frontend/`:
 
 ```bash
-yarn test:e2e:coverage              # compact scenario report
-yarn test:e2e:coverage --uncovered  # every gap and the spec path it expects
-yarn test:e2e:coverage:gate         # exits 1 if coverage drops below 90%
+yarn test:e2e:coverage            # summary and missing scenarios
+yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
+yarn test:e2e:coverage:gate       # exits 1 if coverage drops below 90%
 ```
 
-`scripts/e2e-coverage.mjs` is a thin wrapper around `run.mjs`.
-
-## Folder map
-
-| Folder     | What it does                                                                               |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| `parsers/` | One file per input type: Vue pages, spec files, URL evidence in specs/actions/page objects |
-| `catalog/` | The required-behavior checklist. Add a `c(...)` row in `catalog/flows/`                    |
-| `scoring/` | Marks each catalog row covered, partial, or missing                                        |
-| `report/`  | Turns the scores into markdown, JSON, or a terminal table                                  |
-| `utils/`   | Shared paths, file walking, CLI flags                                                      |
+| Path           | What it is                                                           |
+| -------------- | -------------------------------------------------------------------- |
+| `catalog/`     | The checklist: one `c("<id>", "<what we promise>")` row per behavior |
+| `coverage.mjs` | Reads the spec files, scores the rows, prints the report             |
 
 ## Adding a scenario
 
-1. Open the matching file in `catalog/flows/` (for example `events.mjs`).
-2. Add a `c("EF-PERM-02", "...", "event-faq-permissions")` row.
-3. Run `yarn test:e2e:coverage` and search for the id.
+1. Add a `c("EF-PERM-02", "...")` row to the matching file in `catalog/`.
+2. Put `{ tag: "@EF-PERM-02" }` on the test that proves it.
+3. Run `yarn test:e2e:coverage`. The row is listed as missing until a test carries its id.
 
-See FRONTEND_TESTING.md, Checking E2E coverage, for the id legend.
+See FRONTEND_TESTING.md, Checking E2E coverage, for the id legend and the known limitations.

@@ -166,8 +166,16 @@ await expect(myCard).not.toBeVisible();
 The checklist of behaviors lives in [`frontend/test-e2e/e2e-coverage/catalog/`](frontend/test-e2e/e2e-coverage/catalog/). Each line is one promise:
 
 ```js
-c("L-DISP-01", "Page title and hero visible", "landing-page/landing-page.spec")
-//  id           what we promise                 spec path must contain this
+c("EF-PERM-02", "Member cannot delete a question"),
+//  id            what we promise
+```
+
+A test keeps that promise by carrying the id as a tag:
+
+```ts
+test("Member cannot delete a question", { tag: "@EF-PERM-02" }, async ({ page }) => {
+  // ...
+});
 ```
 
 See the checklist from `frontend/`:
@@ -176,56 +184,35 @@ See the checklist from `frontend/`:
 yarn test:e2e:coverage
 ```
 
-Search the output for an id you care about. It stays **missing** until a spec matches, then **covered**.
-
 #### Add a scenario to the catalog
 
-When a new behavior should count toward coverage, add one `c(...)` row to the matching file in [`catalog/flows/`](frontend/test-e2e/e2e-coverage/catalog/flows/) (for example `events.mjs` for event pages), in the same shape as the row above:
+1. Open the matching file in [`catalog/`](frontend/test-e2e/e2e-coverage/catalog/) (for example `events.mjs` for event pages) and add one `c(...)` row next to its neighbors. Give it the next free number for that area and kind of test.
+2. Put `{ tag: "@<id>" }` on the test that proves it. A test that already has a tag takes a list: `{ tag: ["@accessibility", "@EA-A11Y-01"] }`.
+3. Run `yarn test:e2e:coverage`. The row is listed under **Missing scenarios** until a test carries its id.
 
-1. Open that file and copy a nearby row.
-2. Give it the next number in that flow (`01` if it is the first).
-3. Point `spec` at a unique bit of the spec file path.
-4. Run `yarn test:e2e:coverage` and search for your id. It moves from **missing** to **covered** once a real (not `skip` or `fixme`) test matches.
+Step 1 on its own is how you record a gap: a row with no test shows as missing in every report until someone writes the test. The steps also work in the other order. If you tag a test before its row exists, the report stops and names the tag that has no row.
 
-Set `required: false` to list a row without it counting toward the percentage. Remove the row if the behavior no longer exists.
+Use `c("<id>", "<name>", { required: false })` to list a known gap without it counting toward the percentage, and say why in a comment above the row. Remove the row if the behavior no longer exists.
 
-Writing a test never edits the catalog by itself: if a new spec's path (and title, if set) matches an existing row, that row flips to covered on its own. A brand-new behavior still needs its own row added by hand.
-
-**One spec, several cases**
-
-If a spec file covers more than one behavior, add a `title` so the script checks the `test("...")` name, not just the file:
-
-```js
-c("EF-CRUD-01", "Full FAQ CRUD happy path", "event-faq-page", {
-  title: "CREATE|UPDATE|DELETE|manage FAQ",
-})
-```
-
-For CRUD, name the test `User can manage <thing> (CREATE, UPDATE, DELETE)` and let one test walk the whole happy path. One test then backs one catalog row, and a title filter such as `manage resources` cannot be satisfied by a validation or server-error spec that never reaches a success path.
+To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM-02`.
 
 #### How to run the report
 
 ```bash
-yarn test:e2e:coverage              # scenario checklist: summary, categories, missing rows
-yarn test:e2e:coverage --uncovered  # every gap, plus the spec path each one expects
-yarn test:e2e:coverage --verbose    # every row, plus the test() title that counted
+yarn test:e2e:coverage            # summary, missing scenarios, breakdown by kind and area
+yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
+yarn test:e2e:coverage:gate       # exits 1 below 90% required coverage
 ```
 
-Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). Two more flags for less common needs: `--routes` for the URL table only, and `--json` for machine-readable output. `--help` lists them all, and a mistyped flag is an error.
-
-Local gate, exits 1 below 90% required coverage and lists every gap: `yarn test:e2e:coverage:gate`. It reads source files only, no browser, and is not part of the default e2e CI job.
-
-The same report also lists page URLs a test opened. That only means "we opened the page," it says nothing about which behaviors were tested there, and it is a separate, weaker signal than the checklist above.
+Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). The report reads source files only: no browser, backend, or session is needed. The gate is not part of the default e2e CI job.
 
 #### What covered, partial, and missing mean
 
 | Result | What happened |
 |--------|----------------|
-| **covered** | A matching spec exists and has a real (not skipped) test |
-| **partial** | A matching spec exists, but every matching test is `skip` or `fixme` |
-| **missing** | No spec matches, or a spec matches but no `test()` title matches |
-
-Run with `--verbose` to see which `test()` title counted for each row, so you can spot a loose match.
+| **covered** | A test that runs is tagged with the scenario's id |
+| **partial** | Every test tagged with it is `skip` or `fixme` |
+| **missing** | No test is tagged with it |
 
 #### How to read an id
 
@@ -253,11 +240,12 @@ The full name of each area and kind of test is in `ID_PREFIXES` and `CATEGORIES`
 > [!NOTE]
 > This system is hand-authored and self-declared. It catches obvious gaps, it does not guarantee test quality.
 
-- **Title filters are fragile.** `title: "CREATE|UPDATE|DELETE|manage FAQ"` matches on `test()` names. Renaming a test can flip a row from covered to missing with no warning at the point of the rename, only at the next report run.
+- **The percentage is of the listed scenarios, not of the app.** A behavior nobody added to the catalog counts for nothing either way.
+- **A tag is a claim.** Nothing checks that a tagged test really proves its scenario. Run with `--verbose` to see which tests claim each row, and review tags like any other code.
+- **New behavior needs a row added by hand.** The report cannot tell that new code arrived without a scenario.
 - **The gate is not in CI.** `yarn test:e2e:coverage:gate` runs locally only. A regression is invisible until someone runs it by hand.
-- **Row quality is not enforced.** A `c(...)` row self-declares what "done" means. Nothing but ordinary PR review stops a title filter from being too broad or a spec fragment from matching the wrong file. `--verbose` surfaces the matched test title for a human to sanity-check, it does not block anything.
-- **Stale rows need manual cleanup.** There is no staleness detection. If a feature is removed or reshaped, its row stays missing until someone deletes or updates it, dragging the percentage down for reasons unrelated to real test gaps.
-- **90% is a calibrated floor, not a target.** It was set one point under the coverage measured right after the catalog was made honest, as a "do not regress" line, not a number chosen from a coverage-quality process. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
+- **Stale rows need manual cleanup.** If a feature is removed or reshaped, its row stays missing until someone deletes or updates it.
+- **90% is a floor, not a target.** It is a "do not regress" line. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
 
 <sub><a href="#top">Back to top.</a></sub>
 
