@@ -107,7 +107,7 @@ test.describe(
 
       test(
         "step 1 organization details has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@OC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateOrganizationModal(page);
@@ -129,7 +129,7 @@ test.describe(
 
       test(
         "step 2 location has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@OC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateOrganizationModal(page);
@@ -223,41 +223,48 @@ test.describe(
 
     // MARK: Full flow
 
-    test("full flow closes modal and navigates to new organization about page", async ({
-      page,
-    }) => {
-      const modal = newCreateOrganizationModal(page);
-      const timestamp = Date.now();
-      const orgName = `E2E New Org ${timestamp}`;
+    test(
+      "full flow closes modal and navigates to new organization about page",
+      { tag: "@OC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateOrganizationModal(page);
+        const timestamp = Date.now();
+        const orgName = `E2E New Org ${timestamp}`;
 
-      await modal.nameField.fill(orgName);
-      await modal.taglineField.fill("Created by Playwright.");
-      await modal.descriptionField.fill("Full flow organization create test.");
+        await modal.nameField.fill(orgName);
+        await modal.taglineField.fill("Created by Playwright.");
+        await modal.descriptionField.fill(
+          "Full flow organization create test."
+        );
 
-      await modal.getNextStepButton().click({ force: true });
-      await expect(modal.locationForm).toBeVisible();
+        await modal.getNextStepButton().click({ force: true });
+        await expect(modal.locationForm).toBeVisible();
 
-      await selectCountryInOrganizationModal(modal, E2E_GEO_REFERENCE_COUNTRY);
-      await modal.cityField.fill("Berlin");
+        await selectCountryInOrganizationModal(
+          modal,
+          E2E_GEO_REFERENCE_COUNTRY
+        );
+        await modal.cityField.fill("Berlin");
 
-      const createResponse = page.waitForResponse(
-        isPostCreateOrganizationResponse,
-        { timeout: 30000 }
-      );
+        const createResponse = page.waitForResponse(
+          isPostCreateOrganizationResponse,
+          { timeout: 30000 }
+        );
 
-      await modal.submitLocationButton.click();
+        await modal.submitLocationButton.click();
 
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST organization expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST organization expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
 
-      await expect(modal.root).not.toBeVisible({ timeout: 20000 });
-      await expect(page).toHaveURL(/\/organizations\/[^/]+\/about/, {
-        timeout: 15000,
-      });
-    });
+        await expect(modal.root).not.toBeVisible({ timeout: 20000 });
+        await expect(page).toHaveURL(/\/organizations\/[^/]+\/about/, {
+          timeout: 15000,
+        });
+      }
+    );
 
     // MARK: Create API errors
 

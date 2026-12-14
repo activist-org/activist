@@ -83,50 +83,54 @@ test.describe(
 
     // MARK: View
 
-    test("User can view group resources", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupResourcesPage } = organizationPage;
+    test(
+      "User can view group resources",
+      { tag: "@GR-DISP-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupResourcesPage } = organizationPage;
 
-      // Wait for resources to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for resources to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for either resources or empty state to appear.
-      await expect(async () => {
-        const resourcesListVisible = await groupResourcesPage.resourcesList
-          .isVisible()
-          .catch(() => false);
-        const emptyStateVisible = await groupResourcesPage.emptyState
-          .isVisible()
-          .catch(() => false);
-        expect(resourcesListVisible || emptyStateVisible).toBe(true);
-      }).toPass();
+        // Wait for either resources or empty state to appear.
+        await expect(async () => {
+          const resourcesListVisible = await groupResourcesPage.resourcesList
+            .isVisible()
+            .catch(() => false);
+          const emptyStateVisible = await groupResourcesPage.emptyState
+            .isVisible()
+            .catch(() => false);
+          expect(resourcesListVisible || emptyStateVisible).toBe(true);
+        }).toPass();
 
-      // Check if resources exist or empty state is shown.
-      const resourceCount = await groupResourcesPage.getResourceCount();
+        // Check if resources exist or empty state is shown.
+        const resourceCount = await groupResourcesPage.getResourceCount();
 
-      if (resourceCount > 0) {
-        // Verify resources list is visible.
-        await expect(groupResourcesPage.resourcesList).toBeVisible();
-        await expect(groupResourcesPage.resourceCards.first()).toBeVisible();
+        if (resourceCount > 0) {
+          // Verify resources list is visible.
+          await expect(groupResourcesPage.resourcesList).toBeVisible();
+          await expect(groupResourcesPage.resourceCards.first()).toBeVisible();
 
-        // Verify first resource has required elements.
-        const firstResourceCard = groupResourcesPage.getResourceCard(0);
-        await expect(firstResourceCard).toBeVisible();
+          // Verify first resource has required elements.
+          const firstResourceCard = groupResourcesPage.getResourceCard(0);
+          await expect(firstResourceCard).toBeVisible();
 
-        const firstResourceLink = groupResourcesPage.getResourceLink(0);
-        await expect(firstResourceLink).toBeVisible();
-        await expect(firstResourceLink).toHaveAttribute("href", /.+/);
+          const firstResourceLink = groupResourcesPage.getResourceLink(0);
+          await expect(firstResourceLink).toBeVisible();
+          await expect(firstResourceLink).toHaveAttribute("href", /.+/);
 
-        // Verify resource icon is visible.
-        const firstResourceIcon = groupResourcesPage.getResourceIcon(0);
-        await expect(firstResourceIcon).toBeVisible();
-      } else {
-        // Verify empty state is shown when no resources.
-        await expect(groupResourcesPage.emptyState).toBeVisible();
-        await expect(groupResourcesPage.emptyStateMessage).toBeVisible();
+          // Verify resource icon is visible.
+          const firstResourceIcon = groupResourcesPage.getResourceIcon(0);
+          await expect(firstResourceIcon).toBeVisible();
+        } else {
+          // Verify empty state is shown when no resources.
+          await expect(groupResourcesPage.emptyState).toBeVisible();
+          await expect(groupResourcesPage.emptyStateMessage).toBeVisible();
+        }
       }
-    });
+    );
 
     // MARK: Share
 

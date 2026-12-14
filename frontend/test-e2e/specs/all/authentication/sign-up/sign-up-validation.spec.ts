@@ -76,80 +76,84 @@ test.describe(
 
     // MARK: Pass Strength
 
-    test("Page shows user password strength rating", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
-      const passwordStrength = newPasswordStrength(page);
+    test(
+      "Page shows user password strength rating",
+      { tag: "@A-VAL-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
+        const passwordStrength = newPasswordStrength(page);
 
-      const passwords: {
-        password: string;
-        expected: {
-          text: string;
-          color: RegExp | "";
-          progress: RegExp;
-        };
-      }[] = [
-        {
-          password: "a",
+        const passwords: {
+          password: string;
           expected: {
-            text: RATING.VERY_WEAK,
-            color: COLOR.RED ?? "",
-            progress: PROGRESS.P20,
+            text: string;
+            color: RegExp | "";
+            progress: RegExp;
+          };
+        }[] = [
+          {
+            password: "a",
+            expected: {
+              text: RATING.VERY_WEAK,
+              color: COLOR.RED ?? "",
+              progress: PROGRESS.P20,
+            },
           },
-        },
-        {
-          password: "Activis",
-          expected: {
-            text: RATING.WEAK,
-            color: COLOR.ORANGE ?? "",
-            progress: PROGRESS.P40,
+          {
+            password: "Activis",
+            expected: {
+              text: RATING.WEAK,
+              color: COLOR.ORANGE ?? "",
+              progress: PROGRESS.P40,
+            },
           },
-        },
-        {
-          password: "Activist4Climat",
-          expected: {
-            text: RATING.MEDIUM,
-            color: COLOR.YELLOW ?? "",
-            progress: PROGRESS.P60,
+          {
+            password: "Activist4Climat",
+            expected: {
+              text: RATING.MEDIUM,
+              color: COLOR.YELLOW ?? "",
+              progress: PROGRESS.P60,
+            },
           },
-        },
-        {
-          password: "Activist4ClimateChange",
-          expected: {
-            text: RATING.STRONG,
-            color: COLOR.GREEN ?? "",
-            progress: PROGRESS.P80,
+          {
+            password: "Activist4ClimateChange",
+            expected: {
+              text: RATING.STRONG,
+              color: COLOR.GREEN ?? "",
+              progress: PROGRESS.P80,
+            },
           },
-        },
-        {
-          password: "Activist4ClimateChange!",
-          expected: {
-            text: RATING.VERY_STRONG,
-            color: COLOR.PRIMARY_TEXT ?? "",
-            progress: PROGRESS.P100,
+          {
+            password: "Activist4ClimateChange!",
+            expected: {
+              text: RATING.VERY_STRONG,
+              color: COLOR.PRIMARY_TEXT ?? "",
+              progress: PROGRESS.P100,
+            },
           },
-        },
-        {
-          password: "",
-          expected: {
-            text: RATING.INVALID,
-            color: COLOR.NONE ?? "",
-            progress: PROGRESS.P20,
+          {
+            password: "",
+            expected: {
+              text: RATING.INVALID,
+              color: COLOR.NONE ?? "",
+              progress: PROGRESS.P20,
+            },
           },
-        },
-      ];
+        ];
 
-      for (const { password, expected } of passwords) {
-        await signUpPage.passwordInput.fill(password);
+        for (const { password, expected } of passwords) {
+          await signUpPage.passwordInput.fill(password);
 
-        await expect(passwordStrength.text).toContainText(expected.text);
-        await passwordStrength.expectProgress(expected.progress);
-        await passwordStrength.expectColor(expected.color);
+          await expect(passwordStrength.text).toContainText(expected.text);
+          await passwordStrength.expectProgress(expected.progress);
+          await passwordStrength.expectColor(expected.color);
+        }
       }
-    });
+    );
 
     // MARK: Captcha
 
-    test("Page displays captcha", async ({ page }) => {
+    test("Page displays captcha", { tag: "@A-VAL-02" }, async ({ page }) => {
       const signUpPage = newSignUpPage(page);
 
       await expect(signUpPage.captcha).toBeVisible();
@@ -157,53 +161,63 @@ test.describe(
 
     // MARK: Password Validation
 
-    test("Page shows error for mismatched passwords", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
+    test(
+      "Page shows error for mismatched passwords",
+      { tag: "@A-VAL-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
 
-      await signUpPage.usernameInput.fill("testuser");
-      await signUpPage.emailInput.fill("test@example.com");
-      await signUpPage.passwordInput.fill("Activist123!?");
-      await signUpPage.repeatPasswordInput.fill("Different123!?");
+        await signUpPage.usernameInput.fill("testuser");
+        await signUpPage.emailInput.fill("test@example.com");
+        await signUpPage.passwordInput.fill("Activist123!?");
+        await signUpPage.repeatPasswordInput.fill("Different123!?");
 
-      if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
-        await signUpPage.captcha.click();
+        if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
+          await signUpPage.captcha.click();
+        }
+        await signUpPage.termsCheckbox.click();
+        await signUpPage.submitButton.click();
+
+        await expect(
+          page.getByRole("alert").filter({
+            hasText: new RegExp(
+              getEnglishText("i18n.pages.auth._global.password_not_matched"),
+              "i"
+            ),
+          })
+        ).toBeVisible();
       }
-      await signUpPage.termsCheckbox.click();
-      await signUpPage.submitButton.click();
+    );
 
-      await expect(
-        page.getByRole("alert").filter({
-          hasText: new RegExp(
-            getEnglishText("i18n.pages.auth._global.password_not_matched"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-    });
+    test(
+      "Page shows error for weak password",
+      { tag: "@A-VAL-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
 
-    test("Page shows error for weak password", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
+        await signUpPage.usernameInput.fill("testuser");
+        await signUpPage.emailInput.fill("test@example.com");
+        await signUpPage.passwordInput.fill("weak");
+        await signUpPage.repeatPasswordInput.fill("weak");
 
-      await signUpPage.usernameInput.fill("testuser");
-      await signUpPage.emailInput.fill("test@example.com");
-      await signUpPage.passwordInput.fill("weak");
-      await signUpPage.repeatPasswordInput.fill("weak");
+        if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
+          await signUpPage.captcha.click();
+        }
+        await signUpPage.termsCheckbox.click();
+        await signUpPage.submitButton.click();
 
-      if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
-        await signUpPage.captcha.click();
+        await expect(
+          page.getByRole("alert").filter({
+            hasText: new RegExp(
+              getEnglishText(
+                "i18n.pages.auth._global.password_rule_not_correct"
+              ),
+              "i"
+            ),
+          })
+        ).toBeVisible();
       }
-      await signUpPage.termsCheckbox.click();
-      await signUpPage.submitButton.click();
-
-      await expect(
-        page.getByRole("alert").filter({
-          hasText: new RegExp(
-            getEnglishText("i18n.pages.auth._global.password_rule_not_correct"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-    });
+    );
 
     // MARK: Navigation
 

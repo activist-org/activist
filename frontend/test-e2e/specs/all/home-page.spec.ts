@@ -15,64 +15,76 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Home Page", { tag: ["@desktop", "@mobile"] }, () => {
-  test("Topics filter should expand or hide on click", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "Topics filter should expand or hide on click",
+    { tag: ["@H-DISP-01", "@H-INT-01"] },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    const { topicsFilter } = newHomePage(page);
+      const { topicsFilter } = newHomePage(page);
 
-    await withTestStep(testInfo, "Click topics filter to expand", async () => {
-      await topicsFilter.getByRole("button").click();
-      await expect(topicsFilter.getByRole("listbox")).toBeVisible();
-    });
+      await withTestStep(
+        testInfo,
+        "Click topics filter to expand",
+        async () => {
+          await topicsFilter.getByRole("button").click();
+          await expect(topicsFilter.getByRole("listbox")).toBeVisible();
+        }
+      );
 
-    await withTestStep(testInfo, "Click topics filter to hide", async () => {
-      await topicsFilter.getByRole("button").click();
-      await expect(topicsFilter.getByRole("listbox")).toBeHidden();
-    });
-  });
+      await withTestStep(testInfo, "Click topics filter to hide", async () => {
+        await topicsFilter.getByRole("button").click();
+        await expect(topicsFilter.getByRole("listbox")).toBeHidden();
+      });
+    }
+  );
 
   // Keyboard shortcut (Ctrl/Cmd+K) is desktop-only; no mobile entry point in the app.
-  test("User can use search modal with CTRL+'K'", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "User can use search modal with CTRL+'K'",
+    { tag: "@H-INT-02" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    test.skip(
-      testInfo.project?.name === "Mobile Chrome",
-      "CTRL+K is a desktop keyboard shortcut"
-    );
+      test.skip(
+        testInfo.project?.name === "Mobile Chrome",
+        "CTRL+K is a desktop keyboard shortcut"
+      );
 
-    const searchModal = newSearchModal(page);
+      const searchModal = newSearchModal(page);
 
-    await withTestStep(testInfo, "Open search modal with CTRL+K", async () => {
-      await pressControlKey(page, "K");
-      await expect(searchModal.input).toBeVisible();
-    });
+      await withTestStep(
+        testInfo,
+        "Open search modal with CTRL+K",
+        async () => {
+          await pressControlKey(page, "K");
+          await expect(searchModal.input).toBeVisible();
+        }
+      );
 
-    await withTestStep(
-      testInfo,
-      "Perform search and verify results",
-      async () => {
-        await searchModal.input.fill("test search");
-        await expect(searchModal.root).toContainText(
-          /no results for: test search/i
-        );
-      }
-    );
+      await withTestStep(
+        testInfo,
+        "Perform search and verify results",
+        async () => {
+          await searchModal.input.fill("test search");
+          await expect(searchModal.root).toContainText(
+            /no results for: test search/i
+          );
+        }
+      );
 
-    await withTestStep(testInfo, "Close search modal", async () => {
-      await searchModal.input.fill("");
-      await searchModal.input.press("Escape");
-      await expect(searchModal.root).not.toBeAttached({ timeout: 15000 });
-    });
-  });
+      await withTestStep(testInfo, "Close search modal", async () => {
+        await searchModal.input.fill("");
+        await searchModal.input.press("Escape");
+        await expect(searchModal.root).not.toBeAttached({ timeout: 15000 });
+      });
+    }
+  );
 
   // Note: Check to make sure that this is eventually done for light and dark modes.
   test(
     "Home Page has no detectable accessibility issues",
-    { tag: "@accessibility" },
+    { tag: ["@accessibility", "@H-A11Y-01"] },
     async ({ page }, testInfo) => {
       logTestPath(testInfo);
 

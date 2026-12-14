@@ -19,7 +19,7 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
   // Override to run without authentication (tests sign-in menu).
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("User can open searchbar", async ({ page }) => {
+  test("User can open searchbar", { tag: "@H-INT-02" }, async ({ page }) => {
     const sidebarLeft = newSidebarLeft(page);
     const searchbar = newSearchbar(page);
 
@@ -30,44 +30,50 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
     await expect(searchbar.input).not.toBeVisible();
   });
 
-  test("User can open searchbar with CTRL+'/'", async ({ page }) => {
-    const sidebarLeft = newSidebarLeft(page);
-    const searchbar = newSearchbar(page);
+  test(
+    "User can open searchbar with CTRL+'/'",
+    { tag: "@H-INT-02" },
+    async ({ page }) => {
+      const sidebarLeft = newSidebarLeft(page);
+      const searchbar = newSearchbar(page);
 
-    await sidebarLeft.close();
-    await sidebarLeft.expectIsCollapsed();
+      await sidebarLeft.close();
+      await sidebarLeft.expectIsCollapsed();
 
-    await pressControlKey(page, "/");
-    await sidebarLeft.expectIsExpanded("CTRL+'/' should expand left sidebar");
-    await sidebarLeft.expectIsLockedOpen(
-      "CTRL+'/' should lock left sidebar open"
-    );
-    await expect(searchbar.input).toBeFocused();
+      await pressControlKey(page, "/");
+      await sidebarLeft.expectIsExpanded("CTRL+'/' should expand left sidebar");
+      await sidebarLeft.expectIsLockedOpen(
+        "CTRL+'/' should lock left sidebar open"
+      );
+      await expect(searchbar.input).toBeFocused();
 
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.mouseLeave();
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.mouseLeave();
 
-    // Verify searchbar is no longer visible/focused when sidebar is closed.
-    await expect(searchbar.input).not.toBeVisible();
-  });
-
-  test("Navigation main options: Events and Organizations", async ({
-    page,
-  }) => {
-    const { eventsLink, organizationsLink } = newMainNavOptions(page);
-
-    const links = [
-      { link: organizationsLink, path: "/organizations" },
-      { link: eventsLink, path: "/events" },
-    ];
-
-    for (const { link, path } of links) {
-      await link.click();
-
-      await page.waitForURL(`**${path}`);
-      expect(page.url()).toContain(path);
+      // Verify searchbar is no longer visible/focused when sidebar is closed.
+      await expect(searchbar.input).not.toBeVisible();
     }
-  });
+  );
+
+  test(
+    "Navigation main options: Events and Organizations",
+    { tag: "@H-NAV-01" },
+    async ({ page }) => {
+      const { eventsLink, organizationsLink } = newMainNavOptions(page);
+
+      const links = [
+        { link: organizationsLink, path: "/organizations" },
+        { link: eventsLink, path: "/events" },
+      ];
+
+      for (const { link, path } of links) {
+        await link.click();
+
+        await page.waitForURL(`**${path}`);
+        expect(page.url()).toContain(path);
+      }
+    }
+  );
 
   test("Navigation submenus: Info and Join activist", async ({ page }) => {
     const infoMenu = newInfoMenu(page);

@@ -15,34 +15,40 @@ test.describe(
   "Organization FAQ Empty States",
   { tag: ["@desktop", "@mobile"] },
   () => {
-    test("Admin sees the empty state with the create button when no FAQs exist", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const faqPage = newOrganizationFAQPage(page);
+    test(
+      "Admin sees the empty state with the create button when no FAQs exist",
+      { tag: "@OF-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const faqPage = newOrganizationFAQPage(page);
 
-      await routeMockPublicOrganizationDetail(
-        page,
-        MOCK_ORGANIZATION_EMPTY_STATE_ID,
-        mockOrganizationDetailPayload(MOCK_ORGANIZATION_EMPTY_STATE_ID, {
-          faqEntries: [],
-        })
-      );
+        await routeMockPublicOrganizationDetail(
+          page,
+          MOCK_ORGANIZATION_EMPTY_STATE_ID,
+          mockOrganizationDetailPayload(MOCK_ORGANIZATION_EMPTY_STATE_ID, {
+            faqEntries: [],
+          })
+        );
 
-      await page.goto(`/organizations/${MOCK_ORGANIZATION_EMPTY_STATE_ID}/faq`);
+        await page.goto(
+          `/organizations/${MOCK_ORGANIZATION_EMPTY_STATE_ID}/faq`
+        );
 
-      await expect(
-        page.getByText(
-          getEnglishText("i18n.components.empty_state.message_with_permission")
-        )
-      ).toBeVisible();
-      await expect(faqPage.newFAQButton).toBeVisible();
-      await expect(faqPage.faqList).toBeHidden();
-    });
+        await expect(
+          page.getByText(
+            getEnglishText(
+              "i18n.components.empty_state.message_with_permission"
+            )
+          )
+        ).toBeVisible();
+        await expect(faqPage.newFAQButton).toBeVisible();
+        await expect(faqPage.faqList).toBeHidden();
+      }
+    );
 
     test(
       "Viewer sees the empty state without the create button",
-      { tag: ["@member"] },
+      { tag: ["@member", "@OF-EMPTY-01"] },
       async ({ browser }, testInfo) => {
         logTestPath(testInfo);
         const context = await browser.newContext({
@@ -75,33 +81,39 @@ test.describe(
       }
     );
 
-    test("List is shown and empty state is hidden when FAQs exist", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const faqPage = newOrganizationFAQPage(page);
+    test(
+      "List is shown and empty state is hidden when FAQs exist",
+      { tag: "@OF-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const faqPage = newOrganizationFAQPage(page);
 
-      await routeMockPublicOrganizationDetail(
-        page,
-        MOCK_ORGANIZATION_EMPTY_STATE_ID,
-        mockOrganizationDetailPayload(MOCK_ORGANIZATION_EMPTY_STATE_ID, {
-          faqEntries: [sampleFaqEntryForMock()],
-        })
-      );
+        await routeMockPublicOrganizationDetail(
+          page,
+          MOCK_ORGANIZATION_EMPTY_STATE_ID,
+          mockOrganizationDetailPayload(MOCK_ORGANIZATION_EMPTY_STATE_ID, {
+            faqEntries: [sampleFaqEntryForMock()],
+          })
+        );
 
-      await page.goto(`/organizations/${MOCK_ORGANIZATION_EMPTY_STATE_ID}/faq`);
+        await page.goto(
+          `/organizations/${MOCK_ORGANIZATION_EMPTY_STATE_ID}/faq`
+        );
 
-      await expect(
-        page.getByText(
-          getEnglishText("i18n.components.empty_state.message_with_permission")
-        )
-      ).toBeHidden();
-      await expect(
-        page.getByText(
-          getEnglishText("i18n.components.empty_state.message_no_permission")
-        )
-      ).toBeHidden();
-      await expect(faqPage.faqList).toBeVisible();
-    });
+        await expect(
+          page.getByText(
+            getEnglishText(
+              "i18n.components.empty_state.message_with_permission"
+            )
+          )
+        ).toBeHidden();
+        await expect(
+          page.getByText(
+            getEnglishText("i18n.components.empty_state.message_no_permission")
+          )
+        ).toBeHidden();
+        await expect(faqPage.faqList).toBeVisible();
+      }
+    );
   }
 );

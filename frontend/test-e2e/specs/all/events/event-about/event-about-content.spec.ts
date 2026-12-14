@@ -35,74 +35,82 @@ test.describe(
   () => {
     test.setTimeout(60000); // increased timeout for slow dev mode loading
 
-    test("User can edit the About section", async ({ page }) => {
-      const eventPage = newEventPage(page);
-      const { aboutPage, editModal } = eventPage;
+    test(
+      "User can edit the About section",
+      { tag: "@EA-CRUD-01" },
+      async ({ page }) => {
+        const eventPage = newEventPage(page);
+        const { aboutPage, editModal } = eventPage;
 
-      // Ensure we're on the About page.
-      await expect(page).toHaveURL(/.*\/events\/.*\/about/, {});
+        // Ensure we're on the About page.
+        await expect(page).toHaveURL(/.*\/events\/.*\/about/, {});
 
-      // Wait for page to be ready.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for page to be ready.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for the about card to be visible.
-      await expect(aboutPage.aboutCard).toBeVisible({
-        timeout: 15000,
-      });
+        // Wait for the about card to be visible.
+        await expect(aboutPage.aboutCard).toBeVisible({
+          timeout: 15000,
+        });
 
-      // Wait for edit icon to be available (auth state should be loaded).
-      await expect(aboutPage.aboutCardEditIcon).toBeVisible({});
+        // Wait for edit icon to be available (auth state should be loaded).
+        await expect(aboutPage.aboutCardEditIcon).toBeVisible({});
 
-      // Click the edit icon to open the edit modal.
-      await aboutPage.aboutCardEditIcon.click();
+        // Click the edit icon to open the edit modal.
+        await aboutPage.aboutCardEditIcon.click();
 
-      // Verify the edit modal appears.
-      await expect(editModal.modal).toBeVisible();
+        // Verify the edit modal appears.
+        await expect(editModal.modal).toBeVisible();
 
-      // Verify the form and its fields are present.
-      const editForm = editModal.form(editModal.modal);
-      await expect(editForm).toBeVisible();
+        // Verify the form and its fields are present.
+        const editForm = editModal.form(editModal.modal);
+        await expect(editForm).toBeVisible();
 
-      // Verify specific editable text fields.
-      const descriptionField = editModal.descriptionField(editModal.modal);
-      await expect(descriptionField).toBeVisible();
+        // Verify specific editable text fields.
+        const descriptionField = editModal.descriptionField(editModal.modal);
+        await expect(descriptionField).toBeVisible();
 
-      // Close the modal.
-      const closeButton = editModal.modal.getByTestId("modal-close-button");
-      await expect(closeButton).toBeVisible();
-      await closeButton.click({ force: true });
+        // Close the modal.
+        const closeButton = editModal.modal.getByTestId("modal-close-button");
+        await expect(closeButton).toBeVisible();
+        await closeButton.click({ force: true });
 
-      // Verify modal is closed.
-      await expect(editModal.modal).not.toBeVisible();
-    });
+        // Verify modal is closed.
+        await expect(editModal.modal).not.toBeVisible();
+      }
+    );
 
-    test("User can edit the Get Involved section", async ({ page }) => {
-      const eventPage = newEventPage(page);
-      const { aboutPage, editModal } = eventPage;
+    test(
+      "User can edit the Get Involved section",
+      { tag: "@EA-CRUD-01" },
+      async ({ page }) => {
+        const eventPage = newEventPage(page);
+        const { aboutPage, editModal } = eventPage;
 
-      // Wait for the get involved card to be visible.
-      await expect(aboutPage.getInvolvedCard).toBeVisible({
-        timeout: 15000,
-      });
+        // Wait for the get involved card to be visible.
+        await expect(aboutPage.getInvolvedCard).toBeVisible({
+          timeout: 15000,
+        });
 
-      // Click the edit icon on Get Involved card.
-      await aboutPage.getInvolvedCardEditIcon.click();
+        // Click the edit icon on Get Involved card.
+        await aboutPage.getInvolvedCardEditIcon.click();
 
-      // Verify the edit modal appears.
-      await expect(editModal.modal).toBeVisible();
+        // Verify the edit modal appears.
+        await expect(editModal.modal).toBeVisible();
 
-      // Verify the form fields are present.
-      const editForm = editModal.form(editModal.modal);
-      await expect(editForm).toBeVisible();
+        // Verify the form fields are present.
+        const editForm = editModal.form(editModal.modal);
+        await expect(editForm).toBeVisible();
 
-      // Close the modal.
-      const closeButton = editModal.modal.getByTestId("modal-close-button");
-      await expect(closeButton).toBeVisible();
-      await closeButton.click({ force: true });
+        // Close the modal.
+        const closeButton = editModal.modal.getByTestId("modal-close-button");
+        await expect(closeButton).toBeVisible();
+        await closeButton.click({ force: true });
 
-      // Verify modal is closed.
-      await expect(editModal.modal).not.toBeVisible();
-    });
+        // Verify modal is closed.
+        await expect(editModal.modal).not.toBeVisible();
+      }
+    );
 
     test("Shows error toast and keeps modal open when update texts returns 500", async ({
       page,
@@ -151,54 +159,58 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("User can expand and collapse About text", async ({ page }) => {
-      const eventPage = newEventPage(page);
-      const { aboutPage } = eventPage;
+    test(
+      "User can expand and collapse About text",
+      { tag: "@EA-DISP-01" },
+      async ({ page }) => {
+        const eventPage = newEventPage(page);
+        const { aboutPage } = eventPage;
 
-      // Wait for about card to be visible.
-      await expect(aboutPage.aboutCard).toBeVisible({
-        timeout: 15000,
-      });
+        // Wait for about card to be visible.
+        await expect(aboutPage.aboutCard).toBeVisible({
+          timeout: 15000,
+        });
 
-      // Check if expand button exists (only if text is long enough).
-      const expandButton = page.getByRole("button", {
-        name: new RegExp(
-          getEnglishText(
-            "i18n.components.card.about._global.full_text_aria_label"
-          ),
-          "i"
-        ),
-      });
-      const expandButtonVisible = await expandButton
-        .isVisible()
-        .catch(() => false);
-
-      if (expandButtonVisible) {
-        // Click expand button.
-        await expandButton.click();
-
-        // Verify collapse button is now visible.
-        const collapseButton = page.getByRole("button", {
+        // Check if expand button exists (only if text is long enough).
+        const expandButton = page.getByRole("button", {
           name: new RegExp(
             getEnglishText(
-              "i18n.components.card.about._global.reduce_text_aria_label"
+              "i18n.components.card.about._global.full_text_aria_label"
             ),
             "i"
           ),
         });
-        await expect(collapseButton).toBeVisible();
+        const expandButtonVisible = await expandButton
+          .isVisible()
+          .catch(() => false);
 
-        // Click collapse button.
-        await collapseButton.click();
-        // Verify expand button is visible again.
-        await expect(expandButton).toBeVisible();
-      } else {
-        // Skip test if text is not long enough to require expansion.
-        test.skip(
-          expandButtonVisible,
-          "About text is not long enough to test expand/collapse"
-        );
+        if (expandButtonVisible) {
+          // Click expand button.
+          await expandButton.click();
+
+          // Verify collapse button is now visible.
+          const collapseButton = page.getByRole("button", {
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.card.about._global.reduce_text_aria_label"
+              ),
+              "i"
+            ),
+          });
+          await expect(collapseButton).toBeVisible();
+
+          // Click collapse button.
+          await collapseButton.click();
+          // Verify expand button is visible again.
+          await expect(expandButton).toBeVisible();
+        } else {
+          // Skip test if text is not long enough to require expansion.
+          test.skip(
+            expandButtonVisible,
+            "About text is not long enough to test expand/collapse"
+          );
+        }
       }
-    });
+    );
   }
 );

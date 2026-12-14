@@ -31,26 +31,28 @@ test.describe(
   () => {
     test.setTimeout(60000); // increased timeout for slow dev mode loading
 
-    test("Organization About Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization About Page has no detectable accessibility issues",
+      { tag: "@OA-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization About Page",
-          page,
-          testInfo
-        );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization About Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
     test("User can share the organization page", async ({ page }, testInfo) => {
       logTestPath(testInfo);

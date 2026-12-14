@@ -66,58 +66,64 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Get event 500 shows fatal error page with API message", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Get event 500 shows fatal error page with API message",
+      { tag: "@EA-ERR-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await routeMockEventDetail(page, 500, {
-        detail: "E2E: event detail request failed.",
-      });
+        await routeMockEventDetail(page, 500, {
+          detail: "E2E: event detail request failed.",
+        });
 
-      await page.goto(`/events/${MOCK_EVENT_ID}/about`);
+        await page.goto(`/events/${MOCK_EVENT_ID}/about`);
 
-      await expectNuxtFatalErrorPage(
-        page,
-        500,
-        /E2E: event detail request failed/i
-      );
-    });
+        await expectNuxtFatalErrorPage(
+          page,
+          500,
+          /E2E: event detail request failed/i
+        );
+      }
+    );
 
-    test("Not found (404) shows fatal error page with API detail", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Not found (404) shows fatal error page with API detail",
+      { tag: "@EA-ERR-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await routeMockEventDetail(page, 404, {
-        detail: "E2E: no event with this identifier.",
-      });
+        await routeMockEventDetail(page, 404, {
+          detail: "E2E: no event with this identifier.",
+        });
 
-      await page.goto(`/events/${MOCK_EVENT_ID}/about`);
+        await page.goto(`/events/${MOCK_EVENT_ID}/about`);
 
-      await expectNuxtFatalErrorPage(
-        page,
-        404,
-        /E2E: no event with this identifier/i
-      );
-    });
+        await expectNuxtFatalErrorPage(
+          page,
+          404,
+          /E2E: no event with this identifier/i
+        );
+      }
+    );
 
-    test("Forbidden (403) shows fatal error page with API detail", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Forbidden (403) shows fatal error page with API detail",
+      { tag: "@EA-ERR-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await routeMockEventDetail(page, 403, {
-        detail: "E2E: you cannot view this event.",
-      });
+        await routeMockEventDetail(page, 403, {
+          detail: "E2E: you cannot view this event.",
+        });
 
-      await page.goto(`/events/${MOCK_EVENT_ID}/about`);
+        await page.goto(`/events/${MOCK_EVENT_ID}/about`);
 
-      await expectNuxtFatalErrorPage(
-        page,
-        403,
-        /E2E: you cannot view this event/i
-      );
-    });
+        await expectNuxtFatalErrorPage(
+          page,
+          403,
+          /E2E: you cannot view this event/i
+        );
+      }
+    );
   }
 );

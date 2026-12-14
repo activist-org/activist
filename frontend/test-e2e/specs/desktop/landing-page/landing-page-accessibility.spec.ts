@@ -28,7 +28,7 @@ test.describe(
     // Note: Check to make sure that this is eventually done for light and dark modes.
     test(
       "Landing Page has no detectable accessibility issues",
-      { tag: "@accessibility" },
+      { tag: ["@accessibility", "@L-A11Y-01"] },
       async ({ page }, testInfo) => {
         logTestPath(testInfo);
 

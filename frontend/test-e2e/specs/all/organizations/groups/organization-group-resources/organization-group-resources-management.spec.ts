@@ -48,128 +48,134 @@ test.describe(
   () => {
     // MARK: CRUD Operations
 
-    test("User can manage resources (CREATE, UPDATE, DELETE)", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "User can manage resources (CREATE, UPDATE, DELETE)",
+      { tag: "@GR-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      const { groupResourcesPage } = newOrganizationPage(page);
+        const { groupResourcesPage } = newOrganizationPage(page);
 
-      await page.waitForLoadState("domcontentloaded");
-      await expect(
-        groupResourcesPage.resourceCards
-          .first()
-          .or(groupResourcesPage.emptyState)
-      ).toBeVisible({ timeout: 15000 });
+        await page.waitForLoadState("domcontentloaded");
+        await expect(
+          groupResourcesPage.resourceCards
+            .first()
+            .or(groupResourcesPage.emptyState)
+        ).toBeVisible({ timeout: 15000 });
 
-      const timestamp = Date.now();
-      const name = `Test Resource ${timestamp}`;
-      const updatedName = `Updated Resource ${timestamp}`;
+        const timestamp = Date.now();
+        const name = `Test Resource ${timestamp}`;
+        const updatedName = `Updated Resource ${timestamp}`;
 
-      // MARK: Create
+        // MARK: Create
 
-      await expect(groupResourcesPage.newResourceButton).toBeVisible();
-      await expect(groupResourcesPage.newResourceButton).toBeEnabled();
-      await groupResourcesPage.newResourceButton.click();
+        await expect(groupResourcesPage.newResourceButton).toBeVisible();
+        await expect(groupResourcesPage.newResourceButton).toBeEnabled();
+        await groupResourcesPage.newResourceButton.click();
 
-      const createModal = groupResourcesPage.resourceModal;
-      await expect(createModal).toBeVisible();
+        const createModal = groupResourcesPage.resourceModal;
+        await expect(createModal).toBeVisible();
 
-      await groupResourcesPage.fillResourceForm(
-        createModal,
-        name,
-        `Created by e2e run ${timestamp}.`,
-        `https://example.org/${timestamp}`
-      );
+        await groupResourcesPage.fillResourceForm(
+          createModal,
+          name,
+          `Created by e2e run ${timestamp}.`,
+          `https://example.org/${timestamp}`
+        );
 
-      // Register the listener before the click so a fast response is not missed.
-      const createResponse = page.waitForResponse(
-        (res) =>
-          res.request().method() === "POST" &&
-          new URL(res.url()).pathname.includes("/communities/group_resources"),
-        { timeout: 20000 }
-      );
-      await groupResourcesPage.submitResourceForm(createModal);
+        // Register the listener before the click so a fast response is not missed.
+        const createResponse = page.waitForResponse(
+          (res) =>
+            res.request().method() === "POST" &&
+            new URL(res.url()).pathname.includes(
+              "/communities/group_resources"
+            ),
+          { timeout: 20000 }
+        );
+        await groupResourcesPage.submitResourceForm(createModal);
 
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST group resource expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST group resource expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
 
-      await expect(createModal).not.toBeVisible();
+        await expect(createModal).not.toBeVisible();
 
-      // Assert on this test's own card: the suite runs fullyParallel, so total
-      // counts are unreliable.
-      const createdCard = groupResourcesPage.resourceCardByName(name);
-      await expect(createdCard).toBeVisible();
+        // Assert on this test's own card: the suite runs fullyParallel, so total
+        // counts are unreliable.
+        const createdCard = groupResourcesPage.resourceCardByName(name);
+        await expect(createdCard).toBeVisible();
 
-      const resourceId = await createdCard.getAttribute("data-resource-id");
-      expect(resourceId).toBeTruthy();
+        const resourceId = await createdCard.getAttribute("data-resource-id");
+        expect(resourceId).toBeTruthy();
 
-      // MARK: Update
+        // MARK: Update
 
-      await groupResourcesPage.resourceEditButton(createdCard).click();
+        await groupResourcesPage.resourceEditButton(createdCard).click();
 
-      const editModal = groupResourcesPage.editResourceModal;
-      await expect(editModal).toBeVisible();
-      await groupResourcesPage
-        .getResourceNameInput(editModal)
-        .fill(updatedName);
+        const editModal = groupResourcesPage.editResourceModal;
+        await expect(editModal).toBeVisible();
+        await groupResourcesPage
+          .getResourceNameInput(editModal)
+          .fill(updatedName);
 
-      // Match this resource's PUT, not a concurrent reorder PUT.
-      const updateResponse = page.waitForResponse(
-        (res) =>
-          res.request().method() === "PUT" &&
-          new URL(res.url()).pathname.endsWith(
-            `/communities/group_resources/${resourceId}`
-          ),
-        { timeout: 20000 }
-      );
-      await groupResourcesPage.submitResourceForm(editModal);
+        // Match this resource's PUT, not a concurrent reorder PUT.
+        const updateResponse = page.waitForResponse(
+          (res) =>
+            res.request().method() === "PUT" &&
+            new URL(res.url()).pathname.endsWith(
+              `/communities/group_resources/${resourceId}`
+            ),
+          { timeout: 20000 }
+        );
+        await groupResourcesPage.submitResourceForm(editModal);
 
-      const updateRes = await updateResponse;
-      expect(
-        [200, 204].includes(updateRes.status()),
-        `PUT group resource expected 200 or 204, got ${updateRes.status()}`
-      ).toBe(true);
+        const updateRes = await updateResponse;
+        expect(
+          [200, 204].includes(updateRes.status()),
+          `PUT group resource expected 200 or 204, got ${updateRes.status()}`
+        ).toBe(true);
 
-      await expect(editModal).not.toBeVisible();
+        await expect(editModal).not.toBeVisible();
 
-      const updatedCard = groupResourcesPage.resourceCardByName(updatedName);
-      await expect(updatedCard).toBeVisible();
-      await expect(groupResourcesPage.resourceCardByName(name)).toHaveCount(0);
+        const updatedCard = groupResourcesPage.resourceCardByName(updatedName);
+        await expect(updatedCard).toBeVisible();
+        await expect(groupResourcesPage.resourceCardByName(name)).toHaveCount(
+          0
+        );
 
-      // MARK: Delete
+        // MARK: Delete
 
-      await groupResourcesPage.resourceDeleteButton(updatedCard).click();
+        await groupResourcesPage.resourceDeleteButton(updatedCard).click();
 
-      const confirmationModal = page.locator("#modal").first();
-      await expect(confirmationModal).toBeVisible({ timeout: 15000 });
+        const confirmationModal = page.locator("#modal").first();
+        await expect(confirmationModal).toBeVisible({ timeout: 15000 });
 
-      // ModalAlert does not await the parent's async delete handler, so the
-      // dialog can close before DELETE finishes: wait on the response first.
-      const deleteResponse = page.waitForResponse(
-        (res) =>
-          res.request().method() === "DELETE" &&
-          new URL(res.url()).pathname.endsWith(
-            `/communities/group_resources/${resourceId}`
-          ),
-        { timeout: 20000 }
-      );
-      await confirmationModal
-        .getByRole("button", { name: /confirm|yes|delete/i })
-        .click();
+        // ModalAlert does not await the parent's async delete handler, so the
+        // dialog can close before DELETE finishes: wait on the response first.
+        const deleteResponse = page.waitForResponse(
+          (res) =>
+            res.request().method() === "DELETE" &&
+            new URL(res.url()).pathname.endsWith(
+              `/communities/group_resources/${resourceId}`
+            ),
+          { timeout: 20000 }
+        );
+        await confirmationModal
+          .getByRole("button", { name: /confirm|yes|delete/i })
+          .click();
 
-      const deleteRes = await deleteResponse;
-      expect(
-        [200, 204].includes(deleteRes.status()),
-        `DELETE group resource expected 200 or 204, got ${deleteRes.status()}`
-      ).toBe(true);
+        const deleteRes = await deleteResponse;
+        expect(
+          [200, 204].includes(deleteRes.status()),
+          `DELETE group resource expected 200 or 204, got ${deleteRes.status()}`
+        ).toBe(true);
 
-      await expect(
-        groupResourcesPage.resourceCardByName(updatedName)
-      ).toHaveCount(0, { timeout: 20000 });
-    });
+        await expect(
+          groupResourcesPage.resourceCardByName(updatedName)
+        ).toHaveCount(0, { timeout: 20000 });
+      }
+    );
   }
 );

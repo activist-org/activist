@@ -15,7 +15,7 @@ test.describe("Sign out", () => {
 
   test(
     "User can sign out successfully",
-    { tag: ["@desktop", "@mobile"] },
+    { tag: ["@desktop", "@mobile", "@A-HAPPY-04"] },
     async ({ page }) => {
       // Verify we're signed in.
       const cookiesSignIn = await page.context().cookies();

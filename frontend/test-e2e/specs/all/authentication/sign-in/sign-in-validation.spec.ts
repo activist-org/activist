@@ -109,36 +109,42 @@ test.describe(
 
     // MARK: Error Handling
 
-    test("Page shows error for invalid credentials", async ({ page }) => {
-      const signInPage = newSignInPage(page);
+    test(
+      "Page shows error for invalid credentials",
+      { tag: "@A-VAL-01" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
 
-      await signInPage.usernameInput.fill("invaliduser");
-      await signInPage.passwordInput.fill("invaliduser");
+        await signInPage.usernameInput.fill("invaliduser");
+        await signInPage.passwordInput.fill("invaliduser");
 
-      // Click CAPTCHA if present.
-      const { captcha } = signInPage;
-      if (await captcha.isVisible()) {
-        await captcha.click();
+        // Click CAPTCHA if present.
+        const { captcha } = signInPage;
+        if (await captcha.isVisible()) {
+          await captcha.click();
+        }
+
+        await signInPage.signInButton.click();
+
+        // Wait for error toast to appear.
+        const errorToast = page.locator(
+          '[data-sonner-toast][data-type="error"]'
+        );
+        await expect(errorToast).toBeVisible();
+
+        // Verify error message content.
+        await expect(errorToast).toContainText(/invalid username or password/i);
+
+        // Verify we stay on sign-in page.
+        expect(page.url()).toContain("/auth/sign-in");
       }
-
-      await signInPage.signInButton.click();
-
-      // Wait for error toast to appear.
-      const errorToast = page.locator('[data-sonner-toast][data-type="error"]');
-      await expect(errorToast).toBeVisible();
-
-      // Verify error message content.
-      await expect(errorToast).toContainText(/invalid username or password/i);
-
-      // Verify we stay on sign-in page.
-      expect(page.url()).toContain("/auth/sign-in");
-    });
+    );
 
     // MARK: Accessibility
 
     test(
       "Sign In Page has no detectable accessibility issues",
-      { tag: "@accessibility" },
+      { tag: ["@accessibility", "@A-A11Y-01"] },
       async ({ page }, testInfo) => {
         logTestPath(testInfo);
 

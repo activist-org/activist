@@ -154,57 +154,61 @@ test.describe(
 
     // MARK: Location search form - empty submission
 
-    test("submitting empty search form shows required errors for all fields", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
+    test(
+      "submitting empty search form shows required errors for all fields",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
 
-      await modal.locationSearchButton.click();
+        await modal.locationSearchButton.click();
 
-      await expect(modal.locationForm).toBeVisible();
+        await expect(modal.locationForm).toBeVisible();
 
-      // FormSearchLocation.vue uses hardcoded English strings, not i18n keys.
-      await expect(modal.countrySearchError).toBeVisible();
-      await expect(modal.citySearchError).toBeVisible();
-      await expect(modal.streetSearchError).toBeVisible();
+        // FormSearchLocation.vue uses hardcoded English strings, not i18n keys.
+        await expect(modal.countrySearchError).toBeVisible();
+        await expect(modal.citySearchError).toBeVisible();
+        await expect(modal.streetSearchError).toBeVisible();
 
-      await expect(modal.countrySearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-      await expect(modal.citySearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-      await expect(modal.streetSearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-    });
+        await expect(modal.countrySearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+        await expect(modal.citySearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+        await expect(modal.streetSearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+      }
+    );
 
     // MARK: Location search form - partial submission
 
-    test("filling only country leaves errors on city and street", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
+    test(
+      "filling only country leaves errors on city and street",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
 
-      const countryButton = modal.locationSearchForm.getByRole("button", {
-        name: new RegExp(getEnglishText("i18n._global.country"), "i"),
-      });
-      await countryButton.click();
-      const firstCountry = page.getByRole("option").first();
-      await expect(firstCountry).toBeVisible({ timeout: 10000 });
-      await firstCountry.click();
-      await expect(page.getByRole("option").first()).toBeHidden({
-        timeout: 5000,
-      });
+        const countryButton = modal.locationSearchForm.getByRole("button", {
+          name: new RegExp(getEnglishText("i18n._global.country"), "i"),
+        });
+        await countryButton.click();
+        const firstCountry = page.getByRole("option").first();
+        await expect(firstCountry).toBeVisible({ timeout: 10000 });
+        await firstCountry.click();
+        await expect(page.getByRole("option").first()).toBeHidden({
+          timeout: 5000,
+        });
 
-      await modal.locationSearchButton.click();
+        await modal.locationSearchButton.click();
 
-      await expect(modal.countrySearchError).not.toBeVisible();
-      await expect(modal.citySearchError).toBeVisible();
-      await expect(modal.streetSearchError).toBeVisible();
-    });
+        await expect(modal.countrySearchError).not.toBeVisible();
+        await expect(modal.citySearchError).toBeVisible();
+        await expect(modal.streetSearchError).toBeVisible();
+      }
+    );
 
     // MARK: Location results - mocked results appear
 
@@ -233,36 +237,38 @@ test.describe(
 
     // MARK: Location results - submit without selecting shows Required
 
-    test("submitting without selecting a result shows Required error", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
-      await mockNominatim(page);
+    test(
+      "submitting without selecting a result shows Required error",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
+        await mockNominatim(page);
 
-      await fillAndSearch(modal, page, {
-        city: "Berlin",
-        street: "Unter den Linden 1",
-      });
+        await fillAndSearch(modal, page, {
+          city: "Berlin",
+          street: "Unter den Linden 1",
+        });
 
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
+        await expect(modal.locationResultsGroup).toContainText("Berlin", {
+          timeout: 10000,
+        });
 
-      // Use locationNextButton to avoid strict mode violation: the location
-      // step renders two Form submit buttons (search + picker).
-      await modal.locationNextButton.click();
+        // Use locationNextButton to avoid strict mode violation: the location
+        // step renders two Form submit buttons (search + picker).
+        await modal.locationNextButton.click();
 
-      // Still on location step - Zod rejects undefined with "Required".
-      // z.object({...}).nullable() allows null but not undefined; an unselected
-      // vee-validate radio group remains undefined, not null.
-      await expect(modal.locationForm).toBeVisible();
-      await expect(modal.locationError).toBeVisible();
-      const requiredText = getEnglishText("i18n._global.required");
-      await expect(modal.locationError).toContainText(requiredText);
+        // Still on location step - Zod rejects undefined with "Required".
+        // z.object({...}).nullable() allows null but not undefined; an unselected
+        // vee-validate radio group remains undefined, not null.
+        await expect(modal.locationForm).toBeVisible();
+        await expect(modal.locationError).toBeVisible();
+        const requiredText = getEnglishText("i18n._global.required");
+        await expect(modal.locationError).toContainText(requiredText);
 
-      await page.unrouteAll();
-    });
+        await page.unrouteAll();
+      }
+    );
 
     // MARK: Location results - selecting a result advances to time step
 

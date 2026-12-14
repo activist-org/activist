@@ -26,82 +26,86 @@ test.describe(
 
     // MARK: Empty State
 
-    test("Shows empty state with editable copy when group has no resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { groupResourcesPage } = newOrganizationPage(page);
+    test(
+      "Shows empty state with editable copy when group has no resources",
+      { tag: "@GR-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { groupResourcesPage } = newOrganizationPage(page);
 
-      await routeMockPublicGroupDetail(
-        page,
-        MOCK_GROUP_EMPTY_STATE_ID,
-        mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, { resources: [] })
-      );
-      await page.goto(
-        `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
-      );
+        await routeMockPublicGroupDetail(
+          page,
+          MOCK_GROUP_EMPTY_STATE_ID,
+          mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, { resources: [] })
+        );
+        await page.goto(
+          `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
+        );
 
-      await expect(groupResourcesPage.emptyState).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(groupResourcesPage.resourcesList).not.toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.resources_header"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.message_with_permission"
+        await expect(groupResourcesPage.emptyState).toBeVisible({
+          timeout: 15000,
+        });
+        await expect(groupResourcesPage.resourcesList).not.toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            name: new RegExp(
+              getEnglishText("i18n.components.empty_state.resources_header"),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", {
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.create_resource_aria_label"
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_with_permission"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(groupResourcesPage.newResourceButton).toBeVisible();
-    });
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("link", {
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.create_resource_aria_label"
+              ),
+              "i"
+            ),
+          })
+        ).toBeVisible();
+        await expect(groupResourcesPage.newResourceButton).toBeVisible();
+      }
+    );
 
     // MARK: Not Empty
 
-    test("Does not show empty state when group has resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { groupResourcesPage } = newOrganizationPage(page);
+    test(
+      "Does not show empty state when group has resources",
+      { tag: "@GR-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { groupResourcesPage } = newOrganizationPage(page);
 
-      await routeMockPublicGroupDetail(
-        page,
-        MOCK_GROUP_EMPTY_STATE_ID,
-        mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, {
-          resources: [sampleResourceForMock],
-        })
-      );
-      await page.goto(
-        `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
-      );
+        await routeMockPublicGroupDetail(
+          page,
+          MOCK_GROUP_EMPTY_STATE_ID,
+          mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, {
+            resources: [sampleResourceForMock],
+          })
+        );
+        await page.goto(
+          `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
+        );
 
-      await expect(groupResourcesPage.resourcesList).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(groupResourcesPage.resourceCards).toHaveCount(1);
-      await expect(groupResourcesPage.emptyState).not.toBeVisible();
-    });
+        await expect(groupResourcesPage.resourcesList).toBeVisible({
+          timeout: 15000,
+        });
+        await expect(groupResourcesPage.resourceCards).toHaveCount(1);
+        await expect(groupResourcesPage.emptyState).not.toBeVisible();
+      }
+    );
   }
 );
 
@@ -117,44 +121,48 @@ test.describe(
 
     // MARK: Empty State
 
-    test("Shows read-only empty state when group has no resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { groupResourcesPage } = newOrganizationPage(page);
+    test(
+      "Shows read-only empty state when group has no resources",
+      { tag: "@GR-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { groupResourcesPage } = newOrganizationPage(page);
 
-      await routeMockPublicGroupDetail(
-        page,
-        MOCK_GROUP_EMPTY_STATE_ID,
-        mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, { resources: [] })
-      );
-      await page.goto(
-        `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
-      );
+        await routeMockPublicGroupDetail(
+          page,
+          MOCK_GROUP_EMPTY_STATE_ID,
+          mockGroupDetailPayload(MOCK_GROUP_EMPTY_STATE_ID, { resources: [] })
+        );
+        await page.goto(
+          `/organizations/${MOCK_GROUP_EMPTY_STATE_ORG_ID}/groups/${MOCK_GROUP_EMPTY_STATE_ID}/resources`
+        );
 
-      await expect(groupResourcesPage.emptyState).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.message_no_permission"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", {
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.create_resource_aria_label"
+        await expect(groupResourcesPage.emptyState).toBeVisible({
+          timeout: 15000,
+        });
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_no_permission"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).not.toBeVisible();
-      await expect(groupResourcesPage.newResourceButton).not.toBeVisible();
-    });
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("link", {
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.create_resource_aria_label"
+              ),
+              "i"
+            ),
+          })
+        ).not.toBeVisible();
+        await expect(groupResourcesPage.newResourceButton).not.toBeVisible();
+      }
+    );
   }
 );

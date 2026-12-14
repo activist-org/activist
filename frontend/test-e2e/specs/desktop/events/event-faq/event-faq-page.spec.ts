@@ -15,32 +15,38 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Event FAQ Page", { tag: "@desktop" }, () => {
-  test("FAQ page displays correctly", async ({ page }) => {
-    const eventPage = newEventPage(page);
-    const { faqPage } = eventPage;
+  test(
+    "FAQ page displays correctly",
+    { tag: "@EF-DISP-01" },
+    async ({ page }) => {
+      const eventPage = newEventPage(page);
+      const { faqPage } = eventPage;
 
-    // Wait for page to load completely.
-    await page.waitForLoadState("domcontentloaded");
-    await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {
-      // Network might not go idle, continue anyway.
-    });
+      // Wait for page to load completely.
+      await page.waitForLoadState("domcontentloaded");
+      await page
+        .waitForLoadState("networkidle", { timeout: 15000 })
+        .catch(() => {
+          // Network might not go idle, continue anyway.
+        });
 
-    // Try to wait for FAQ cards to load (with timeout).
-    const faqCardsVisible = await faqPage.faqCards
-      .first()
-      .isVisible({ timeout: 15000 })
-      .catch(() => false);
+      // Try to wait for FAQ cards to load (with timeout).
+      const faqCardsVisible = await faqPage.faqCards
+        .first()
+        .isVisible({ timeout: 15000 })
+        .catch(() => false);
 
-    if (faqCardsVisible) {
-      // If there are FAQs, verify they are visible.
-      const faqCount = await faqPage.getFAQCount();
-      expect(faqCount).toBeGreaterThan(0);
-      await expect(faqPage.getFAQCard(0)).toBeVisible();
-    } else {
-      // If no FAQs loaded, verify empty state is displayed.
-      await expect(faqPage.emptyState).toBeVisible();
+      if (faqCardsVisible) {
+        // If there are FAQs, verify they are visible.
+        const faqCount = await faqPage.getFAQCount();
+        expect(faqCount).toBeGreaterThan(0);
+        await expect(faqPage.getFAQCard(0)).toBeVisible();
+      } else {
+        // If no FAQs loaded, verify empty state is displayed.
+        await expect(faqPage.emptyState).toBeVisible();
+      }
     }
-  });
+  );
 
   test("User can expand and collapse FAQ items", async ({ page }) => {
     const eventPage = newEventPage(page);

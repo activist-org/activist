@@ -91,7 +91,7 @@ test.describe(
 
       test(
         "step 1 group details has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@GC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateGroupModal(page);
@@ -113,7 +113,7 @@ test.describe(
 
       test(
         "step 2 location has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@GC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateGroupModal(page);
@@ -209,38 +209,42 @@ test.describe(
 
     // MARK: Full flow
 
-    test("full flow closes modal and navigates to new group about page", async ({
-      page,
-    }) => {
-      const modal = newCreateGroupModal(page);
-      const timestamp = Date.now();
-      const groupName = `E2E New Group ${timestamp}`;
+    test(
+      "full flow closes modal and navigates to new group about page",
+      { tag: "@GC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        const timestamp = Date.now();
+        const groupName = `E2E New Group ${timestamp}`;
 
-      await modal.nameField.fill(groupName);
-      await modal.taglineField.fill("Created by Playwright.");
-      await modal.descriptionField.fill("Full flow group create test.");
-      await selectFirstOrganization(modal);
+        await modal.nameField.fill(groupName);
+        await modal.taglineField.fill("Created by Playwright.");
+        await modal.descriptionField.fill("Full flow group create test.");
+        await selectFirstOrganization(modal);
 
-      await modal.getNextStepButton().click({ force: true });
-      await expect(modal.locationForm).toBeVisible();
-      // Country is pre-filled from the selected org's location data via a deferred
-      // resetForm (setTimeout 0) in Form.vue. Waiting for the country field to show
-      // a value ensures that resetForm has already fired – filling city before this
-      // would be cleared by the pending resetForm call.
-      await expect(modal.countryField).not.toHaveValue("", { timeout: 15000 });
+        await modal.getNextStepButton().click({ force: true });
+        await expect(modal.locationForm).toBeVisible();
+        // Country is pre-filled from the selected org's location data via a deferred
+        // resetForm (setTimeout 0) in Form.vue. Waiting for the country field to show
+        // a value ensures that resetForm has already fired – filling city before this
+        // would be cleared by the pending resetForm call.
+        await expect(modal.countryField).not.toHaveValue("", {
+          timeout: 15000,
+        });
 
-      await modal.cityField.fill("Berlin");
+        await modal.cityField.fill("Berlin");
 
-      await modal.submitLocationButton.click();
+        await modal.submitLocationButton.click();
 
-      // waitForURL is used instead of waitForResponse because on mobile the
-      // page navigates away fast enough that the response context is destroyed
-      // before waitForResponse can resolve, causing "Target page context closed".
-      await expect(page).toHaveURL(
-        /\/organizations\/[^/]+\/groups\/[^/]+\/about/,
-        { timeout: 30000 }
-      );
-    });
+        // waitForURL is used instead of waitForResponse because on mobile the
+        // page navigates away fast enough that the response context is destroyed
+        // before waitForResponse can resolve, causing "Target page context closed".
+        await expect(page).toHaveURL(
+          /\/organizations\/[^/]+\/groups\/[^/]+\/about/,
+          { timeout: 30000 }
+        );
+      }
+    );
 
     // MARK: Create API errors
 

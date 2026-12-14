@@ -178,21 +178,25 @@ test.describe(
 
     // MARK: Modal opens
 
-    test("modal opens with correct heading", async ({ page }) => {
-      const modal = newCreateEventModal(page);
-      await expect(modal.root).toBeVisible();
-      await expect(
-        modal.root.getByRole("heading", {
-          level: 2,
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.modal_create_event.create_new_event"
+    test(
+      "modal opens with correct heading",
+      { tag: "@EC-UI-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await expect(modal.root).toBeVisible();
+        await expect(
+          modal.root.getByRole("heading", {
+            level: 2,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.modal_create_event.create_new_event"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-    });
+          })
+        ).toBeVisible();
+      }
+    );
 
     // MARK: Accessibility by wizard step (modal subtree only)
 
@@ -201,7 +205,7 @@ test.describe(
 
       test(
         "step 1 event details has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@EC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateEventModal(page);
@@ -223,7 +227,7 @@ test.describe(
 
       test(
         "step 2 event type has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@EC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateEventModal(page);
@@ -245,7 +249,7 @@ test.describe(
 
       test(
         "step 3 link online has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@EC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateEventModal(page);
@@ -267,7 +271,7 @@ test.describe(
 
       test(
         "step 3 physical location has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@EC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateEventModal(page);
@@ -289,7 +293,7 @@ test.describe(
 
       test(
         "step 4 date and time has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@EC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateEventModal(page);
@@ -461,122 +465,130 @@ test.describe(
 
     // MARK: Modal close
 
-    test("modal close button hides modal", async ({ page }) => {
-      const modal = newCreateEventModal(page);
-      await expect(modal.root).toBeVisible();
+    test(
+      "modal close button hides modal",
+      { tag: "@EC-UI-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await expect(modal.root).toBeVisible();
 
-      await modal.closeButton.click();
+        await modal.closeButton.click();
 
-      await expect(modal.root).not.toBeVisible();
-    });
+        await expect(modal.root).not.toBeVisible();
+      }
+    );
 
     // MARK: Full flow (online)
 
-    test("full flow (online event) closes modal on submit", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
+    test(
+      "full flow (online event) closes modal on submit",
+      { tag: "@EC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
 
-      await modal.nameField.fill("E2E Online Event");
-      await modal.descriptionField.fill("Online event description.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await modal.nameField.fill("E2E Online Event");
+        await modal.descriptionField.fill("Online event description.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /online/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /online/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.onlineLinkField.fill("https://example.com/event");
-      await modal.getNextStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.onlineLinkField.fill("https://example.com/event");
+        await modal.getNextStepButton().click();
 
-      await expect(modal.timeForm).toBeVisible();
-      const dayButtons = modal.root.locator(
-        ".vc-day.in-month .vc-day-content[role='button']"
-      );
-      await dayButtons.first().click();
-      await dayButtons.nth(1).click();
-      await setFirstDayEndTimeToFuture(modal, page);
+        await expect(modal.timeForm).toBeVisible();
+        const dayButtons = modal.root.locator(
+          ".vc-day.in-month .vc-day-content[role='button']"
+        );
+        await dayButtons.first().click();
+        await dayButtons.nth(1).click();
+        await setFirstDayEndTimeToFuture(modal, page);
 
-      const createResponse = page.waitForResponse(isPostCreateEventResponse, {
-        timeout: 30000,
-      });
-      await modal.getNextStepButton().click();
+        const createResponse = page.waitForResponse(isPostCreateEventResponse, {
+          timeout: 30000,
+        });
+        await modal.getNextStepButton().click();
 
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST event create expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST event create expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
 
-      await expect(modal.root).not.toBeVisible({ timeout: 15000 });
-      await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
-        timeout: 10000,
-      });
-    });
+        await expect(modal.root).not.toBeVisible({ timeout: 15000 });
+        await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
+          timeout: 10000,
+        });
+      }
+    );
 
     // MARK: Full flow (online, all day)
 
-    test("full flow (online event, all day) closes modal on submit", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
+    test(
+      "full flow (online event, all day) closes modal on submit",
+      { tag: "@EC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
 
-      await modal.nameField.fill("E2E All Day Event");
-      await modal.descriptionField.fill("All day event description.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await modal.nameField.fill("E2E All Day Event");
+        await modal.descriptionField.fill("All day event description.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /online/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /online/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.onlineLinkField.fill("https://example.com/all-day-event");
-      await modal.getNextStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.onlineLinkField.fill("https://example.com/all-day-event");
+        await modal.getNextStepButton().click();
 
-      await expect(modal.timeForm).toBeVisible();
-      const dayButtons = modal.root.locator(
-        ".vc-day.in-month .vc-day-content[role='button']"
-      );
-      await dayButtons.first().click();
-      await dayButtons.nth(1).click();
-      const allDayCheckbox = modal.timeForm.locator(
-        "input[data-testid='all-day-long-event-0']"
-      );
-      await allDayCheckbox.scrollIntoViewIfNeeded();
-      await allDayCheckbox.check();
-      // Second day (times.1) is not all-day; backend requires start_time < end_time for it.
-      await setFirstDayEndTimeToFuture(modal, page);
+        await expect(modal.timeForm).toBeVisible();
+        const dayButtons = modal.root.locator(
+          ".vc-day.in-month .vc-day-content[role='button']"
+        );
+        await dayButtons.first().click();
+        await dayButtons.nth(1).click();
+        const allDayCheckbox = modal.timeForm.locator(
+          "input[data-testid='all-day-long-event-0']"
+        );
+        await allDayCheckbox.scrollIntoViewIfNeeded();
+        await allDayCheckbox.check();
+        // Second day (times.1) is not all-day; backend requires start_time < end_time for it.
+        await setFirstDayEndTimeToFuture(modal, page);
 
-      const createResponse = page.waitForResponse(isPostCreateEventResponse, {
-        timeout: 30000,
-      });
-      await modal.getNextStepButton().click();
+        const createResponse = page.waitForResponse(isPostCreateEventResponse, {
+          timeout: 30000,
+        });
+        await modal.getNextStepButton().click();
 
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST event create expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST event create expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
 
-      await expect(modal.root).not.toBeVisible({ timeout: 15000 });
-      await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
-        timeout: 10000,
-      });
-    });
+        await expect(modal.root).not.toBeVisible({ timeout: 15000 });
+        await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
+          timeout: 10000,
+        });
+      }
+    );
 
     // MARK: Create Another checkbox flow
 
@@ -647,99 +659,101 @@ test.describe(
 
     // MARK: Full flow (physical) – depends on location API
 
-    test("full flow (physical event) closes modal on submit", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
+    test(
+      "full flow (physical event) closes modal on submit",
+      { tag: "@EC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
 
-      await modal.nameField.fill("E2E Physical Event");
-      await modal.descriptionField.fill("Physical event description.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await modal.nameField.fill("E2E Physical Event");
+        await modal.descriptionField.fill("Physical event description.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /physical/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /physical/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.locationForm).toBeVisible();
-      const searchLocationForm = modal.root.locator("#search-location");
-      const countryLabel = getEnglishText("i18n._global.country");
-      const countryTrigger = searchLocationForm
-        .locator("#form-item-country")
-        .getByRole("button", { name: new RegExp(countryLabel, "i") });
-      await selectCountryComboboxOption(
-        modal.root,
-        countryTrigger,
-        E2E_GEO_REFERENCE_COUNTRY
-      );
-      const cityField = searchLocationForm.locator("#form-item-city");
-      await cityField.click();
-      await expect(modal.root.getByRole("option").first()).toBeHidden({
-        timeout: 5000,
-      });
-      await cityField.fill("Berlin");
-      await searchLocationForm
-        .locator("#form-item-street")
-        .fill("Unter den Linden 1");
-      await searchLocationForm.locator("#search-location-submit").click();
-
-      const locationOptions = modal.root.locator("#form-item-location");
-      const firstOptionRow = locationOptions
-        .locator("div.style-menu-option")
-        .first();
-      await firstOptionRow
-        .waitFor({ state: "visible", timeout: 15000 })
-        .catch(() => {});
-      const hasLocationOptions = await firstOptionRow
-        .isVisible()
-        .catch(() => false);
-      if (!hasLocationOptions) {
-        test.skip(
-          true,
-          "No location options visible after search (Search may not have run or location API returned no results within 15s)"
+        await expect(modal.locationForm).toBeVisible();
+        const searchLocationForm = modal.root.locator("#search-location");
+        const countryLabel = getEnglishText("i18n._global.country");
+        const countryTrigger = searchLocationForm
+          .locator("#form-item-country")
+          .getByRole("button", { name: new RegExp(countryLabel, "i") });
+        await selectCountryComboboxOption(
+          modal.root,
+          countryTrigger,
+          E2E_GEO_REFERENCE_COUNTRY
         );
-        return;
+        const cityField = searchLocationForm.locator("#form-item-city");
+        await cityField.click();
+        await expect(modal.root.getByRole("option").first()).toBeHidden({
+          timeout: 5000,
+        });
+        await cityField.fill("Berlin");
+        await searchLocationForm
+          .locator("#form-item-street")
+          .fill("Unter den Linden 1");
+        await searchLocationForm.locator("#search-location-submit").click();
+
+        const locationOptions = modal.root.locator("#form-item-location");
+        const firstOptionRow = locationOptions
+          .locator("div.style-menu-option")
+          .first();
+        await firstOptionRow
+          .waitFor({ state: "visible", timeout: 15000 })
+          .catch(() => {});
+        const hasLocationOptions = await firstOptionRow
+          .isVisible()
+          .catch(() => false);
+        if (!hasLocationOptions) {
+          test.skip(
+            true,
+            "No location options visible after search (Search may not have run or location API returned no results within 15s)"
+          );
+          return;
+        }
+        await firstOptionRow.click();
+        await modal.root
+          .locator("#event-location-submit")
+          .scrollIntoViewIfNeeded();
+        await modal.root.locator("#event-location-submit").click();
+
+        await expect(modal.timeForm).toBeVisible();
+        const dayButtons = modal.root.locator(
+          ".vc-day.in-month .vc-day-content[role='button']"
+        );
+        await dayButtons.first().click();
+        await dayButtons.nth(1).click();
+        await setFirstDayEndTimeToFuture(modal, page);
+        await modal.root.evaluate((el) => {
+          el.scrollTop = el.scrollHeight;
+        });
+        const submitBtn = modal.getNextStepButton();
+
+        const createResponse = page.waitForResponse(isPostCreateEventResponse, {
+          timeout: 30000,
+        });
+        await submitBtn.click();
+
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST event create expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
+
+        await expect(modal.root).not.toBeVisible({ timeout: 15000 });
+        await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
+          timeout: 10000,
+        });
       }
-      await firstOptionRow.click();
-      await modal.root
-        .locator("#event-location-submit")
-        .scrollIntoViewIfNeeded();
-      await modal.root.locator("#event-location-submit").click();
-
-      await expect(modal.timeForm).toBeVisible();
-      const dayButtons = modal.root.locator(
-        ".vc-day.in-month .vc-day-content[role='button']"
-      );
-      await dayButtons.first().click();
-      await dayButtons.nth(1).click();
-      await setFirstDayEndTimeToFuture(modal, page);
-      await modal.root.evaluate((el) => {
-        el.scrollTop = el.scrollHeight;
-      });
-      const submitBtn = modal.getNextStepButton();
-
-      const createResponse = page.waitForResponse(isPostCreateEventResponse, {
-        timeout: 30000,
-      });
-      await submitBtn.click();
-
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST event create expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
-
-      await expect(modal.root).not.toBeVisible({ timeout: 15000 });
-      await expect(page).toHaveURL(/\/events\/[^/]+\/about/, {
-        timeout: 10000,
-      });
-    });
+    );
 
     // MARK: Create API errors
 

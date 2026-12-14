@@ -20,88 +20,94 @@ test.describe(
   () => {
     // MARK: Create
 
-    test("User can access new FAQ creation", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
+    test(
+      "User can access new FAQ creation",
+      { tag: "@GF-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
 
-      // Verify new FAQ button is visible and functional.
-      await expect(groupFaqPage.newFaqButton).toBeVisible();
-      await expect(groupFaqPage.newFaqButton).toBeEnabled();
+        // Verify new FAQ button is visible and functional.
+        await expect(groupFaqPage.newFaqButton).toBeVisible();
+        await expect(groupFaqPage.newFaqButton).toBeEnabled();
 
-      // Get button text to verify we have the right button.
-      const buttonText = await groupFaqPage.newFaqButton.textContent();
-      expect(buttonText).toContain("FAQ");
+        // Get button text to verify we have the right button.
+        const buttonText = await groupFaqPage.newFaqButton.textContent();
+        expect(buttonText).toContain("FAQ");
 
-      // Verify button has correct aria-label.
-      await expect(groupFaqPage.newFaqButton).toHaveAttribute("aria-label");
+        // Verify button has correct aria-label.
+        await expect(groupFaqPage.newFaqButton).toHaveAttribute("aria-label");
 
-      // Test that button is clickable (click and verify modal opens).
-      await groupFaqPage.clickNewFaq();
+        // Test that button is clickable (click and verify modal opens).
+        await groupFaqPage.clickNewFaq();
 
-      // Verify that the FAQ modal opens after clicking the button.
-      await expect(groupFaqPage.faqModal).toBeVisible();
+        // Verify that the FAQ modal opens after clicking the button.
+        await expect(groupFaqPage.faqModal).toBeVisible();
 
-      // Verify the modal has the expected form elements.
-      await expect(
-        groupFaqPage.getFaqQuestionInput(groupFaqPage.faqModal)
-      ).toBeVisible();
-      await expect(
-        groupFaqPage.getFaqAnswerInput(groupFaqPage.faqModal)
-      ).toBeVisible();
-      await expect(
-        groupFaqPage.getFaqSubmitButton(groupFaqPage.faqModal)
-      ).toBeVisible();
+        // Verify the modal has the expected form elements.
+        await expect(
+          groupFaqPage.getFaqQuestionInput(groupFaqPage.faqModal)
+        ).toBeVisible();
+        await expect(
+          groupFaqPage.getFaqAnswerInput(groupFaqPage.faqModal)
+        ).toBeVisible();
+        await expect(
+          groupFaqPage.getFaqSubmitButton(groupFaqPage.faqModal)
+        ).toBeVisible();
 
-      // Generate unique test content for this test run.
-      const timestamp = Date.now();
-      const testQuestion = `Test FAQ Question ${timestamp}`;
-      const testAnswer = `This is a test FAQ answer created at ${timestamp}.`;
+        // Generate unique test content for this test run.
+        const timestamp = Date.now();
+        const testQuestion = `Test FAQ Question ${timestamp}`;
+        const testAnswer = `This is a test FAQ answer created at ${timestamp}.`;
 
-      // Fill in the form with test content.
-      await groupFaqPage.fillFaqForm(
-        groupFaqPage.faqModal,
-        testQuestion,
-        testAnswer
-      );
+        // Fill in the form with test content.
+        await groupFaqPage.fillFaqForm(
+          groupFaqPage.faqModal,
+          testQuestion,
+          testAnswer
+        );
 
-      // Verify the form fields contain the entered text.
-      await expect(
-        groupFaqPage.getFaqQuestionInput(groupFaqPage.faqModal)
-      ).toHaveValue(testQuestion);
-      await expect(
-        groupFaqPage.getFaqAnswerInput(groupFaqPage.faqModal)
-      ).toHaveValue(testAnswer);
+        // Verify the form fields contain the entered text.
+        await expect(
+          groupFaqPage.getFaqQuestionInput(groupFaqPage.faqModal)
+        ).toHaveValue(testQuestion);
+        await expect(
+          groupFaqPage.getFaqAnswerInput(groupFaqPage.faqModal)
+        ).toHaveValue(testAnswer);
 
-      // Submit the form.
-      await groupFaqPage.submitFaqForm(groupFaqPage.faqModal);
+        // Submit the form.
+        await groupFaqPage.submitFaqForm(groupFaqPage.faqModal);
 
-      // Wait for the modal to close after successful submission.
-      await expect(groupFaqPage.faqModal).not.toBeVisible();
+        // Wait for the modal to close after successful submission.
+        await expect(groupFaqPage.faqModal).not.toBeVisible();
 
-      // Wait for the page to update and verify the new FAQ appears in the list.
-      await page.waitForTimeout(1000);
+        // Wait for the page to update and verify the new FAQ appears in the list.
+        await page.waitForTimeout(1000);
 
-      // Verify the new FAQ entry appears on the page.
-      const newFaqCard = groupFaqPage.faqCards.filter({
-        hasText: testQuestion,
-      });
-      await expect(newFaqCard).toBeVisible();
+        // Verify the new FAQ entry appears on the page.
+        const newFaqCard = groupFaqPage.faqCards.filter({
+          hasText: testQuestion,
+        });
+        await expect(newFaqCard).toBeVisible();
 
-      // Verify the FAQ can be expanded and shows the correct answer.
-      const disclosureButton = newFaqCard.getByTestId("faq-disclosure-button");
-      const answerElement = newFaqCard.getByTestId("faq-answer");
+        // Verify the FAQ can be expanded and shows the correct answer.
+        const disclosureButton = newFaqCard.getByTestId(
+          "faq-disclosure-button"
+        );
+        const answerElement = newFaqCard.getByTestId("faq-answer");
 
-      // Check if the FAQ is already expanded, if not, click to expand it.
-      const isExpanded = await answerElement.isVisible();
-      if (!isExpanded) {
-        await disclosureButton.click();
+        // Check if the FAQ is already expanded, if not, click to expand it.
+        const isExpanded = await answerElement.isVisible();
+        if (!isExpanded) {
+          await disclosureButton.click();
+        }
+
+        // Wait for the answer to be visible and verify the content.
+        await expect(answerElement).toBeVisible();
+        await expect(answerElement).toContainText(testAnswer);
       }
-
-      // Wait for the answer to be visible and verify the content.
-      await expect(answerElement).toBeVisible();
-      await expect(answerElement).toContainText(testAnswer);
-    });
+    );
 
     // MARK: Reorder
 
@@ -162,123 +168,127 @@ test.describe(
 
     // MARK: Edit
 
-    test("User can edit existing FAQ entries", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
+    test(
+      "User can edit existing FAQ entries",
+      { tag: "@GF-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
 
-      // Wait for FAQ entries to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for FAQ entries to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      const faqCount = await groupFaqPage.getFaqCount();
+        const faqCount = await groupFaqPage.getFaqCount();
 
-      if (faqCount > 0) {
-        // Get the original question text.
-        const originalQuestion = await groupFaqPage.getFaqQuestionText(0);
-        expect(originalQuestion).toBeTruthy();
+        if (faqCount > 0) {
+          // Get the original question text.
+          const originalQuestion = await groupFaqPage.getFaqQuestionText(0);
+          expect(originalQuestion).toBeTruthy();
 
-        // Expand the FAQ to get the answer text.
-        await groupFaqPage.expandFaq(0);
+          // Expand the FAQ to get the answer text.
+          await groupFaqPage.expandFaq(0);
 
-        // Wait for FAQ to be expanded.
-        await expect(groupFaqPage.getFaqAnswer(0)).toBeVisible();
+          // Wait for FAQ to be expanded.
+          await expect(groupFaqPage.getFaqAnswer(0)).toBeVisible();
 
-        const originalAnswer = await groupFaqPage.getFaqAnswerText(0);
-        expect(originalAnswer).toBeTruthy();
+          const originalAnswer = await groupFaqPage.getFaqAnswerText(0);
+          expect(originalAnswer).toBeTruthy();
 
-        // Verify edit button is visible and clickable.
-        const editButton = groupFaqPage.getFaqEditButton(0);
-        await expect(editButton).toBeVisible();
-        await expect(editButton).toBeEnabled();
+          // Verify edit button is visible and clickable.
+          const editButton = groupFaqPage.getFaqEditButton(0);
+          await expect(editButton).toBeVisible();
+          await expect(editButton).toBeEnabled();
 
-        // Test that edit button is clickable (click and verify modal opens).
-        await groupFaqPage.editFaq(0);
+          // Test that edit button is clickable (click and verify modal opens).
+          await groupFaqPage.editFaq(0);
 
-        // Verify that the edit FAQ modal opens after clicking the button.
-        await expect(groupFaqPage.editFaqModal).toBeVisible();
+          // Verify that the edit FAQ modal opens after clicking the button.
+          await expect(groupFaqPage.editFaqModal).toBeVisible();
 
-        // Verify the modal has the expected form elements with pre-filled data.
-        await expect(
-          groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
-        ).toBeVisible();
-        await expect(
-          groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
-        ).toBeVisible();
-        await expect(
-          groupFaqPage.getFaqSubmitButton(groupFaqPage.editFaqModal)
-        ).toBeVisible();
+          // Verify the modal has the expected form elements with pre-filled data.
+          await expect(
+            groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
+          ).toBeVisible();
+          await expect(
+            groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
+          ).toBeVisible();
+          await expect(
+            groupFaqPage.getFaqSubmitButton(groupFaqPage.editFaqModal)
+          ).toBeVisible();
 
-        // Verify the form is pre-filled with the original data.
-        await expect(
-          groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
-        ).toHaveValue(originalQuestion || "");
-        await expect(
-          groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
-        ).toHaveValue(originalAnswer || "");
+          // Verify the form is pre-filled with the original data.
+          await expect(
+            groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
+          ).toHaveValue(originalQuestion || "");
+          await expect(
+            groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
+          ).toHaveValue(originalAnswer || "");
 
-        // Generate unique test content for this test run.
-        const timestamp = Date.now();
-        const updatedQuestion = `Updated FAQ Question ${timestamp}`;
-        const updatedAnswer = `This is an updated FAQ answer modified at ${timestamp}.`;
+          // Generate unique test content for this test run.
+          const timestamp = Date.now();
+          const updatedQuestion = `Updated FAQ Question ${timestamp}`;
+          const updatedAnswer = `This is an updated FAQ answer modified at ${timestamp}.`;
 
-        // Update the form with new test content.
-        await groupFaqPage.fillFaqForm(
-          groupFaqPage.editFaqModal,
-          updatedQuestion,
-          updatedAnswer
-        );
+          // Update the form with new test content.
+          await groupFaqPage.fillFaqForm(
+            groupFaqPage.editFaqModal,
+            updatedQuestion,
+            updatedAnswer
+          );
 
-        // Verify the form fields contain the updated text.
-        await expect(
-          groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
-        ).toHaveValue(updatedQuestion);
-        await expect(
-          groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
-        ).toHaveValue(updatedAnswer);
+          // Verify the form fields contain the updated text.
+          await expect(
+            groupFaqPage.getFaqQuestionInput(groupFaqPage.editFaqModal)
+          ).toHaveValue(updatedQuestion);
+          await expect(
+            groupFaqPage.getFaqAnswerInput(groupFaqPage.editFaqModal)
+          ).toHaveValue(updatedAnswer);
 
-        // Submit the form to save changes.
-        await groupFaqPage.submitFaqForm(groupFaqPage.editFaqModal);
+          // Submit the form to save changes.
+          await groupFaqPage.submitFaqForm(groupFaqPage.editFaqModal);
 
-        // Wait for the modal to close after successful submission.
-        await expect(groupFaqPage.editFaqModal).not.toBeVisible();
+          // Wait for the modal to close after successful submission.
+          await expect(groupFaqPage.editFaqModal).not.toBeVisible();
 
-        // Wait for the page to update and verify the changes persist.
-        await page.waitForTimeout(1000);
+          // Wait for the page to update and verify the changes persist.
+          await page.waitForTimeout(1000);
 
-        // Verify the updated FAQ entry appears on the page with the new content.
-        const updatedFaqCard = groupFaqPage.faqCards.filter({
-          hasText: updatedQuestion,
-        });
-        await expect(updatedFaqCard).toBeVisible();
+          // Verify the updated FAQ entry appears on the page with the new content.
+          const updatedFaqCard = groupFaqPage.faqCards.filter({
+            hasText: updatedQuestion,
+          });
+          await expect(updatedFaqCard).toBeVisible();
 
-        // Verify the FAQ can be expanded and shows the updated answer.
-        const disclosureButton = updatedFaqCard.getByTestId(
-          "faq-disclosure-button"
-        );
-        const answerElement = updatedFaqCard.getByTestId("faq-answer");
+          // Verify the FAQ can be expanded and shows the updated answer.
+          const disclosureButton = updatedFaqCard.getByTestId(
+            "faq-disclosure-button"
+          );
+          const answerElement = updatedFaqCard.getByTestId("faq-answer");
 
-        // Check if the FAQ is already expanded, if not, click to expand it.
-        const isExpanded = await answerElement.isVisible();
-        if (!isExpanded) {
-          await disclosureButton.click();
+          // Check if the FAQ is already expanded, if not, click to expand it.
+          const isExpanded = await answerElement.isVisible();
+          if (!isExpanded) {
+            await disclosureButton.click();
+          }
+
+          // Wait for the answer to be visible and verify the content.
+          await expect(answerElement).toBeVisible();
+          await expect(answerElement).toContainText(updatedAnswer);
+
+          // Verify the old content is no longer visible.
+          await expect(
+            groupFaqPage.faqCards.filter({ hasText: originalQuestion || "" })
+          ).not.toBeVisible();
+        } else {
+          // Skip test if no FAQ entries available for editing.
+          test.skip(
+            faqCount > 0,
+            "No FAQ entries available to test editing functionality"
+          );
         }
-
-        // Wait for the answer to be visible and verify the content.
-        await expect(answerElement).toBeVisible();
-        await expect(answerElement).toContainText(updatedAnswer);
-
-        // Verify the old content is no longer visible.
-        await expect(
-          groupFaqPage.faqCards.filter({ hasText: originalQuestion || "" })
-        ).not.toBeVisible();
-      } else {
-        // Skip test if no FAQ entries available for editing.
-        test.skip(
-          faqCount > 0,
-          "No FAQ entries available to test editing functionality"
-        );
       }
-    });
+    );
 
     // MARK: Delete
 
@@ -347,50 +357,52 @@ test.describe(
       }
     });
 
-    test("User can successfully delete an FAQ entry", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
+    test(
+      "User can successfully delete an FAQ entry",
+      { tag: "@GF-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
 
-      await page.waitForLoadState("domcontentloaded");
-      const initialFaqCount = await groupFaqPage.getFaqCount();
-
-      if (initialFaqCount > 0) {
-        const questionToDelete = await groupFaqPage.getFaqQuestionText(0);
-
-        const deleteButton = page
-          .getByTestId("faq-card")
-          .first()
-          .getByTestId("faq-delete-button");
-        await deleteButton.evaluate((el: HTMLElement) => el.click());
-
-        const confirmationModal = page.locator("#modal").first();
-        await expect(confirmationModal).toBeVisible();
-
-        const confirmButton = confirmationModal.getByRole("button", {
-          name: /confirm|yes|delete/i,
-        });
-        await confirmButton.click();
-
-        await expect(confirmationModal).not.toBeVisible();
         await page.waitForLoadState("domcontentloaded");
-        await page.waitForTimeout(1000);
+        const initialFaqCount = await groupFaqPage.getFaqCount();
 
-        const finalFaqCount = await groupFaqPage.getFaqCount();
-        expect(finalFaqCount).toBe(initialFaqCount - 1);
+        if (initialFaqCount > 0) {
+          const questionToDelete = await groupFaqPage.getFaqQuestionText(0);
 
-        const deletedFaqCard = page
-          .getByTestId("faq-card")
-          .filter({ hasText: questionToDelete || "" });
-        await expect(deletedFaqCard).not.toBeVisible();
-      } else {
-        test.skip(
-          initialFaqCount > 0,
-          "No FAQ entries available to test deletion"
-        );
+          const deleteButton = page
+            .getByTestId("faq-card")
+            .first()
+            .getByTestId("faq-delete-button");
+          await deleteButton.evaluate((el: HTMLElement) => el.click());
+
+          const confirmationModal = page.locator("#modal").first();
+          await expect(confirmationModal).toBeVisible();
+
+          const confirmButton = confirmationModal.getByRole("button", {
+            name: /confirm|yes|delete/i,
+          });
+          await confirmButton.click();
+
+          await expect(confirmationModal).not.toBeVisible();
+          await page.waitForLoadState("domcontentloaded");
+          await page.waitForTimeout(1000);
+
+          const finalFaqCount = await groupFaqPage.getFaqCount();
+          expect(finalFaqCount).toBe(initialFaqCount - 1);
+
+          const deletedFaqCard = page
+            .getByTestId("faq-card")
+            .filter({ hasText: questionToDelete || "" });
+          await expect(deletedFaqCard).not.toBeVisible();
+        } else {
+          test.skip(
+            initialFaqCount > 0,
+            "No FAQ entries available to test deletion"
+          );
+        }
       }
-    });
+    );
   }
 );

@@ -27,32 +27,36 @@ test.describe("Event About Page - QR Code", { tag: ["@desktop"] }, () => {
   // Increased timeout for slow dev mode loading.
   test.setTimeout(60000);
 
-  test("User can open and close QR code modal", async ({ page }) => {
-    const eventPage = newEventPage(page);
-    const { qrCodeModal } = eventPage;
+  test(
+    "User can open and close QR code modal",
+    { tag: "@EA-INT-02" },
+    async ({ page }) => {
+      const eventPage = newEventPage(page);
+      const { qrCodeModal } = eventPage;
 
-    // Wait for QR code button to be visible.
-    await expect(eventPage.qrCodeButton).toBeVisible({ timeout: 15000 });
+      // Wait for QR code button to be visible.
+      await expect(eventPage.qrCodeButton).toBeVisible({ timeout: 15000 });
 
-    // Open QR code modal.
-    await eventPage.qrCodeButton.click();
+      // Open QR code modal.
+      await eventPage.qrCodeButton.click();
 
-    // Verify modal is visible.
-    await expect(qrCodeModal.modal).toBeVisible();
+      // Verify modal is visible.
+      await expect(qrCodeModal.modal).toBeVisible();
 
-    // Verify QR code is displayed.
-    const qrCodeImage = qrCodeModal.qrCodeImage(qrCodeModal.modal);
-    await expect(qrCodeImage).toBeVisible();
+      // Verify QR code is displayed.
+      const qrCodeImage = qrCodeModal.qrCodeImage(qrCodeModal.modal);
+      await expect(qrCodeImage).toBeVisible();
 
-    // Close modal.
-    const closeButton = qrCodeModal.closeButton(qrCodeModal.modal);
-    await closeButton.click({ force: true });
+      // Close modal.
+      const closeButton = qrCodeModal.closeButton(qrCodeModal.modal);
+      await closeButton.click({ force: true });
 
-    // Verify modal is closed.
-    await expect(qrCodeModal.modal).not.toBeVisible();
-  });
+      // Verify modal is closed.
+      await expect(qrCodeModal.modal).not.toBeVisible();
+    }
+  );
 
-  test("User can download QR code", async ({ page }) => {
+  test("User can download QR code", { tag: "@EA-INT-02" }, async ({ page }) => {
     const eventPage = newEventPage(page);
     const { qrCodeModal } = eventPage;
 

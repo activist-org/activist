@@ -21,45 +21,53 @@ test.describe(
   () => {
     test.use({ storageState: { cookies: [], origins: [] } });
 
-    test("About card edit icon is not visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify about card edit icon is hidden",
-        async () => {
-          await expect(aboutPage.aboutCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "About card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify about card edit icon is hidden",
+          async () => {
+            await expect(aboutPage.aboutCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Get involved card edit icon is not visible", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify get involved card edit icon is hidden",
-        async () => {
-          await expect(aboutPage.getInvolvedCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "Get involved card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify get involved card edit icon is hidden",
+          async () => {
+            await expect(aboutPage.getInvolvedCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Connect card edit icon is not visible", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify connect card edit icon is hidden",
-        async () => {
-          await expect(aboutPage.connectCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "Connect card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify connect card edit icon is hidden",
+          async () => {
+            await expect(aboutPage.connectCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
   }
 );
 
@@ -69,46 +77,56 @@ test.describe(
   "Admin can edit event about content",
   { tag: ["@desktop"] },
   () => {
-    test("About card edit icon is visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify about card edit icon is visible",
-        async () => {
-          await expect(aboutPage.aboutCard).toBeVisible();
-          await expect(aboutPage.aboutCardEditIcon).toBeVisible();
-        }
-      );
-    });
+    test(
+      "About card edit icon is visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify about card edit icon is visible",
+          async () => {
+            await expect(aboutPage.aboutCard).toBeVisible();
+            await expect(aboutPage.aboutCardEditIcon).toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Get involved card edit icon is visible", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify get involved card edit icon is visible",
-        async () => {
-          await expect(aboutPage.getInvolvedCard).toBeVisible();
-          await expect(aboutPage.getInvolvedCardEditIcon).toBeVisible();
-        }
-      );
-    });
+    test(
+      "Get involved card edit icon is visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify get involved card edit icon is visible",
+          async () => {
+            await expect(aboutPage.getInvolvedCard).toBeVisible();
+            await expect(aboutPage.getInvolvedCardEditIcon).toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Connect card edit icon is visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify connect card edit icon is visible",
-        async () => {
-          await expect(aboutPage.connectCard).toBeVisible();
-          await expect(aboutPage.connectCardEditIcon).toBeVisible();
-        }
-      );
-    });
+    test(
+      "Connect card edit icon is visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify connect card edit icon is visible",
+          async () => {
+            await expect(aboutPage.connectCard).toBeVisible();
+            await expect(aboutPage.connectCardEditIcon).toBeVisible();
+          }
+        );
+      }
+    );
   }
 );
 
@@ -120,45 +138,53 @@ test.describe(
   () => {
     test.use({ storageState: MEMBER_AUTH_STATE_PATH });
 
-    test("About card edit icon is not visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify about card edit icon is hidden for non-admin member",
-        async () => {
-          await expect(aboutPage.aboutCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "About card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify about card edit icon is hidden for non-admin member",
+          async () => {
+            await expect(aboutPage.aboutCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Get involved card edit icon is not visible", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify get involved card edit icon is hidden for non-admin member",
-        async () => {
-          await expect(aboutPage.getInvolvedCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "Get involved card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify get involved card edit icon is hidden for non-admin member",
+          async () => {
+            await expect(aboutPage.getInvolvedCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
 
-    test("Connect card edit icon is not visible", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { aboutPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify connect card edit icon is hidden for non-admin member",
-        async () => {
-          await expect(aboutPage.connectCardEditIcon).not.toBeVisible();
-        }
-      );
-    });
+    test(
+      "Connect card edit icon is not visible",
+      { tag: "@EA-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { aboutPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify connect card edit icon is hidden for non-admin member",
+          async () => {
+            await expect(aboutPage.connectCardEditIcon).not.toBeVisible();
+          }
+        );
+      }
+    );
   }
 );
 

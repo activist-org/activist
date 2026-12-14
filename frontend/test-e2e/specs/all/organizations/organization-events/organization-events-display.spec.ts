@@ -51,73 +51,81 @@ test.describe(
 
     // MARK: View
 
-    test("User can view organization events", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { eventsPage } = organizationPage;
+    test(
+      "User can view organization events",
+      { tag: "@OE-DISP-01" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { eventsPage } = organizationPage;
 
-      // Wait for events to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for events to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for either events or empty state to appear.
-      await expect(async () => {
-        const eventsListVisible = await eventsPage.eventsList
-          .isVisible()
-          .catch(() => false);
-        const emptyStateVisible = await eventsPage.emptyState
-          .isVisible()
-          .catch(() => false);
-        expect(eventsListVisible || emptyStateVisible).toBe(true);
-      }).toPass();
+        // Wait for either events or empty state to appear.
+        await expect(async () => {
+          const eventsListVisible = await eventsPage.eventsList
+            .isVisible()
+            .catch(() => false);
+          const emptyStateVisible = await eventsPage.emptyState
+            .isVisible()
+            .catch(() => false);
+          expect(eventsListVisible || emptyStateVisible).toBe(true);
+        }).toPass();
 
-      // Check if events exist or empty state is shown.
-      const eventCount = await eventsPage.getEventCount();
+        // Check if events exist or empty state is shown.
+        const eventCount = await eventsPage.getEventCount();
 
-      if (eventCount > 0) {
-        // Verify events list is visible.
-        await expect(eventsPage.eventsList).toBeVisible();
-        await expect(eventsPage.eventCards.first()).toBeVisible();
+        if (eventCount > 0) {
+          // Verify events list is visible.
+          await expect(eventsPage.eventsList).toBeVisible();
+          await expect(eventsPage.eventCards.first()).toBeVisible();
 
-        // Verify first event has required elements.
-        const firstEventCard = eventsPage.getEventCard(0);
-        await expect(firstEventCard).toBeVisible();
+          // Verify first event has required elements.
+          const firstEventCard = eventsPage.getEventCard(0);
+          await expect(firstEventCard).toBeVisible();
 
-        const firstEventLink = eventsPage.getEventLink(0);
-        await expect(firstEventLink).toBeVisible();
-        await expect(firstEventLink).toHaveAttribute("href", /.+/);
-      } else {
-        // Verify empty state is shown when no events.
-        await expect(eventsPage.emptyState).toBeVisible();
-        await expect(eventsPage.emptyStateMessage).toBeVisible();
+          const firstEventLink = eventsPage.getEventLink(0);
+          await expect(firstEventLink).toBeVisible();
+          await expect(firstEventLink).toHaveAttribute("href", /.+/);
+        } else {
+          // Verify empty state is shown when no events.
+          await expect(eventsPage.emptyState).toBeVisible();
+          await expect(eventsPage.emptyStateMessage).toBeVisible();
+        }
       }
-    });
+    );
 
     // MARK: Navigation
 
-    test("User can navigate to individual events", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { eventsPage } = organizationPage;
+    test(
+      "User can navigate to individual events",
+      { tag: "@OE-INT-01" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { eventsPage } = organizationPage;
 
-      // Wait for events to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for events to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      const eventCount = await eventsPage.getEventCount();
+        const eventCount = await eventsPage.getEventCount();
 
-      if (eventCount > 0) {
-        // Get the first event link URL before clicking.
-        const firstEventLink = eventsPage.getEventLink(0);
-        const eventUrl = await firstEventLink.getAttribute("href");
+        if (eventCount > 0) {
+          // Get the first event link URL before clicking.
+          const firstEventLink = eventsPage.getEventLink(0);
+          const eventUrl = await firstEventLink.getAttribute("href");
 
-        expect(eventUrl).toBeTruthy();
-        expect(eventUrl).toMatch(/\/events\/.+/);
+          expect(eventUrl).toBeTruthy();
+          expect(eventUrl).toMatch(/\/events\/.+/);
 
-        // Click the event to navigate to it.
-        await eventsPage.navigateToEvent(0);
-        // Verify we navigated to the event page.
-        await expect(page).toHaveURL(new RegExp(eventUrl!));
-      } else {
-        // Skip test if no events are available.
-        test.skip(eventCount > 0, "No events available to test navigation");
+          // Click the event to navigate to it.
+          await eventsPage.navigateToEvent(0);
+          // Verify we navigated to the event page.
+          await expect(page).toHaveURL(new RegExp(eventUrl!));
+        } else {
+          // Skip test if no events are available.
+          test.skip(eventCount > 0, "No events available to test navigation");
+        }
       }
-    });
+    );
   }
 );

@@ -23,40 +23,42 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("List API failure shows error toast and empty state", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "List API failure shows error toast and empty state",
+      { tag: "@O-ERR-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 500,
-          contentType: "application/json",
-          body: JSON.stringify({
-            detail: "E2E: organizations list request failed.",
-          }),
+        await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 500,
+            contentType: "application/json",
+            body: JSON.stringify({
+              detail: "E2E: organizations list request failed.",
+            }),
+          });
         });
-      });
 
-      await page.goto("/organizations");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        getEnglishText("i18n.pages.organizations.index.header_title")
-      );
+        await page.goto("/organizations");
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          getEnglishText("i18n.pages.organizations.index.header_title")
+        );
 
-      const toast = errorToasts(page).first();
-      await expect(toast).toBeVisible({ timeout: 15000 });
-      await expect(toast).toContainText(
-        /E2E: organizations list request failed/i
-      );
+        const toast = errorToasts(page).first();
+        await expect(toast).toBeVisible({ timeout: 15000 });
+        await expect(toast).toContainText(
+          /E2E: organizations list request failed/i
+        );
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
-    });
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
+        });
+      }
+    );
 
     test("Successful empty list shows empty state without error toast", async ({
       page,

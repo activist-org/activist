@@ -47,58 +47,62 @@ test.describe(
       });
     });
 
-    test("User can view organization groups", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { groupsPage } = organizationPage;
+    test(
+      "User can view organization groups",
+      { tag: "@OG-DISP-01" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { groupsPage } = organizationPage;
 
-      // Wait for groups to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for groups to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for either groups or empty state to appear.
-      await expect(async () => {
-        const groupsListVisible = await groupsPage.groupsList
-          .isVisible()
-          .catch(() => false);
-        const emptyStateVisible = await groupsPage.emptyState
-          .isVisible()
-          .catch(() => false);
-        expect(groupsListVisible || emptyStateVisible).toBe(true);
-      }).toPass();
+        // Wait for either groups or empty state to appear.
+        await expect(async () => {
+          const groupsListVisible = await groupsPage.groupsList
+            .isVisible()
+            .catch(() => false);
+          const emptyStateVisible = await groupsPage.emptyState
+            .isVisible()
+            .catch(() => false);
+          expect(groupsListVisible || emptyStateVisible).toBe(true);
+        }).toPass();
 
-      // Check if groups exist or empty state is shown.
-      const groupCount = await groupsPage.getGroupCount();
+        // Check if groups exist or empty state is shown.
+        const groupCount = await groupsPage.getGroupCount();
 
-      if (groupCount > 0) {
-        // Verify groups list is visible.
-        await expect(groupsPage.groupsList).toBeVisible();
-        await expect(groupsPage.groupCards.first()).toBeVisible();
+        if (groupCount > 0) {
+          // Verify groups list is visible.
+          await expect(groupsPage.groupsList).toBeVisible();
+          await expect(groupsPage.groupCards.first()).toBeVisible();
 
-        // Verify first group has required elements.
-        const firstGroupCard = groupsPage.getGroupCard(0);
-        await expect(firstGroupCard).toBeVisible();
+          // Verify first group has required elements.
+          const firstGroupCard = groupsPage.getGroupCard(0);
+          await expect(firstGroupCard).toBeVisible();
 
-        const firstGroupTitle = groupsPage.getGroupTitle(0);
-        await expect(firstGroupTitle).toBeVisible();
+          const firstGroupTitle = groupsPage.getGroupTitle(0);
+          await expect(firstGroupTitle).toBeVisible();
 
-        const firstGroupLink = groupsPage.getGroupLink(0);
-        await expect(firstGroupLink).toBeVisible();
-        await expect(firstGroupLink).toHaveAttribute("href", /.+/);
+          const firstGroupLink = groupsPage.getGroupLink(0);
+          await expect(firstGroupLink).toBeVisible();
+          await expect(firstGroupLink).toHaveAttribute("href", /.+/);
 
-        // Verify group description exists and has content (if any).
-        const firstGroupDescription = groupsPage.getGroupDescription(0);
-        await expect(firstGroupDescription).toBeAttached();
+          // Verify group description exists and has content (if any).
+          const firstGroupDescription = groupsPage.getGroupDescription(0);
+          await expect(firstGroupDescription).toBeAttached();
 
-        // Check if description has content, and if so, verify it's visible.
-        const descriptionText = await firstGroupDescription.textContent();
-        if (descriptionText && descriptionText.trim()) {
-          await expect(firstGroupDescription).toBeVisible();
+          // Check if description has content, and if so, verify it's visible.
+          const descriptionText = await firstGroupDescription.textContent();
+          if (descriptionText && descriptionText.trim()) {
+            await expect(firstGroupDescription).toBeVisible();
+          }
+        } else {
+          // Verify empty state is shown when no groups.
+          await expect(groupsPage.emptyState).toBeVisible();
+          await expect(groupsPage.emptyStateMessage).toBeVisible();
         }
-      } else {
-        // Verify empty state is shown when no groups.
-        await expect(groupsPage.emptyState).toBeVisible();
-        await expect(groupsPage.emptyStateMessage).toBeVisible();
       }
-    });
+    );
 
     test("User can navigate to individual groups", async ({ page }) => {
       const organizationPage = newOrganizationPage(page);

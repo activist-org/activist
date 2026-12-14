@@ -15,49 +15,51 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Event FAQ Page - Mobile", { tag: "@mobile" }, () => {
-  test("User can reorder FAQ entries using drag and drop on mobile", async ({
-    page,
-  }) => {
-    const eventPage = newEventPage(page);
-    const { faqPage } = eventPage;
+  test(
+    "User can reorder FAQ entries using drag and drop on mobile",
+    { tag: "@EF-INT-04" },
+    async ({ page }) => {
+      const eventPage = newEventPage(page);
+      const { faqPage } = eventPage;
 
-    // Wait for FAQ entries to load completely.
-    await page.waitForLoadState("domcontentloaded");
+      // Wait for FAQ entries to load completely.
+      await page.waitForLoadState("domcontentloaded");
 
-    // Ensure we have at least 2 FAQs for testing (create them if needed).
-    const faqCount = await ensureMinimumFAQs(page, faqPage, 2);
+      // Ensure we have at least 2 FAQs for testing (create them if needed).
+      const faqCount = await ensureMinimumFAQs(page, faqPage, 2);
 
-    // Verify we have at least 2 FAQs.
-    expect(faqCount).toBeGreaterThanOrEqual(2);
+      // Verify we have at least 2 FAQs.
+      expect(faqCount).toBeGreaterThanOrEqual(2);
 
-    // Get initial order of first 2 FAQ questions for drag and drop test.
-    const initialOrder = await getFAQCardOrder(page);
-    const firstQuestion = initialOrder[0];
-    const secondQuestion = initialOrder[1];
+      // Get initial order of first 2 FAQ questions for drag and drop test.
+      const initialOrder = await getFAQCardOrder(page);
+      const firstQuestion = initialOrder[0];
+      const secondQuestion = initialOrder[1];
 
-    // Verify drag handles are visible and get their properties.
-    const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
-    const secondFAQDragHandle = faqPage.getFAQDragHandle(1);
+      // Verify drag handles are visible and get their properties.
+      const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
+      const secondFAQDragHandle = faqPage.getFAQDragHandle(1);
 
-    // Quick validation that drag handles are ready.
-    await expect(firstFAQDragHandle).toBeVisible();
-    await expect(secondFAQDragHandle).toBeVisible();
+      // Quick validation that drag handles are ready.
+      await expect(firstFAQDragHandle).toBeVisible();
+      await expect(secondFAQDragHandle).toBeVisible();
 
-    // Validate drag handles have the correct CSS class.
-    await expect(firstFAQDragHandle).toContainClass("drag-handle");
-    await expect(secondFAQDragHandle).toContainClass("drag-handle");
+      // Validate drag handles have the correct CSS class.
+      await expect(firstFAQDragHandle).toContainClass("drag-handle");
+      await expect(secondFAQDragHandle).toContainClass("drag-handle");
 
-    // Perform drag and drop using shared utility.
-    // NOTE: We use mouse events with delays instead of dragTo() because
-    // dragTo() executes too quickly for vuedraggable to process the drag sequence.
-    await performDragAndDrop(page, firstFAQDragHandle, secondFAQDragHandle);
+      // Perform drag and drop using shared utility.
+      // NOTE: We use mouse events with delays instead of dragTo() because
+      // dragTo() executes too quickly for vuedraggable to process the drag sequence.
+      await performDragAndDrop(page, firstFAQDragHandle, secondFAQDragHandle);
 
-    // Verify the reorder using shared utility.
-    await verifyReorder(
-      page,
-      firstQuestion ?? "",
-      secondQuestion ?? "",
-      getFAQCardOrder
-    );
-  });
+      // Verify the reorder using shared utility.
+      await verifyReorder(
+        page,
+        firstQuestion ?? "",
+        secondQuestion ?? "",
+        getFAQCardOrder
+      );
+    }
+  );
 });

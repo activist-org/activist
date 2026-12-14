@@ -23,59 +23,61 @@ test.describe.serial(
 
     // MARK: Sign Up Flow
 
-    test("User can sign up, confirm email, and sign in", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "User can sign up, confirm email, and sign in",
+      { tag: "@A-HAPPY-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      const username = `testuser_${Date.now()}`;
-      const email = `${username}@example.com`;
-      const password = "Activist123!?";
+        const username = `testuser_${Date.now()}`;
+        const email = `${username}@example.com`;
+        const password = "Activist123!?";
 
-      const signUpPage = newSignUpPage(page);
+        const signUpPage = newSignUpPage(page);
 
-      await withTestStep(testInfo, "Fill in sign-up form", async () => {
-        await signUpPage.usernameInput.fill(username);
-        await signUpPage.emailInput.fill(email);
-        await signUpPage.passwordInput.fill(password);
-        await signUpPage.repeatPasswordInput.fill(password);
-      });
-
-      await withTestStep(testInfo, "Handle captcha and terms", async () => {
-        if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
-          await signUpPage.captcha.click();
-        }
-        await signUpPage.termsCheckbox.click();
-      });
-
-      await withTestStep(testInfo, "Submit sign-up form", async () => {
-        await signUpPage.submitButton.click();
-        await expect(page).toHaveURL(/\/auth\/confirm\/email/, {
-          timeout: 10000,
+        await withTestStep(testInfo, "Fill in sign-up form", async () => {
+          await signUpPage.usernameInput.fill(username);
+          await signUpPage.emailInput.fill(email);
+          await signUpPage.passwordInput.fill(password);
+          await signUpPage.repeatPasswordInput.fill(password);
         });
-      });
 
-      await withTestStep(testInfo, "Confirm email via link", async () => {
-        await waitAndConfirmEmail(page, email);
-      });
+        await withTestStep(testInfo, "Handle captcha and terms", async () => {
+          if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
+            await signUpPage.captcha.click();
+          }
+          await signUpPage.termsCheckbox.click();
+        });
 
-      await withTestStep(testInfo, "Sign in with new account", async () => {
-        await signIn(page, username, password);
-      });
+        await withTestStep(testInfo, "Submit sign-up form", async () => {
+          await signUpPage.submitButton.click();
+          await expect(page).toHaveURL(/\/auth\/confirm\/email/, {
+            timeout: 10000,
+          });
+        });
 
-      await withTestStep(
-        testInfo,
-        "Verify successful authentication",
-        async () => {
-          await page.waitForURL("**/home");
-          const cookies = await page.context().cookies();
-          const sessionCookie = cookies.find(
-            (c) => c.name === "nuxt-auth-session"
-          );
-          expect(sessionCookie).toBeDefined();
-        }
-      );
-    });
+        await withTestStep(testInfo, "Confirm email via link", async () => {
+          await waitAndConfirmEmail(page, email);
+        });
+
+        await withTestStep(testInfo, "Sign in with new account", async () => {
+          await signIn(page, username, password);
+        });
+
+        await withTestStep(
+          testInfo,
+          "Verify successful authentication",
+          async () => {
+            await page.waitForURL("**/home");
+            const cookies = await page.context().cookies();
+            const sessionCookie = cookies.find(
+              (c) => c.name === "nuxt-auth-session"
+            );
+            expect(sessionCookie).toBeDefined();
+          }
+        );
+      }
+    );
 
     // MARK: Unconfirmed User
 

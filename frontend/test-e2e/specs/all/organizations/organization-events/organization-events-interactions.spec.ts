@@ -14,19 +14,23 @@ test.describe(
   () => {
     // MARK: Create
 
-    test("New event button opens create event modal", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { eventsPage } = organizationPage;
+    test(
+      "New event button opens create event modal",
+      { tag: "@OE-INT-02" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { eventsPage } = organizationPage;
 
-      await expect(eventsPage.eventsNewButton).toBeVisible();
-      await eventsPage.eventsNewButton.click();
+        await expect(eventsPage.eventsNewButton).toBeVisible();
+        await eventsPage.eventsNewButton.click();
 
-      const modal = page.getByTestId("modal-ModalCreateEvent");
-      await expect(modal).toBeVisible({ timeout: 10000 });
+        const modal = page.getByTestId("modal-ModalCreateEvent");
+        await expect(modal).toBeVisible({ timeout: 10000 });
 
-      await modal.getByTestId("modal-close-button").click();
-      await expect(modal).not.toBeVisible({ timeout: 5000 });
-    });
+        await modal.getByTestId("modal-close-button").click();
+        await expect(modal).not.toBeVisible({ timeout: 5000 });
+      }
+    );
 
     // MARK: Subscribe
 

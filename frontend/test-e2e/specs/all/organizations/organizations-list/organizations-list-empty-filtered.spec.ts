@@ -51,82 +51,88 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Empty 200 list for active city filter shows empty state without error toast", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Empty 200 list for active city filter shows empty state without error toast",
+      { tag: "@O-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        if (!listRequestHasCityMarker(route.request().url())) {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 0,
-            next: null,
-            previous: null,
-            results: [],
-          }),
+        await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          if (!listRequestHasCityMarker(route.request().url())) {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 0,
+              next: null,
+              previous: null,
+              results: [],
+            }),
+          });
         });
-      });
 
-      await page.goto(
-        `/organizations?city=${encodeURIComponent(FILTER_CITY_MARKER)}`
-      );
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        getEnglishText("i18n.pages.organizations.index.header_title")
-      );
+        await page.goto(
+          `/organizations?city=${encodeURIComponent(FILTER_CITY_MARKER)}`
+        );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          getEnglishText("i18n.pages.organizations.index.header_title")
+        );
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(errorToasts(page)).toHaveCount(0);
-    });
-
-    test("Non-empty 200 list for active city filter does not show empty state", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-
-      await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        if (!listRequestHasCityMarker(route.request().url())) {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 1,
-            next: null,
-            previous: null,
-            results: [MINIMAL_ORG_RESULT],
-          }),
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
         });
-      });
+        await expect(errorToasts(page)).toHaveCount(0);
+      }
+    );
 
-      await page.goto(
-        `/organizations?city=${encodeURIComponent(FILTER_CITY_MARKER)}`
-      );
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        getEnglishText("i18n.pages.organizations.index.header_title")
-      );
+    test(
+      "Non-empty 200 list for active city filter does not show empty state",
+      { tag: "@O-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await expect(page.getByTestId("organization-card").first()).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(page.getByTestId("empty-state")).not.toBeVisible();
-    });
+        await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          if (!listRequestHasCityMarker(route.request().url())) {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 1,
+              next: null,
+              previous: null,
+              results: [MINIMAL_ORG_RESULT],
+            }),
+          });
+        });
+
+        await page.goto(
+          `/organizations?city=${encodeURIComponent(FILTER_CITY_MARKER)}`
+        );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          getEnglishText("i18n.pages.organizations.index.header_title")
+        );
+
+        await expect(page.getByTestId("organization-card").first()).toBeVisible(
+          {
+            timeout: 15000,
+          }
+        );
+        await expect(page.getByTestId("empty-state")).not.toBeVisible();
+      }
+    );
   }
 );
