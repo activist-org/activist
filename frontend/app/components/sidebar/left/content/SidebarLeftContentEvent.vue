@@ -4,15 +4,14 @@
     <div
       class="relative"
       :class="{
-        'h-32 w-32':
+        'size-32':
           sidebar.collapsed == false || sidebar.collapsedSwitch == false,
-        'h-10 w-10':
-          sidebar.collapsed == true && sidebar.collapsedSwitch == true,
+        'size-10': sidebar.collapsed == true && sidebar.collapsedSwitch == true,
       }"
     >
       <ImageEvent
         :alt="
-          t('i18n._global.entity_logo', {
+          t('i18n.components._global.entity_logo', {
             entity_name: name,
           })
         "

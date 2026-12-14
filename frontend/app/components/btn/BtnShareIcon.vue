@@ -2,7 +2,7 @@
 <template>
   <component
     :is="vueSocials[socialComponent]"
-    v-if="type == 'vueSocials'"
+    v-if="vueSocials[socialComponent]"
     @popup-block="nativeBehaviorOptions.onBlock"
     @popup-close="nativeBehaviorOptions.onClose"
     @popup-focus="nativeBehaviorOptions.onFocus"
@@ -20,14 +20,14 @@
     />
     <p
       v-if="reasonForSuggesting"
-      class="mt-0.5 text-xs italic text-distinct-text"
+      class="mt-[2px] text-xs italic text-distinct-text"
       role="note"
     >
       {{ reasonForSuggesting }}
     </p>
   </component>
   <div
-    v-else-if="type == 'redirect'"
+    v-else
     @click="copyToClipboardThenOpenUrl(name, urlLink, redirectLink)"
     @keypress.enter="copyToClipboardThenOpenUrl(name, urlLink, redirectLink)"
     @keypress.space="copyToClipboardThenOpenUrl(name, urlLink, redirectLink)"
@@ -51,7 +51,7 @@
     />
     <p
       v-if="reasonForSuggesting"
-      class="mt-0.5 text-xs italic text-distinct-text"
+      class="mt-[2px] text-xs italic text-distinct-text"
       role="note"
     >
       {{ reasonForSuggesting }}
@@ -60,8 +60,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Component } from "vue";
-
 import { useI18n } from "vue-i18n";
 import {
   SEmail,

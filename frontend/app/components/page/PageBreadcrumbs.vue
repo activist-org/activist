@@ -1,75 +1,97 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
-  <nav :aria-label="t('i18n.components.page_breadcrumbs.aria_label')">
-    <ul class="flex flex-row flex-wrap text-sm md:text-base">
-      <li
-        v-for="(breadcrumb, index) in displayBreadcrumbs"
-        :key="index"
-        class="flex items-center font-display"
-      >
-        <NuxtLink
-          v-if="index === 0"
-          class="mx-[0.35rem] text-distinct-text focus-brand hover:text-primary-text"
-          :to="localePath('/home')"
-        >
-          &#60;
-        </NuxtLink>
-        <span v-else class="mx-[0.45rem] mb-[0.2rem] text-distinct-text">
-          |
-        </span>
-        <span v-if="index !== displayBreadcrumbs.length - 1">
-          <NuxtLink
-            v-if="isValidUUID(breadcrumb) && pageType == 'event'"
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
+  <div v-bind="$attrs">
+    <div class="flex items-center justify-between gap-2">
+      <nav :aria-label="t('i18n.components.page_breadcrumbs.aria_label')">
+        <ul class="flex flex-row flex-wrap text-sm md:text-base">
+          <li
+            v-for="(breadcrumb, index) in displayBreadcrumbs"
+            :key="index"
+            class="flex items-center font-display"
           >
-            {{ event.name }}
-          </NuxtLink>
-          <NuxtLink
-            v-else-if="isValidUUID(breadcrumb) && pageType == 'organization'"
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
-          >
-            {{ organization.name }}
-          </NuxtLink>
-          <NuxtLink
-            v-else-if="
-              isValidUUID(breadcrumb) && pageType == 'group' && index == 1
-            "
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
-          >
-            {{ group.org.name }}
-          </NuxtLink>
-          <NuxtLink
-            v-else-if="
-              isValidUUID(breadcrumb) && pageType == 'group' && index == 3
-            "
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
-          >
-            {{ group.name }}
-          </NuxtLink>
-          <NuxtLink
-            v-else
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
-          >
-            {{ capitalizeFirstLetter(breadcrumb) }}
-          </NuxtLink>
-        </span>
-        <span v-else>
-          <NuxtLink
-            aria-current="page"
-            class="text-distinct-text focus-brand hover:text-primary-text"
-            :to="makeURL(breadcrumb)"
-          >
-            {{ capitalizeFirstLetter(breadcrumb) }}
-          </NuxtLink>
-        </span>
-      </li>
-    </ul>
-  </nav>
+            <NuxtLink
+              v-if="index === 0"
+              class="mx-[0.35rem] text-distinct-text focus-brand hover:text-primary-text"
+              :to="localePath('/home')"
+            >
+              &#60;
+            </NuxtLink>
+            <span v-else class="mx-[0.45rem] mb-[0.2rem] text-distinct-text">
+              |
+            </span>
+            <span v-if="index !== displayBreadcrumbs.length - 1">
+              <NuxtLink
+                v-if="isValidUUID(breadcrumb) && pageType == 'event'"
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ event.name }}
+              </NuxtLink>
+              <NuxtLink
+                v-else-if="
+                  isValidUUID(breadcrumb) && pageType == 'organization'
+                "
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ organization.name }}
+              </NuxtLink>
+              <NuxtLink
+                v-else-if="
+                  isValidUUID(breadcrumb) && pageType == 'group' && index == 1
+                "
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ group.org.name }}
+              </NuxtLink>
+              <NuxtLink
+                v-else-if="
+                  isValidUUID(breadcrumb) && pageType == 'group' && index == 3
+                "
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ group.name }}
+              </NuxtLink>
+              <NuxtLink
+                v-else
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ capitalizeFirstLetter(breadcrumb) }}
+              </NuxtLink>
+            </span>
+            <span v-else>
+              <NuxtLink
+                aria-current="page"
+                class="text-distinct-text focus-brand hover:text-primary-text"
+                :to="makeURL(breadcrumb)"
+              >
+                {{ capitalizeFirstLetter(breadcrumb) }}
+              </NuxtLink>
+            </span>
+          </li>
+        </ul>
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        <BtnRouteInternal
+          id="btn-sign-up"
+          v-if="!isUserSignedIn"
+          ariaLabel="i18n._global.sign_up_aria_label"
+          :cta="true"
+          fontSize="xs"
+          label="i18n._global.sign_up"
+          linkTo="/auth/sign-up"
+        />
+        <DropdownTheme customButtonClass="h-8" :location="dropdownLocation" />
+        <DropdownLanguage
+          customButtonClass="h-8"
+          :location="dropdownLocation"
+        />
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -79,14 +101,18 @@ import { getGroup } from "~/services/communities/group/group";
 import { getOrganization } from "~/services/communities/organization/organization";
 import { getEvent } from "~/services/event/event";
 
+defineOptions({ inheritAttrs: false });
+
 const { t } = useI18n();
+
+const dropdownLocation = DropdownLocation.PAGE_BREADCRUMBS;
 
 const url = window.location.href;
 let pageType = "";
 
 const { locales } = useI18n();
 const localePath = useLocalePath();
-
+const { isUserSignedIn } = useUser();
 const paramsOrgId = useRoute().params.orgId;
 const paramsGroupId = useRoute().params.groupId;
 const paramsEventId = useRoute().params.eventId;

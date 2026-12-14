@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { LocaleObject } from "@nuxtjs/i18n";
+import type { Directions, LocaleObject } from "@nuxtjs/i18n";
 
 export enum LOCALE_NAME {
   ARABIC = "العربية",
@@ -11,6 +11,7 @@ export enum LOCALE_NAME {
   PORTUGUESE = "Português",
   SPANISH = "Español",
   RUSSIAN = "Русский",
+  UKRAINIAN = "Українська",
 }
 
 export enum LOCALE_CODE {
@@ -23,6 +24,7 @@ export enum LOCALE_CODE {
   PORTUGUESE = "pt",
   SPANISH = "es",
   RUSSIAN = "ru",
+  UKRAINIAN = "uk",
 }
 
 type LocaleCodeType = (typeof LOCALE_CODE)[keyof typeof LOCALE_CODE];
@@ -32,6 +34,7 @@ export const locales: LocaleObject<LocaleCodeType>[] = [
     code: LOCALE_CODE.ARABIC,
     name: LOCALE_NAME.ARABIC,
     file: "ar.json",
+    dir: "rtl",
   },
   {
     code: LOCALE_CODE.ENGLISH,
@@ -73,6 +76,16 @@ export const locales: LocaleObject<LocaleCodeType>[] = [
     name: LOCALE_NAME.RUSSIAN,
     file: "ru.json",
   },
+  {
+    code: LOCALE_CODE.UKRAINIAN,
+    name: LOCALE_NAME.UKRAINIAN,
+    file: "uk.json",
+  },
 ];
+
+/** Returns the text direction of a locale; locales without `dir` are left-to-right. */
+export function getLocaleDirection(code: string): Directions {
+  return locales.find((l) => l.code === code)?.dir ?? "ltr";
+}
 
 export default locales;

@@ -17,13 +17,13 @@
         />
         <IconActivist
           v-if="!isSearchExpanded"
-          class="absolute left-0 right-0 top-[0.3rem] m-auto flex h-8 w-6 items-center overflow-clip"
+          class="absolute inset-x-0 top-[0.3rem] m-auto flex h-8 w-6 items-center overflow-clip"
         />
         <SidebarRight>
           <div class="flex-col space-y-2">
             <DropdownCreate
               id="create"
-              v-if="userIsSignedIn"
+              v-if="isUserSignedIn"
               class="w-full"
               :location="dropdownLocation"
             />
@@ -38,7 +38,6 @@
               id="user-options"
               class="w-full"
               :location="dropdownLocation"
-              :userIsSignedIn="userIsSignedIn"
             />
           </div>
         </SidebarRight>
@@ -53,7 +52,7 @@ const aboveMediumBP = useBreakpoint("md");
 const dropdownLocation = DropdownLocation.SIDE_MENU;
 const searchBarLocation = SearchBarLocation.HEADER;
 
-const { userIsSignedIn } = useUser();
+const { isUserSignedIn } = useUser();
 
 const isSearchExpanded = ref(false);
 

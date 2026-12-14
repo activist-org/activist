@@ -14,14 +14,14 @@
         id="modal"
         :class="{
           'flex flex-col items-center': imageModal,
-          'container h-full max-h-[90vh] w-full max-w-4xl cursor-default overflow-y-auto bg-layer-0 p-5 pl-6 text-primary-text card-style-base md:h-auto md:max-h-[90vh]':
+          'container size-full max-h-[90vh] max-w-4xl cursor-default overflow-y-auto bg-layer-0 p-5 pl-6 text-primary-text card-style-base md:h-auto md:max-h-[90vh]':
             !imageModal,
         }"
         :data-testid="`modal-${modalName}`"
       >
         <button
           id="modal-close-button"
-          v-if="imageModal"
+          v-if="imageModal && !hideButton"
           @click="closeModal()"
           :aria-label="
             t ? t('i18n.components.modal_base.close_modal_aria_label') : ''
@@ -30,11 +30,12 @@
           data-testid="modal-close-button"
           role="button"
         >
-          <Icon class="h-10 w-10" :name="IconMap.CIRCLE_X_FILL" />
+          <Icon class="size-10" :name="IconMap.CIRCLE_X_FILL" />
         </button>
         <div v-else class="relative">
           <button
             id="modal-close-button"
+            v-if="!hideButton"
             @click="closeModal()"
             :aria-label="
               t ? t('i18n.components.modal_base.close_modal_aria_label') : ''
@@ -43,7 +44,7 @@
             data-testid="modal-close-button"
             role="button"
           >
-            <Icon class="h-10 w-10" :name="IconMap.CIRCLE_X_FILL" />
+            <Icon class="size-10" :name="IconMap.CIRCLE_X_FILL" />
           </button>
         </div>
         <div
@@ -72,6 +73,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/vue";
 
 const props = defineProps<{
   imageModal?: boolean;
+  hideButton?: boolean;
   onClose?: () => void;
   modalName: string;
 }>();
@@ -118,7 +120,7 @@ const closeModal = () => {
 // Check if the user is navigating to another resource.
 // If a modal exists, close it.
 watch(route, () => {
-  if (modals.modals[modalName]) {
+  if (modals.modals[modalName]?.isOpen) {
     closeModal();
   }
 });

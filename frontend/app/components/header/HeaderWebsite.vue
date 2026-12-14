@@ -14,7 +14,7 @@
     <div id="mobile-header" v-if="!aboveMediumBP" class="flex px-4 py-3">
       <div class="z-0 mx-auto">
         <div
-          class="absolute left-0 top-0 z-0 flex h-full w-full items-center justify-center"
+          class="absolute left-0 top-0 z-0 flex size-full items-center justify-center"
         >
           <div>
             <LogoActivist
@@ -28,7 +28,7 @@
         <div class="flex-col space-y-2">
           <DropdownCreate
             id="create"
-            v-if="userIsSignedIn && devMode.active"
+            v-if="isUserSignedIn && devMode.active"
             class="w-full"
             :location="dropdownLocation"
           />
@@ -45,7 +45,6 @@
             v-if="devMode.active"
             class="w-full"
             :location="dropdownLocation"
-            :userIsSignedIn="userIsSignedIn"
           />
         </div>
       </SidebarRight>
@@ -139,7 +138,7 @@ const aboveLargeBP = useBreakpoint("lg");
 const devMode = useDevMode();
 devMode.check();
 const dropdownLocation = DropdownLocation.SIDE_MENU;
-const { userIsSignedIn } = useUser();
+const { isUserSignedIn } = useUser();
 
 const headerOpacity: Ref<number> = ref(1);
 const prevScrollY: Ref<number> = ref(0);

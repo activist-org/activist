@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
-  <div class="card-style px-5 py-5" data-testid="card-connect">
+  <div class="card-style p-5" data-testid="card-connect">
     <div class="flex items-center gap-5">
       <h3 class="text-left font-display">
         {{ t("i18n.components._global.connect") }}
       </h3>
       <IconEdit
-        v-if="userIsSignedIn"
+        v-if="isUserSignedIn"
         @click="
           () =>
             openModalSocialLinks({
@@ -75,5 +75,5 @@ const { openModal: openModalSocialLinks } = useModalHandlers(
   `ModalSocialLinks${props.pageType.charAt(0).toUpperCase() + props.pageType.slice(1)}`
 );
 
-const { userIsSignedIn } = useUser();
+const { isUserSignedIn } = useUser();
 </script>

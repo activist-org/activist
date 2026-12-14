@@ -20,7 +20,7 @@
       "
       class="absolute right-0 rounded-full p-1 text-distinct-text focus-brand hover:text-primary-text"
     >
-      <Icon class="h-10 w-10" :name="IconMap.CIRCLE_X_FILL" />
+      <Icon class="size-10" :name="IconMap.CIRCLE_X_FILL" />
     </button>
     <div class="flex-col space-y-3">
       <div class="flex items-center gap-5">
@@ -28,7 +28,7 @@
           {{ t("i18n._global.about") }}
         </h3>
         <IconEdit
-          v-if="userIsSignedIn"
+          v-if="isUserSignedIn"
           @click="
             () =>
               openModalTextOrganization({
@@ -110,7 +110,7 @@
 <script setup lang="ts">
 const { t } = useI18n();
 const { $countryName } = useNuxtApp();
-const { userIsSignedIn } = useUser();
+const { isUserSignedIn } = useUser();
 
 const { openModal: openModalTextOrganization } = useModalHandlers(
   "ModalTextOrganization"

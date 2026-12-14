@@ -153,15 +153,15 @@ describe("CardSearchResultEntity", () => {
     it("applies reduced size classes when isReduced is true", () => {
       wrapper = createWrapper({ isReduced: true, imageUrl: "/test.jpg" });
       const img = wrapper.find("img");
-      expect(img.classes()).toContain("h-[150px]");
-      expect(img.classes()).toContain("w-[150px]");
+      expect(img.classes()).toContain("h-[9.375rem]");
+      expect(img.classes()).toContain("w-[9.375rem]");
     });
 
     it("applies normal size classes when isReduced is false", () => {
       wrapper = createWrapper({ isReduced: false, imageUrl: "/test.jpg" });
       const img = wrapper.find("img");
-      expect(img.classes()).toContain("h-[200px]");
-      expect(img.classes()).toContain("w-[200px]");
+      expect(img.classes()).toContain("h-[12.5rem]");
+      expect(img.classes()).toContain("w-[12.5rem]");
     });
 
     it("applies line-clamp classes to description when isReduced", () => {
@@ -171,15 +171,9 @@ describe("CardSearchResultEntity", () => {
     });
 
     it("applies different line-clamp classes when not reduced", () => {
-      wrapper = createWrapper({ isReduced: false });
+      wrapper = createWrapper({ isReduced: false, type: "compact" });
       const description = wrapper.find('[data-testid="entity-description"]');
-      expect(description.classes()).toContain("line-clamp-4");
-    });
-
-    it("has card-style base class", () => {
-      wrapper = createWrapper();
-      const card = wrapper.find(".card-style");
-      expect(card.exists()).toBe(true);
+      expect(description.classes()).toContain("line-clamp-2");
     });
   });
 

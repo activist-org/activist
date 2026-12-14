@@ -28,6 +28,10 @@ from communities.organizations.views import (
     OrganizationImageViewSet,
     OrganizationResourceViewSet,
     OrganizationSocialLinkViewSet,
+    OrganizationSupportFromOrgAPIView,
+    OrganizationSupportFromOrgDetailAPIView,
+    OrganizationSupportFromUserAPIView,
+    OrganizationSupportFromUserDetailAPIView,
     OrganizationTextViewSet,
 )
 from communities.views import StatusViewSet
@@ -35,6 +39,11 @@ from communities.views import StatusViewSet
 app_name = "communities"
 
 router = DefaultRouter(trailing_slash=False)
+
+# Only match UUIDs so that invalid IDs return 404 instead of a 500 from the database query.
+UUID_PATTERN = (
+    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+)
 
 router.register(
     prefix=r"statuses",
@@ -44,7 +53,7 @@ router.register(
 # MARK: Group
 
 router.register(
-    prefix=r"group/(?P<group_id>[^/.]+)/images",
+    prefix=rf"group/(?P<group_id>{UUID_PATTERN})/images",
     viewset=GroupImageViewSet,
     basename="group-images",
 )
@@ -83,12 +92,12 @@ router.register(
     basename="organization-social-links",
 )
 router.register(
-    prefix=r"organization/(?P<org_id>[^/.]+)/images",
+    prefix=rf"organization/(?P<org_id>{UUID_PATTERN})/images",
     viewset=OrganizationImageViewSet,
     basename="organization-images",
 )
 router.register(
-    prefix=r"organizations/(?P<org_id>[^/.]+)/events",
+    prefix=rf"organizations/(?P<org_id>{UUID_PATTERN})/events",
     viewset=OrganizationEventViewSet,
     basename="organization-events",
 )
@@ -104,11 +113,27 @@ urlpatterns = [
     path("group_texts/<uuid:id>", GroupTextViewSet.as_view()),
     path("organizations", OrganizationAPIView.as_view()),
     path("organizations/<uuid:id>", OrganizationDetailAPIView.as_view()),
+    path("organizations_by_user/<uuid:user_id>", OrganizationByUserAPIView.as_view()),
     path("organization_flags", OrganizationFlagAPIView.as_view()),
     path(
         "organization_flags/<uuid:id>",
         OrganizationFlagDetailAPIView.as_view(),
     ),
     path("organization_texts/<uuid:id>", OrganizationTextViewSet.as_view()),
-    path("organizations_by_user/<uuid:user_id>", OrganizationByUserAPIView.as_view()),
+    # Support
+    path(
+        "organization_support_from_users", OrganizationSupportFromUserAPIView.as_view()
+    ),
+    path(
+        "organization_support_from_users/<uuid:id>",  # user comes from request
+        OrganizationSupportFromUserDetailAPIView.as_view(),
+    ),
+    path(
+        "organization_support_from_orgs/<uuid:id>",
+        OrganizationSupportFromOrgAPIView.as_view(),
+    ),
+    path(
+        "organization_support_from_orgs/<uuid:id>/<uuid:org_supporter>",
+        OrganizationSupportFromOrgDetailAPIView.as_view(),
+    ),
 ]

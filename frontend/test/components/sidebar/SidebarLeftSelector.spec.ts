@@ -3,8 +3,8 @@ import { screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 
 import SidebarLeftSelector from "../../../app/components/sidebar/left/SidebarLeftSelector.vue";
-import render from "../../../test/render";
 import { createUseLocalePathMock } from "../../mocks/composableMocks";
+import render from "../../render";
 
 globalThis.useLocalePath = createUseLocalePathMock("");
 
@@ -28,7 +28,7 @@ describe("SidebarLeftSelector", () => {
 
     const icon = screen.getByRole("img", { name: iconUrl });
     expect([...icon.classList]).toEqual(
-      expect.arrayContaining(["block!", "h-5!", "w-5!"])
+      expect.arrayContaining(["block!", "size-5"])
     );
     expect(icon.classList).not.toContain("scale-125");
   });

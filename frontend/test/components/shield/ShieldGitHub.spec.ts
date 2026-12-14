@@ -3,7 +3,7 @@ import { screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 
 import ShieldGitHub from "../../../app/components/shield/ShieldGitHub.vue";
-import render from "../../../test/render";
+import render from "../../render";
 
 type ShieldGitHubProps = {
   text?: string;
@@ -95,7 +95,7 @@ describe("Shield GitHub Visual & Responsive Styling", () => {
     const countClasses = count.classList;
 
     // Responsive height and width.
-    const expectedClasses = ["h-9", "md:h-10", "w-9", "md:w-10"];
+    const expectedClasses = ["md:size-10", "size-9"];
     expectedClasses.forEach((className) => {
       expect(countClasses.contains(className)).toBeTruthy();
     });

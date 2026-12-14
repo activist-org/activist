@@ -12,7 +12,7 @@
       <span class="pl-1">
         <Icon
           v-if="iconUrl"
-          class="h-5! w-5! block! shrink-0"
+          class="block! size-5 shrink-0"
           :class="{
             'dark:group-hover:fill-cta-orange': !selected,
             'fill-layer-1': selected,
@@ -29,11 +29,14 @@
             'text-layer-1': selected,
           }"
         >
-          <span class="sr-only">{{ t("i18n._global.navigate_to") }}</span>
+          <span class="sr-only">{{
+            t("i18n.components.sidebar_left_selector.navigate_to")
+          }}</span>
           {{ t(label) }}
         </p>
         <p v-else class="sr-only">
-          {{ t("i18n._global.navigate_to") }} {{ t(label) }}
+          {{ t("i18n.components.sidebar_left_selector.navigate_to") }}
+          {{ t(label) }}
         </p>
       </Transition>
     </div>

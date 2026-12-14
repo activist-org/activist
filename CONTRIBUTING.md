@@ -52,7 +52,7 @@ Onboarding and mentoring new members are integral parts of any healthy open-sour
 
 The above includes expectations on the behavior of those who want to grow with us. Mentorship is earned, not given. To be blunt, those who are mainly sending AI generated contributions are not demonstrating an interest in growing their skills and are not helping to develop the project. This is not to say that all uses of AI for contributions are bad, but it should be a tool, not the contributor itself.
 
-Continued constructive contributions, new open issues and communication that provides context for maintainers help them do their work immensely. We would be happy to help such community members expand their skills and take on further responsibilities.
+Continued constructive contributions, new open issues, and clear communication help this project achieve its goals. We would be happy to support community members who make these contributions to expand their skills and take on further responsibilities.
 
 If the above resonates with you, then we look forward to working with you!
 
@@ -236,11 +236,17 @@ git remote add upstream https://github.com/activist-org/activist.git
 
     # And to stop the containers when you're done working:
     docker compose --env-file .env.dev down
+
+    # To remove the volumes when the database needs to be reset:
+    docker compose --env-file .env.dev down -v
     ```
 
 6. You can visit <http://localhost:3000/> to see the development frontend once the container is up and running. From there click `View organizations` or `View events` to explore the platform.
 
 7. To view the backend admin UI and Swagger UI, visit <http://localhost:8000/admin> and <http://localhost:8000/v1/schema/swagger-ui/> respectively.
+
+> [!NOTE]
+> If you want to authenticate within the Swagger UI, first run a `/auth/sign_in` `POST` call and then use the resulting `access` token from the response body in the Authorize menu at the top right. You need to pass the string `Token ${access_token}` to the value field.
 
 8. If you'd like to sign in to the frontend via <http://localhost:3000/auth/sign-in> or the Django admin panel via <http://localhost:8000/admin>, then you can use the fixtures `admin` user with the password `admin`.
 
@@ -341,6 +347,9 @@ python manage.py populate_db \
 
 You can then visit <http://localhost:8000/admin> to see the development backend admin UI as well as <http://localhost:8000/v1/schema/swagger-ui/> for the Swagger UI once the server is up and running.
 
+> [!NOTE]
+> If you want to authenticate within the Swagger UI, first run a `/auth/sign_in` `POST` call and then use the resulting `access` token from the response body in the Authorize menu at the top right. You need to pass the string `Token ${access_token}` to the value field.
+
 </p>
 </details>
 
@@ -424,9 +433,6 @@ yarn postinstall  # prepare types in frontend/.nuxt
 yarn typecheck
 ```
 
-> [!NOTE]
-> Pre-existing TS errors may be ignored. If you need assistance then feel free to open a PR and we'll support!
-
 #### Automated Testing
 
 We use [Vitest](https://vitest.dev/) for component and unit testing. You can run the tests with the following command:
@@ -443,9 +449,6 @@ yarn test FILE.spec.ts --run
 ```
 
 Please see the [frontend testing guide](FRONTEND_TESTING.md) for information on how to write component tests.
-
-> [!NOTE]
-> The Vitest test suite is still in a very early stage. There is a lot of work left to do to increase test coverage, and some features still need troubleshooting. If you need assistance then feel free to open a PR and we'll support!
 
 ### End to End Testing (E2E)
 
@@ -492,7 +495,7 @@ corepack enable
 yarn install
 rm -rf dist         # force nuxi preview to use .output/ (node-server)
 yarn build:local    # hit 'n' at any install prompts
-nohup env NUXT_SESSION_PASSWORD="$NUXT_SESSION_PASSWORD" NUXT_API_SECRET="" \
+nohup env NUXT_APP_SECRET="$NUXT_APP_SECRET" NUXT_API_SECRET="" \
   node .output/server/index.mjs > /dev/null 2>&1 &
 ```
 
@@ -593,9 +596,9 @@ yarn install
 rm -rf dist
 yarn build:local  # answer no to all package installation prompts
 # Note: There may be an installation prompt high in the build logs. Hit 'n' to say no.
-# Start the node server directly - this ensures NUXT_SESSION_PASSWORD and NUXT_API_SECRET
+# Start the node server directly - this ensures NUXT_APP_SECRET and NUXT_API_SECRET
 # are passed correctly (yarn preview can strip env vars in some shells).
-nohup env NUXT_SESSION_PASSWORD="$NUXT_SESSION_PASSWORD" NUXT_API_SECRET="" node .output/server/index.mjs > /dev/null 2>&1 &
+nohup env NUXT_APP_SECRET="$NUXT_APP_SECRET" NUXT_API_SECRET="" node .output/server/index.mjs > /dev/null 2>&1 &
 ```
 
 In a third shell, run the test suite:

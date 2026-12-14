@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { Mock } from "vitest";
 import type { Composer } from "vue-i18n";
+
 export type FetchOptionsShape = Record<string, unknown>;
 export type FetchFn = (
   url: string,
@@ -55,7 +56,7 @@ declare global {
     token?: { value: string | null };
   };
   var useUser: () => {
-    userIsSignedIn: boolean;
+    isUserSignedIn: boolean;
     userIsAdmin: boolean;
     roles: string[];
     signOutUser: () => void;

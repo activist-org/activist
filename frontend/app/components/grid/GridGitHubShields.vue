@@ -8,7 +8,7 @@
     >
       <Icon :name="IconMap.GITHUB" size="2em" />
       <div class="ml-4 place-self-center pb-1">
-        <div class="ml-0.5 text-xs font-semibold leading-4">
+        <div class="ml-[2px] text-xs font-semibold leading-4">
           {{ t("i18n.components.grid_git_hub_shields.visit_us") }}
         </div>
         <div class="text-2xl font-semibold leading-4">
@@ -18,7 +18,7 @@
     </ShieldGitHub>
     <ShieldGitHub
       class="fill-primary-text"
-      :count="GitHubData.stargazers_count"
+      :count="starsCount"
       href="https://github.com/activist-org/activist/stargazers"
       :isLoading="isLoading"
       :text="t('i18n.components._global.star')"
@@ -27,7 +27,7 @@
     </ShieldGitHub>
     <ShieldGitHub
       class="fill-primary-text"
-      :count="GitHubData.forks_count"
+      :count="forksCount"
       href="https://github.com/activist-org/activist/forks"
       :isLoading="isLoading"
       :text="t('i18n.components.grid_git_hub_shields.fork')"
@@ -41,10 +41,8 @@
 const { t } = useI18n();
 
 const isLoading = ref(false);
-const GitHubData = reactive({
-  forks_count: 0,
-  stargazers_count: 0,
-});
+const forksCount = ref(0);
+const starsCount = ref(0);
 
 onMounted(() => {
   fetchDataFromGitHubAPI();
@@ -57,8 +55,8 @@ async function fetchDataFromGitHubAPI() {
       "https://api.github.com/repos/activist-org/activist"
     );
     const data = await response.json();
-    GitHubData.forks_count = data.forks_count;
-    GitHubData.stargazers_count = data.stargazers_count;
+    forksCount.value = data.forks_count;
+    starsCount.value = data.stargazers_count;
   } catch (error) {
     void error;
   } finally {
