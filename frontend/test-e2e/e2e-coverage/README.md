@@ -6,7 +6,7 @@ This folder scores the E2E suite against a checklist of behaviors, without start
 yarn test:e2e:coverage            # summary and missing scenarios, with the tag for each
 yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
 yarn test:e2e:coverage --new      # add a scenario: answer three questions, paste one tag
-yarn test:e2e:coverage:gate       # exits 1 if coverage drops below 90%
+yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
 ```
 
 | Path           | What it is                                                           |

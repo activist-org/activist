@@ -218,7 +218,7 @@ To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM
 yarn test:e2e:coverage            # summary, missing scenarios with their tags, breakdowns, id legend
 yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
 yarn test:e2e:coverage --new      # add a scenario, guided
-yarn test:e2e:coverage:gate       # exits 1 below 90% required coverage
+yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
 ```
 
 Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). The report reads source files only: no browser, backend, or session is needed. The gate is not part of the default e2e CI job.
@@ -262,7 +262,7 @@ You do not need to memorize the codes: `--new` asks in plain words, and every re
 - **New behavior needs a row added by hand.** The report cannot tell that new code arrived without a scenario.
 - **The gate is not in CI.** `yarn test:e2e:coverage:gate` runs locally only. A regression is invisible until someone runs it by hand.
 - **Stale rows need manual cleanup.** If a feature is removed or reshaped, its row stays missing until someone deletes or updates it.
-- **90% is a floor, not a target.** It is a "do not regress" line. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
+- **The gate guards covered scenarios, not the percentage.** It fails when the number of covered scenarios drops below `MIN_COVERED_SCENARIOS` in `coverage.mjs`, for example because a tagged test was deleted or skipped. Recording a new gap lowers the percentage but never fails the gate, so nobody is punished for writing down what is untested. When coverage goes up, the gate prints the new number to set. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
 
 <sub><a href="#top">Back to top.</a></sub>
 

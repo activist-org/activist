@@ -14,8 +14,11 @@ import { fileURLToPath } from "url";
 
 import { CATEGORIES, ID_PREFIXES, SCENARIOS } from "./catalog/index.mjs";
 
-/** Required-scenario coverage the suite must keep. Raise this as gaps close. */
-export const MIN_REQUIRED_SCENARIO_PCT = 90;
+/**
+ * Covered scenarios the suite must keep. Losing a covered scenario fails the
+ * gate; recording a new gap does not. Raise this when the report says to.
+ */
+export const MIN_COVERED_SCENARIOS = 114;
 
 const FRONTEND_DIR = fileURLToPath(new URL("../..", import.meta.url));
 const SPECS_DIR = join(FRONTEND_DIR, "test-e2e/specs");
@@ -26,7 +29,7 @@ const USAGE = `Usage, from frontend/: node test-e2e/scripts/e2e-coverage.mjs [fl
 
   (no flag)                        summary and missing scenarios
   --verbose                        every scenario, plus the tests that claim it
-  --check                          exit 1 when required coverage is below ${MIN_REQUIRED_SCENARIO_PCT}%
+  --check                          exit 1 if fewer than ${MIN_COVERED_SCENARIOS} scenarios are covered
   --new                            add a scenario, asking which page and kind of test
   --new <AREA>-<KIND> "<sentence>"  add a scenario without the questions
   --help                           show this message`;
@@ -199,7 +202,7 @@ export function render(result, { verbose = false } = {}) {
     "| Metric | Value |",
     "|--------|-------|",
     `| Required scenarios | **${result.required}** |`,
-    `| Covered | **${result.covered} (${result.pct}%)**, gate needs ${MIN_REQUIRED_SCENARIO_PCT}% |`,
+    `| Covered | **${result.covered} (${result.pct}%)**, gate needs at least ${MIN_COVERED_SCENARIOS} |`,
     `| Skipped tests only | ${result.partial} |`,
     `| Missing | ${result.missing} |`,
     `| Deferred (listed, not counted) | ${result.deferred} |`,
@@ -388,13 +391,20 @@ export function main(argv = process.argv.slice(2)) {
   }
 
   if (argv.includes("--check")) {
-    const summary = `Required scenarios: ${result.covered}/${result.required} covered (${result.pct}%), gate needs ${MIN_REQUIRED_SCENARIO_PCT}%.`;
-    if (result.pct >= MIN_REQUIRED_SCENARIO_PCT) {
+    const summary = `Required scenarios: ${result.covered}/${result.required} covered (${result.pct}%), gate needs at least ${MIN_COVERED_SCENARIOS} covered.`;
+    if (result.covered >= MIN_COVERED_SCENARIOS) {
       console.log(summary);
+      if (result.covered > MIN_COVERED_SCENARIOS) {
+        console.log(
+          `Coverage went up. Set MIN_COVERED_SCENARIOS to ${result.covered} in test-e2e/e2e-coverage/coverage.mjs to keep it.`
+        );
+      }
       return;
     }
     console.error(missingLines(result).join("\n"));
-    console.error(`\nE2E coverage gate failed. ${summary}`);
+    console.error(
+      `\nE2E coverage gate failed: a scenario that had a test lost it. ${summary} Re-tag or restore the test, or lower MIN_COVERED_SCENARIOS if the feature was removed.`
+    );
     process.exitCode = 1;
     return;
   }
