@@ -1,35 +1,34 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
- * The required E2E scenarios, scored by `../scoring`.
+ * The required E2E scenarios, scored by `../coverage.mjs`.
  *
- * To add a behavior, add one `c(...)` row to the matching file in `flows/`.
+ * To add a behavior, add one `c(...)` row to the matching file in this folder.
  * See FRONTEND_TESTING.md (Checking E2E coverage) for a walkthrough.
  */
 
 import { CATEGORIES } from "./categories.mjs";
-import { CREATE_MODAL_FLOWS } from "./flows/create-modals.mjs";
-import { EVENT_FLOWS } from "./flows/events.mjs";
-import { GLOBAL_FLOWS } from "./flows/global.mjs";
-import { GROUP_FLOWS } from "./flows/groups.mjs";
-import { LANDING_AUTH_FLOWS } from "./flows/landing-auth.mjs";
-import { ORGANIZATION_FLOWS } from "./flows/organizations.mjs";
+import { CREATE_MODAL_SCENARIOS } from "./create-modals.mjs";
+import { EVENT_SCENARIOS } from "./events.mjs";
+import { GLOBAL_SCENARIOS } from "./global.mjs";
+import { GROUP_SCENARIOS } from "./groups.mjs";
 import { ID_PREFIXES } from "./id-prefixes.mjs";
+import { LANDING_AUTH_SCENARIOS } from "./landing-auth.mjs";
+import { ORGANIZATION_SCENARIOS } from "./organizations.mjs";
 
 export { CATEGORIES, ID_PREFIXES };
 
-/** Sorted by flow id so the report order does not depend on how flows are grouped into files. */
-export const SCENARIO_FLOWS = [
-  ...LANDING_AUTH_FLOWS,
-  ...EVENT_FLOWS,
-  ...CREATE_MODAL_FLOWS,
-  ...ORGANIZATION_FLOWS,
-  ...GROUP_FLOWS,
-  ...GLOBAL_FLOWS,
-].sort((a, b) => a.id.localeCompare(b.id));
+export const SCENARIOS = [
+  ...LANDING_AUTH_SCENARIOS,
+  ...EVENT_SCENARIOS,
+  ...CREATE_MODAL_SCENARIOS,
+  ...ORGANIZATION_SCENARIOS,
+  ...GROUP_SCENARIOS,
+  ...GLOBAL_SCENARIOS,
+];
 
 // A mistyped or reused id would silently skew the totals, so fail on load.
 const seen = new Set();
-for (const { id } of SCENARIO_FLOWS.flatMap((flow) => flow.cases)) {
+for (const { id } of SCENARIOS) {
   const [prefix, category] = id.split("-");
   if (!ID_PREFIXES[prefix] || !CATEGORIES[category]) {
     throw new Error(
