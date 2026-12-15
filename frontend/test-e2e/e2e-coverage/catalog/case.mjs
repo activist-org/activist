@@ -8,9 +8,10 @@
  *   01   = sequence within that area and kind
  *
  * A test covers the row by carrying its id as a tag: `{ tag: "@EF-PERM-01" }`.
- * Pass `{ required: false }` to list a known gap without counting it.
+ * To list a known gap without counting it, pass `{ required: false, reason }`,
+ * where `reason` says why it cannot be tested yet. The report shows it.
  */
 
-export function c(id, name, { required = true } = {}) {
-  return { id, name, required };
+export function c(id, name, { required = true, reason } = {}) {
+  return { id, name, required, reason };
 }

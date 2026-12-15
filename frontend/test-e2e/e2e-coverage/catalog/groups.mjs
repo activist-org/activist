@@ -3,38 +3,69 @@
 
 import { c } from "./case.mjs";
 
+const ROLES_IN_DEVELOPMENT =
+  "Role-based UI on group pages is still in development.";
+
 export const GROUP_SCENARIOS = [
   // MARK: Group about
 
-  c("GA-DISP-01", "About loads"),
-  c("GA-CRUD-01", "Edit About"),
-  c("GA-NAV-01", "Group subpage navigation"),
-  // Role-based UI on group surfaces is still in development, so the PERM
-  // rows marked `required: false` stay in the catalog but out of the percentage.
-  c("GA-PERM-01", "4-role edit matrix", { required: false }),
-  c("GA-VAL-01", "Edit About shows errors for invalid fields"),
+  c("GA-DISP-01", "The group About page loads"),
+  c("GA-CRUD-01", "An admin can edit the group About section"),
+  c("GA-NAV-01", "A visitor can move between group sections"),
+  c("GA-PERM-01", "Only admins see the edit buttons on the group About page", {
+    required: false,
+    reason: ROLES_IN_DEVELOPMENT,
+  }),
+  c("GA-VAL-01", "Editing About with invalid input shows an error"),
 
   // MARK: Group FAQ
 
-  c("GF-DISP-01", "FAQ loads"),
-  c("GF-CRUD-01", "Full FAQ management"),
-  c("GF-EMPTY-01", "Empty states"),
-  c("GF-ERR-01", "Server errors"),
-  c("GF-VAL-01", "Form validation"),
-  c("GF-INT-01", "DnD desktop/mobile"),
-  c("GF-PERM-01", "4-role matrix", { required: false }),
+  c("GF-DISP-01", "The group FAQ page loads and entries expand"),
+  c("GF-CRUD-01", "An admin can add, edit and delete FAQ entries"),
+  c(
+    "GF-EMPTY-01",
+    "With no FAQ, admins and visitors each see the right empty state"
+  ),
+  c(
+    "GF-ERR-01",
+    "A failed FAQ save or delete shows an error and keeps the user's work"
+  ),
+  c("GF-VAL-01", "The FAQ form shows errors for missing fields"),
+  c(
+    "GF-INT-01",
+    "An admin can reorder FAQ entries by dragging on desktop and mobile"
+  ),
+  c("GF-PERM-01", "Only admins see the add, edit and delete FAQ buttons", {
+    required: false,
+    reason: ROLES_IN_DEVELOPMENT,
+  }),
 
   // MARK: Group resources
 
-  c("GR-DISP-01", "Resources load"),
-  c("GR-CRUD-01", "Full resource CRUD happy path"),
-  c("GR-EMPTY-01", "Empty states"),
-  c("GR-ERR-01", "Server errors"),
-  c("GR-VAL-01", "Form validation"),
-  c("GR-INT-01", "DnD desktop/mobile"),
-  c("GR-PERM-01", "Permissions matrix", { required: false }),
+  c("GR-DISP-01", "The group resources page loads"),
+  c("GR-CRUD-01", "An admin can add, edit and delete resources"),
+  c(
+    "GR-EMPTY-01",
+    "With no resources, admins and visitors each see the right empty state"
+  ),
+  c(
+    "GR-ERR-01",
+    "A failed resource save or delete shows an error and keeps the user's work"
+  ),
+  c(
+    "GR-VAL-01",
+    "The resource form shows errors for missing fields and invalid links"
+  ),
+  c(
+    "GR-INT-01",
+    "An admin can reorder resources by dragging on desktop and mobile"
+  ),
+  c("GR-PERM-01", "Only admins see the add, edit and delete resource buttons", {
+    required: false,
+    reason: ROLES_IN_DEVELOPMENT,
+  }),
 
   // MARK: Group events
 
-  c("GE-DISP-01", "Events tab loads"),
+  c("GE-DISP-01", "The group events tab lists its events"),
 ];

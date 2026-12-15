@@ -38,3 +38,11 @@ for (const { id } of SCENARIOS) {
   if (seen.has(id)) throw new Error(`Catalog id "${id}" is used twice.`);
   seen.add(id);
 }
+
+// A deferred row without a reason gives the next reader nothing to act on.
+const unexplained = SCENARIOS.filter((row) => !row.required && !row.reason);
+if (unexplained.length > 0) {
+  throw new Error(
+    `Deferred rows need a reason, for example { required: false, reason: "The page is still a stub" }: ${unexplained.map((row) => row.id).join(", ")}.`
+  );
+}

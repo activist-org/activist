@@ -6,50 +6,71 @@ import { c } from "./case.mjs";
 export const EVENT_SCENARIOS = [
   // MARK: Events catalog
 
-  c("E-DISP-01", "Events page loads"),
-  c("E-DISP-02", "Navigate to event about"),
-  c("E-INT-01", "View types: list / map / calendar"),
-  c("E-INT-02", "Sidebar filters"),
-  c("E-INT-04", "Pagination / infinite scroll"),
-  c("E-INT-05", "Sidebar filters on mobile"),
-  c("E-EMPTY-01", "API failure empty catalog"),
-  c("E-EMPTY-02", "Filtered query empty / non-empty"),
-  c("E-A11Y-01", "Events list axe"),
-  c("E-NAV-01", "/events/search page"),
+  c("E-DISP-01", "The events page loads and lists events"),
+  c("E-DISP-02", "A visitor can open an event from the events page"),
+  c("E-INT-01", "A visitor can switch between list, map and calendar views"),
+  c("E-INT-02", "A visitor can filter events from the sidebar"),
+  c("E-INT-04", "More events load while scrolling"),
+  c("E-INT-05", "A visitor can filter events on mobile"),
+  c(
+    "E-EMPTY-01",
+    "When the events list fails to load, an error and empty state show"
+  ),
+  c(
+    "E-EMPTY-02",
+    "A filter with no results shows the empty state, without an error"
+  ),
+  c("E-A11Y-01", "The events page passes an accessibility scan"),
+  c("E-NAV-01", "The events search page opens"),
 
   // MARK: Event about
 
-  c("EA-DISP-01", "About page loads"),
-  c("EA-CRUD-01", "Edit About / Get Involved"),
-  c("EA-PERM-01", "4-role edit icon matrix"),
-  c("EA-INT-01", "Social links CRUD"),
-  c("EA-INT-02", "QR open/close/download"),
-  c("EA-INT-03", "Share event page"),
-  c("EA-ERR-01", "404 / 403 / 500"),
-  c("EA-A11Y-01", "About axe"),
-  c("EA-NAV-01", "Desktop section tabs"),
-  c("EA-VAL-01", "Edit About shows errors for invalid fields"),
+  c("EA-DISP-01", "The event About page loads and its text expands"),
+  c("EA-CRUD-01", "An admin can edit the About and Get Involved sections"),
+  c("EA-PERM-01", "Only admins see the edit buttons on the event About page"),
+  c("EA-INT-01", "An admin can add, edit and remove social links"),
+  c("EA-INT-02", "A visitor can open, close and download the event QR code"),
+  c("EA-INT-03", "A visitor can share the event"),
+  c("EA-ERR-01", "Not found, forbidden and server errors show an error page"),
+  c("EA-A11Y-01", "The event About page passes an accessibility scan"),
+  c("EA-NAV-01", "A visitor can move between event sections on desktop"),
+  c("EA-VAL-01", "Editing About with invalid input shows an error"),
 
   // MARK: Event FAQ
 
-  c("EF-DISP-01", "FAQ page loads"),
-  c("EF-CRUD-01", "Full FAQ CRUD happy path"),
-  c("EF-PERM-01", "4-role new/edit/delete visibility"),
-  c("EF-EMPTY-01", "Admin / non-admin empty states"),
-  c("EF-ERR-01", "Create 500, delete 403, rate limit"),
-  c("EF-INT-02", "Keyboard focus + arrow reorder"),
-  c("EF-INT-03", "Drag reorder (desktop)"),
-  c("EF-INT-04", "Drag reorder (mobile)"),
-  c("EF-A11Y-01", "FAQ axe"),
+  c("EF-DISP-01", "The event FAQ page loads"),
+  c("EF-CRUD-01", "An admin can add, edit and delete FAQ entries"),
+  c("EF-PERM-01", "Only admins see the add, edit and delete FAQ buttons"),
+  c(
+    "EF-EMPTY-01",
+    "With no FAQ, admins and visitors each see the right empty state"
+  ),
+  c(
+    "EF-ERR-01",
+    "A failed FAQ save or delete shows an error and keeps the user's work"
+  ),
+  c(
+    "EF-INT-02",
+    "An admin can reorder FAQ entries with the keyboard; visitors cannot"
+  ),
+  c("EF-INT-03", "An admin can reorder FAQ entries by dragging on desktop"),
+  c("EF-INT-04", "An admin can reorder FAQ entries by dragging on mobile"),
+  c("EF-A11Y-01", "The event FAQ page passes an accessibility scan"),
 
   // MARK: Event resources
 
-  c("ER-DISP-01", "Resources page loads"),
-  c("ER-CRUD-01", "Full resource CRUD happy path"),
-  c("ER-PERM-01", "4-role button visibility"),
-  c("ER-EMPTY-01", "Admin / non-admin empty states"),
-  c("ER-ERR-01", "Create 500, delete 403, rate limit"),
-  c("ER-INT-02", "Drag reorder desktop"),
-  c("ER-INT-03", "Drag reorder mobile"),
-  c("ER-A11Y-01", "Resources axe"),
+  c("ER-DISP-01", "The event resources page loads"),
+  c("ER-CRUD-01", "An admin can add, edit and delete resources"),
+  c("ER-PERM-01", "Only admins see the add, edit and delete resource buttons"),
+  c(
+    "ER-EMPTY-01",
+    "With no resources, admins and visitors each see the right empty state"
+  ),
+  c(
+    "ER-ERR-01",
+    "A failed resource save or delete shows an error and keeps the user's work"
+  ),
+  c("ER-INT-02", "An admin can reorder resources by dragging on desktop"),
+  c("ER-INT-03", "An admin can reorder resources by dragging on mobile"),
+  c("ER-A11Y-01", "The event resources page passes an accessibility scan"),
 ];
