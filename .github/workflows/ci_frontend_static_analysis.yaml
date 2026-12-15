@@ -51,3 +51,11 @@ jobs:
         if: always()
         working-directory: ./frontend
         run: yarn lint
+
+      - name: Check E2E Scenario Coverage
+        if: always()
+        working-directory: ./frontend
+        run: |
+          yarn test:e2e:coverage > /dev/null
+          cat test-results/e2e-coverage-latest.md >> "$GITHUB_STEP_SUMMARY"
+          yarn test:e2e:coverage:gate

@@ -171,6 +171,8 @@ c("EF-PERM-02", "Member cannot delete a question"),
 //  id            what we promise
 ```
 
+Write the promise as a plain sentence about what a user can do or see, such as "An admin can add, edit and delete FAQ entries", not "Full CRUD". Someone new to the code should understand it without opening a test.
+
 A test keeps that promise by carrying the id as a tag:
 
 ```ts
@@ -216,18 +218,23 @@ Paste this on the test that proves it:
 
 If a test carries a tag with no row, or a code that does not exist, the report stops and says what to fix. If you know the codes, skip the questions with `yarn test:e2e:coverage --new EF-PERM "Member cannot delete a question"`. To run only the tests behind one scenario: `yarn playwright test --grep @EF-PERM-02`.
 
-Use `c("<id>", "<name>", { required: false })` to list a known gap without it counting toward the percentage, and say why in a comment above the row. Remove the row if the behavior no longer exists.
+Use `c("<id>", "<name>", { required: false, reason: "<why it cannot be tested yet>" })` to list a known gap without it counting toward the percentage. The reason is required and appears in the report. Remove the row if the behavior no longer exists.
+
+Gaps in the numbers, such as `E-INT-03` missing between `E-INT-02` and `E-INT-04`, are normal: removed rows leave them behind, and the remaining rows keep their ids so the tags in tests stay valid.
 
 #### How to run the report
 
 ```bash
-yarn test:e2e:coverage            # summary, missing scenarios with their tags, breakdowns, id legend
-yarn test:e2e:coverage --verbose  # every scenario, plus the tests that claim it
+yarn test:e2e:coverage            # short summary: missing scenarios by area, with their tags
+yarn test:e2e:coverage --verbose  # also every scenario, plus the tests that claim it
 yarn test:e2e:coverage --new      # add a scenario, guided
 yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
+yarn test:e2e:coverage --help     # flags and the full list of area and kind codes
 ```
 
-Every run also saves a copy to `test-results/e2e-coverage-latest.md` (git ignored). The report reads source files only: no browser, backend, or session is needed. The gate is not part of the default e2e CI job.
+The terminal shows a short summary. Every run also saves the full Markdown report to `test-results/e2e-coverage-latest.md` (git ignored): missing scenarios by area, deferred scenarios with their reasons, breakdowns by kind and area, and every scenario in a collapsible section per area, with links to the spec files. The report reads source files only: no browser, backend, or session is needed.
+
+The `ci_frontend_static_analysis` workflow runs the gate on every pull request that touches `frontend/`, and adds the full report to the job summary.
 
 #### What covered, partial, and missing mean
 
@@ -247,7 +254,7 @@ The id is a short label, not a secret code. `EF-PERM-01` means:
 | Kind of test | `PERM` | Permissions (who can see or click what) |
 | Number | `01` | First permissions case on that page |
 
-You do not need to memorize the codes: `--new` asks in plain words, and every report ends with the full legend. Common kinds:
+You do not need to memorize the codes: `--new` asks in plain words, the report's breakdown tables spell out each code, and `--help` lists them all. Common kinds:
 
 | Code | In plain words |
 |------|----------------|
@@ -264,9 +271,8 @@ You do not need to memorize the codes: `--new` asks in plain words, and every re
 > This system is hand-authored and self-declared. It catches obvious gaps, it does not guarantee test quality.
 
 - **The percentage is of the listed scenarios, not of the app.** A behavior nobody added to the catalog counts for nothing either way.
-- **A tag is a claim.** Nothing checks that a tagged test really proves its scenario. Run with `--verbose` to see which tests claim each row, and review tags like any other code.
+- **A tag is a claim.** Nothing checks that a tagged test really proves its scenario. Run with `--verbose`, or open an area in the saved report, to see which tests claim each row, and review tags like any other code.
 - **New behavior needs a row added by hand.** The report cannot tell that new code arrived without a scenario.
-- **The gate is not in CI.** `yarn test:e2e:coverage:gate` runs locally only. A regression is invisible until someone runs it by hand.
 - **Stale rows need manual cleanup.** If a feature is removed or reshaped, its row stays missing until someone deletes or updates it.
 - **The gate guards covered scenarios, not the percentage.** It fails when the number of covered scenarios drops below `MIN_COVERED_SCENARIOS` in `scoring/baseline.mjs`, for example because a tagged test was deleted or skipped. Recording a new gap lowers the percentage but never fails the gate, so nobody is punished for writing down what is untested. When coverage goes up, the gate prints the new number to set. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
 
