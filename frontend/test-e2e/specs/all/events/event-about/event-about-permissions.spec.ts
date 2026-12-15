@@ -196,101 +196,107 @@ test.describe(
   () => {
     test.use({ storageState: MEMBER_AUTH_STATE_PATH });
 
-    test("Member can edit the About card description", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await navigateToLastEventSubpage(page, "about");
+    test(
+      "Member can edit the About card description",
+      { tag: "@EA-PERM-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await navigateToLastEventSubpage(page, "about");
 
-      const eventPage = newEventPage(page);
-      const { aboutPage, editModal } = eventPage;
+        const eventPage = newEventPage(page);
+        const { aboutPage, editModal } = eventPage;
 
-      await expect(aboutPage.aboutCard).toBeVisible({ timeout: 15000 });
-      await expect(aboutPage.aboutCardEditIcon).toBeVisible({
-        timeout: 15000,
-      });
+        await expect(aboutPage.aboutCard).toBeVisible({ timeout: 15000 });
+        await expect(aboutPage.aboutCardEditIcon).toBeVisible({
+          timeout: 15000,
+        });
 
-      const timestamp = Date.now();
-      const updatedDescription = `Member-updated About ${timestamp}`;
+        const timestamp = Date.now();
+        const updatedDescription = `Member-updated About ${timestamp}`;
 
-      await withTestStep(
-        testInfo,
-        "Open about edit modal and save updated description",
-        async () => {
-          await aboutPage.aboutCardEditIcon.click();
-          await expect(editModal.modal).toBeVisible();
-          const descriptionField = editModal.descriptionField(editModal.modal);
-          await descriptionField.fill(updatedDescription);
+        await withTestStep(
+          testInfo,
+          "Open about edit modal and save updated description",
+          async () => {
+            await aboutPage.aboutCardEditIcon.click();
+            await expect(editModal.modal).toBeVisible();
+            const descriptionField = editModal.descriptionField(
+              editModal.modal
+            );
+            await descriptionField.fill(updatedDescription);
 
-          // Register before click so the response is captured even if it
-          // resolves before the await below.
-          const updateResponse = page.waitForResponse(
-            (res) =>
-              res.request().method() === "PUT" &&
-              /\/events\/event_texts\//i.test(new URL(res.url()).pathname),
-            { timeout: 20000 }
-          );
-          await editModal.submitButton(editModal.modal).click();
-          await updateResponse;
+            // Register before click so the response is captured even if it
+            // resolves before the await below.
+            const updateResponse = page.waitForResponse(
+              (res) =>
+                res.request().method() === "PUT" &&
+                /\/events\/event_texts\//i.test(new URL(res.url()).pathname),
+              { timeout: 20000 }
+            );
+            await editModal.submitButton(editModal.modal).click();
+            await updateResponse;
 
-          await expect(editModal.modal).not.toBeVisible();
-        }
-      );
+            await expect(editModal.modal).not.toBeVisible();
+          }
+        );
 
-      await expect(aboutPage.aboutCard).toContainText(updatedDescription);
-    });
+        await expect(aboutPage.aboutCard).toContainText(updatedDescription);
+      }
+    );
 
-    test("Member can edit the Get Involved card text and join URL", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await navigateToLastEventSubpage(page, "about");
+    test(
+      "Member can edit the Get Involved card text and join URL",
+      { tag: "@EA-PERM-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await navigateToLastEventSubpage(page, "about");
 
-      const eventPage = newEventPage(page);
-      const { aboutPage, editModal } = eventPage;
+        const eventPage = newEventPage(page);
+        const { aboutPage, editModal } = eventPage;
 
-      await expect(aboutPage.getInvolvedCard).toBeVisible({ timeout: 15000 });
-      await expect(aboutPage.getInvolvedCardEditIcon).toBeVisible({
-        timeout: 15000,
-      });
+        await expect(aboutPage.getInvolvedCard).toBeVisible({ timeout: 15000 });
+        await expect(aboutPage.getInvolvedCardEditIcon).toBeVisible({
+          timeout: 15000,
+        });
 
-      const timestamp = Date.now();
-      const updatedGetInvolved = `Member-updated Get Involved ${timestamp}`;
-      const updatedJoinUrl = `https://example.com/join/${timestamp}`;
+        const timestamp = Date.now();
+        const updatedGetInvolved = `Member-updated Get Involved ${timestamp}`;
+        const updatedJoinUrl = `https://example.com/join/${timestamp}`;
 
-      await withTestStep(
-        testInfo,
-        "Open get involved edit modal and save changes",
-        async () => {
-          await aboutPage.getInvolvedCardEditIcon.click();
-          await expect(editModal.modal).toBeVisible();
-          await editModal
-            .getInvolvedField(editModal.modal)
-            .fill(updatedGetInvolved);
-          await editModal.joinUrlField(editModal.modal).fill(updatedJoinUrl);
+        await withTestStep(
+          testInfo,
+          "Open get involved edit modal and save changes",
+          async () => {
+            await aboutPage.getInvolvedCardEditIcon.click();
+            await expect(editModal.modal).toBeVisible();
+            await editModal
+              .getInvolvedField(editModal.modal)
+              .fill(updatedGetInvolved);
+            await editModal.joinUrlField(editModal.modal).fill(updatedJoinUrl);
 
-          // Register before click so the response is captured even if it
-          // resolves before the await below.
-          const updateResponse = page.waitForResponse(
-            (res) =>
-              res.request().method() === "PUT" &&
-              /\/events\/event_texts\//i.test(new URL(res.url()).pathname),
-            { timeout: 20000 }
-          );
-          await editModal.submitButton(editModal.modal).click();
-          await updateResponse;
+            // Register before click so the response is captured even if it
+            // resolves before the await below.
+            const updateResponse = page.waitForResponse(
+              (res) =>
+                res.request().method() === "PUT" &&
+                /\/events\/event_texts\//i.test(new URL(res.url()).pathname),
+              { timeout: 20000 }
+            );
+            await editModal.submitButton(editModal.modal).click();
+            await updateResponse;
 
-          await expect(editModal.modal).not.toBeVisible();
-        }
-      );
+            await expect(editModal.modal).not.toBeVisible();
+          }
+        );
 
-      await expect(aboutPage.getInvolvedCardText).toContainText(
-        updatedGetInvolved
-      );
-      // Join URL is rendered in the page header (BtnRouteExternal). Wait for
-      // event refetch and re-render so the header link appears with the new URL.
-      const joinLink = page.locator(`a[href*="${updatedJoinUrl}"]`);
-      await expect(joinLink).toBeVisible({ timeout: 15000 });
-    });
+        await expect(aboutPage.getInvolvedCardText).toContainText(
+          updatedGetInvolved
+        );
+        // Join URL is rendered in the page header (BtnRouteExternal). Wait for
+        // event refetch and re-render so the header link appears with the new URL.
+        const joinLink = page.locator(`a[href*="${updatedJoinUrl}"]`);
+        await expect(joinLink).toBeVisible({ timeout: 15000 });
+      }
+    );
   }
 );

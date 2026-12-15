@@ -255,48 +255,52 @@ test.describe("Event FAQ Page", { tag: ["@desktop"] }, () => {
 
   // MARK: View and Interact
 
-  test("User can view and interact with FAQ entries", async ({ page }) => {
-    const eventPage = newEventPage(page);
-    const { faqPage } = eventPage;
+  test(
+    "User can view and interact with FAQ entries",
+    { tag: "@EF-DISP-01" },
+    async ({ page }) => {
+      const eventPage = newEventPage(page);
+      const { faqPage } = eventPage;
 
-    await page.waitForLoadState("domcontentloaded");
+      await page.waitForLoadState("domcontentloaded");
 
-    // Ensure at least 2 FAQs exist so view/interact assertions have stable data.
-    await ensureMinimumFAQs(page, faqPage, 2);
+      // Ensure at least 2 FAQs exist so view/interact assertions have stable data.
+      await ensureMinimumFAQs(page, faqPage, 2);
 
-    await expect(faqPage.faqCards.first()).toBeVisible();
-    await page.waitForLoadState("domcontentloaded");
+      await expect(faqPage.faqCards.first()).toBeVisible();
+      await page.waitForLoadState("domcontentloaded");
 
-    const faqCount = await faqPage.getFAQCount();
-    expect(faqCount).toBeGreaterThanOrEqual(2);
+      const faqCount = await faqPage.getFAQCount();
+      expect(faqCount).toBeGreaterThanOrEqual(2);
 
-    // Verify FAQ list and elements are visible.
-    await expect(faqPage.faqList).toBeVisible();
-    await expect(faqPage.faqCards.first()).toBeVisible();
+      // Verify FAQ list and elements are visible.
+      await expect(faqPage.faqList).toBeVisible();
+      await expect(faqPage.faqCards.first()).toBeVisible();
 
-    const firstFAQCard = faqPage.getFAQCard(0);
-    const firstFAQQuestion = faqPage.getFAQQuestion(0);
-    const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
-    const firstFAQEditButton = faqPage.getFAQEditButton(0);
+      const firstFAQCard = faqPage.getFAQCard(0);
+      const firstFAQQuestion = faqPage.getFAQQuestion(0);
+      const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
+      const firstFAQEditButton = faqPage.getFAQEditButton(0);
 
-    await expect(firstFAQCard).toBeVisible();
-    await expect(firstFAQQuestion).toBeVisible();
-    await expect(firstFAQQuestion).toContainText(/.+/);
-    await expect(firstFAQDragHandle).toBeVisible();
-    await expect(firstFAQEditButton).toBeVisible();
+      await expect(firstFAQCard).toBeVisible();
+      await expect(firstFAQQuestion).toBeVisible();
+      await expect(firstFAQQuestion).toContainText(/.+/);
+      await expect(firstFAQDragHandle).toBeVisible();
+      await expect(firstFAQEditButton).toBeVisible();
 
-    // Test expand/collapse functionality.
-    const isInitiallyExpanded = await faqPage.isFAQExpanded(0);
-    expect(isInitiallyExpanded).toBe(false);
+      // Test expand/collapse functionality.
+      const isInitiallyExpanded = await faqPage.isFAQExpanded(0);
+      expect(isInitiallyExpanded).toBe(false);
 
-    await faqPage.expandFAQ(0);
-    await expect(faqPage.getFAQAnswer(0)).toBeVisible();
+      await faqPage.expandFAQ(0);
+      await expect(faqPage.getFAQAnswer(0)).toBeVisible();
 
-    const answer = faqPage.getFAQAnswer(0);
-    await expect(answer).toBeVisible();
-    await expect(answer).toContainText(/.+/);
+      const answer = faqPage.getFAQAnswer(0);
+      await expect(answer).toBeVisible();
+      await expect(answer).toContainText(/.+/);
 
-    await faqPage.expandFAQ(0);
-    await expect(faqPage.getFAQAnswer(0)).not.toBeVisible();
-  });
+      await faqPage.expandFAQ(0);
+      await expect(faqPage.getFAQAnswer(0)).not.toBeVisible();
+    }
+  );
 });

@@ -28,80 +28,84 @@ test.describe(
 
     // MARK: Pass Strength
 
-    test("Page shows user password strength rating", async ({ page }) => {
-      const signInPage = newSignInPage(page);
-      const passwordStrength = newPasswordStrength(page);
+    test(
+      "Page shows user password strength rating",
+      { tag: "@A-VAL-06" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
+        const passwordStrength = newPasswordStrength(page);
 
-      const passwords: {
-        password: string;
-        expected: {
-          text: string;
-          color: RegExp | "";
-          progress: RegExp;
-        };
-      }[] = [
-        {
-          password: "a",
+        const passwords: {
+          password: string;
           expected: {
-            text: RATING.VERY_WEAK,
-            color: COLOR.RED ?? "",
-            progress: PROGRESS.P20,
+            text: string;
+            color: RegExp | "";
+            progress: RegExp;
+          };
+        }[] = [
+          {
+            password: "a",
+            expected: {
+              text: RATING.VERY_WEAK,
+              color: COLOR.RED ?? "",
+              progress: PROGRESS.P20,
+            },
           },
-        },
-        {
-          password: "Activis",
-          expected: {
-            text: RATING.WEAK,
-            color: COLOR.ORANGE ?? "",
-            progress: PROGRESS.P40,
+          {
+            password: "Activis",
+            expected: {
+              text: RATING.WEAK,
+              color: COLOR.ORANGE ?? "",
+              progress: PROGRESS.P40,
+            },
           },
-        },
-        {
-          password: "Activist4Climat",
-          expected: {
-            text: RATING.MEDIUM,
-            color: COLOR.YELLOW ?? "",
-            progress: PROGRESS.P60,
+          {
+            password: "Activist4Climat",
+            expected: {
+              text: RATING.MEDIUM,
+              color: COLOR.YELLOW ?? "",
+              progress: PROGRESS.P60,
+            },
           },
-        },
-        {
-          password: "Activist4ClimateChange",
-          expected: {
-            text: RATING.STRONG,
-            color: COLOR.GREEN ?? "",
-            progress: PROGRESS.P80,
+          {
+            password: "Activist4ClimateChange",
+            expected: {
+              text: RATING.STRONG,
+              color: COLOR.GREEN ?? "",
+              progress: PROGRESS.P80,
+            },
           },
-        },
-        {
-          password: "Activist4ClimateChange!",
-          expected: {
-            text: RATING.VERY_STRONG,
-            color: COLOR.PRIMARY_TEXT ?? "",
-            progress: PROGRESS.P100,
+          {
+            password: "Activist4ClimateChange!",
+            expected: {
+              text: RATING.VERY_STRONG,
+              color: COLOR.PRIMARY_TEXT ?? "",
+              progress: PROGRESS.P100,
+            },
           },
-        },
-        {
-          password: "",
-          expected: {
-            text: RATING.INVALID,
-            color: COLOR.NONE ?? "",
-            progress: PROGRESS.P20,
+          {
+            password: "",
+            expected: {
+              text: RATING.INVALID,
+              color: COLOR.NONE ?? "",
+              progress: PROGRESS.P20,
+            },
           },
-        },
-      ];
+        ];
 
-      for (const { password, expected } of passwords) {
-        await signInPage.passwordInput.fill(password);
+        for (const { password, expected } of passwords) {
+          await signInPage.passwordInput.fill(password);
 
-        await expect(passwordStrength.text).toContainText(expected.text);
-        await passwordStrength.expectProgress(expected.progress);
-        await passwordStrength.expectColor(expected.color);
+          await expect(passwordStrength.text).toContainText(expected.text);
+          await passwordStrength.expectProgress(expected.progress);
+          await passwordStrength.expectColor(expected.color);
+        }
       }
-    });
+    );
 
     // MARK: Captcha
 
-    test("Page displays captcha", async ({ page }) => {
+    test("Page displays captcha", { tag: "@A-VAL-06" }, async ({ page }) => {
       const signInPage = newSignInPage(page);
 
       await expect(signInPage.captcha).toBeVisible();

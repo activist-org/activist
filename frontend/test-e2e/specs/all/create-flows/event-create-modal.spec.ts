@@ -327,141 +327,157 @@ test.describe(
 
     // MARK: Step 1 validation
 
-    test("step 1 shows validation when required fields are empty", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await expect(modal.root).toBeVisible();
-      await expect(modal.eventDetailsForm).toBeVisible();
+    test(
+      "step 1 shows validation when required fields are empty",
+      { tag: "@EC-VAL-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await expect(modal.root).toBeVisible();
+        await expect(modal.eventDetailsForm).toBeVisible();
 
-      await modal.getNextStepButton().click();
+        await modal.getNextStepButton().click();
 
-      await expect(modal.eventDetailsForm).toBeVisible();
-      await expect(modal.root).toBeVisible();
-    });
+        await expect(modal.eventDetailsForm).toBeVisible();
+        await expect(modal.root).toBeVisible();
+      }
+    );
 
     // MARK: Step 1 → 2
 
-    test("step 1 to 2: filled details advance to event type step", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await expect(modal.eventDetailsForm).toBeVisible();
+    test(
+      "step 1 to 2: filled details advance to event type step",
+      { tag: "@EC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await expect(modal.eventDetailsForm).toBeVisible();
 
-      await modal.nameField.fill("E2E Test Event");
-      await modal.descriptionField.fill("Description for E2E test.");
+        await modal.nameField.fill("E2E Test Event");
+        await modal.descriptionField.fill("Description for E2E test.");
 
-      await selectFirstOrganization(modal);
+        await selectFirstOrganization(modal);
 
-      await modal.getNextStepButton().click({ force: true });
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await expect(modal.locationTypeSection).toBeVisible();
-    });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await expect(modal.locationTypeSection).toBeVisible();
+      }
+    );
 
     // MARK: Previous button
 
-    test("previous button returns to step 1 with data retained", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await modal.nameField.fill("Retained Event Name");
-      await modal.descriptionField.fill("Retained description.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
-      await expect(modal.eventTypeForm).toBeVisible();
+    test(
+      "previous button returns to step 1 with data retained",
+      { tag: "@EC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await modal.nameField.fill("Retained Event Name");
+        await modal.descriptionField.fill("Retained description.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
 
-      await modal.getPreviousStepButton().click();
+        await modal.getPreviousStepButton().click();
 
-      await expect(modal.eventDetailsForm).toBeVisible();
-      await expect(modal.nameField).toHaveValue("Retained Event Name");
-      await expect(modal.descriptionField).toHaveValue("Retained description.");
-    });
+        await expect(modal.eventDetailsForm).toBeVisible();
+        await expect(modal.nameField).toHaveValue("Retained Event Name");
+        await expect(modal.descriptionField).toHaveValue(
+          "Retained description."
+        );
+      }
+    );
 
-    test("previous button retains rehydrated data on Event Type and Details when going back from Link Online", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await modal.nameField.fill("Rehydration Test Event");
-      await modal.descriptionField.fill("Testing step rehydration.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+    test(
+      "previous button retains rehydrated data on Event Type and Details when going back from Link Online",
+      { tag: "@EC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await modal.nameField.fill("Rehydration Test Event");
+        await modal.descriptionField.fill("Testing step rehydration.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /online/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /online/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.onlineLinkField.fill("https://example.com/rehydration-test");
-      await modal.getPreviousStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.onlineLinkField.fill(
+          "https://example.com/rehydration-test"
+        );
+        await modal.getPreviousStepButton().click();
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await expect(
-        modal.locationTypeSection.getByRole("radio", { name: /online/i })
-      ).toBeChecked();
-      await expect(
-        modal.eventTypeSection.getByRole("radio", { name: /learn/i })
-      ).toBeChecked();
+        await expect(modal.eventTypeForm).toBeVisible();
+        await expect(
+          modal.locationTypeSection.getByRole("radio", { name: /online/i })
+        ).toBeChecked();
+        await expect(
+          modal.eventTypeSection.getByRole("radio", { name: /learn/i })
+        ).toBeChecked();
 
-      await modal.getPreviousStepButton().click();
+        await modal.getPreviousStepButton().click();
 
-      await expect(modal.eventDetailsForm).toBeVisible();
-      await expect(modal.nameField).toHaveValue("Rehydration Test Event");
-      await expect(modal.descriptionField).toHaveValue(
-        "Testing step rehydration."
-      );
-    });
+        await expect(modal.eventDetailsForm).toBeVisible();
+        await expect(modal.nameField).toHaveValue("Rehydration Test Event");
+        await expect(modal.descriptionField).toHaveValue(
+          "Testing step rehydration."
+        );
+      }
+    );
 
     // Time step no longer retains data on Prev→Next (product decision); un-skip if restored.
-    test.skip("Time step retains date and time after Previous then Next", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await modal.nameField.fill("Time Persist Event");
-      await modal.descriptionField.fill("Testing time step rehydration.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+    test.skip(
+      "Time step retains date and time after Previous then Next",
+      { tag: "@EC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await modal.nameField.fill("Time Persist Event");
+        await modal.descriptionField.fill("Testing time step rehydration.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /online/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /online/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.onlineLinkField.fill("https://example.com/time-persist-test");
-      await modal.getNextStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.onlineLinkField.fill(
+          "https://example.com/time-persist-test"
+        );
+        await modal.getNextStepButton().click();
 
-      await expect(modal.timeForm).toBeVisible();
-      const dayButtons = modal.root.locator(
-        ".vc-day.in-month .vc-day-content[role='button']"
-      );
-      await dayButtons.first().click();
-      await dayButtons.nth(1).click();
-      await setFirstDayEndTimeToFuture(modal, page);
+        await expect(modal.timeForm).toBeVisible();
+        const dayButtons = modal.root.locator(
+          ".vc-day.in-month .vc-day-content[role='button']"
+        );
+        await dayButtons.first().click();
+        await dayButtons.nth(1).click();
+        await setFirstDayEndTimeToFuture(modal, page);
 
-      await modal.getPreviousStepButton().click();
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.getNextStepButton().click();
+        await modal.getPreviousStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.getNextStepButton().click();
 
-      await expect(modal.timeForm).toBeVisible();
-      await expect(
-        modal.timeForm.locator('[id="form-item-times.0.startTime"]')
-      ).toContainText("10");
-      await expect(
-        modal.timeForm.locator('[id="form-item-times.0.endTime"]')
-      ).toContainText("11");
-    });
+        await expect(modal.timeForm).toBeVisible();
+        await expect(
+          modal.timeForm.locator('[id="form-item-times.0.startTime"]')
+        ).toContainText("10");
+        await expect(
+          modal.timeForm.locator('[id="form-item-times.0.endTime"]')
+        ).toContainText("11");
+      }
+    );
 
     // MARK: Modal close
 
@@ -592,70 +608,72 @@ test.describe(
 
     // MARK: Create Another checkbox flow
 
-    test("create another checkbox returns to step 1 after submit and keeps modal open", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
+    test(
+      "create another checkbox returns to step 1 after submit and keeps modal open",
+      { tag: "@EC-UI-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
 
-      await modal.nameField.fill("E2E First Event");
-      await modal.descriptionField.fill("First event description.");
-      await selectFirstOrganization(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await modal.nameField.fill("E2E First Event");
+        await modal.descriptionField.fill("First event description.");
+        await selectFirstOrganization(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.eventTypeForm).toBeVisible();
-      await modal.locationTypeSection
-        .getByRole("radio", { name: /online/i })
-        .click();
-      await modal.eventTypeSection
-        .getByRole("radio", { name: /learn/i })
-        .click();
-      await selectFirstTopic(modal);
-      await modal.getNextStepButton().click({ force: true });
+        await expect(modal.eventTypeForm).toBeVisible();
+        await modal.locationTypeSection
+          .getByRole("radio", { name: /online/i })
+          .click();
+        await modal.eventTypeSection
+          .getByRole("radio", { name: /learn/i })
+          .click();
+        await selectFirstTopic(modal);
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.linkOnlineForm).toBeVisible();
-      await modal.onlineLinkField.fill(
-        "https://example.com/create-another-test"
-      );
-      await modal.getNextStepButton().click();
+        await expect(modal.linkOnlineForm).toBeVisible();
+        await modal.onlineLinkField.fill(
+          "https://example.com/create-another-test"
+        );
+        await modal.getNextStepButton().click();
 
-      await expect(modal.timeForm).toBeVisible();
-      const dayButtons = modal.root.locator(
-        ".vc-day.in-month .vc-day-content[role='button']"
-      );
-      await dayButtons.first().click();
-      await dayButtons.nth(1).click();
-      await setFirstDayEndTimeToFuture(modal, page);
-      // Time step and modal both scroll: bring bottom into view so "Create another" checkbox is visible.
-      await modal.root.evaluate((el) => {
-        el.scrollTop = el.scrollHeight;
-      });
-      await modal.timeForm.evaluate((form) => {
-        const wrapper = form.parentElement;
-        if (wrapper) wrapper.scrollTop = wrapper.scrollHeight;
-      });
-      const createAnotherCheckbox = modal.timeForm.locator(
-        "input#form-item-createAnother"
-      );
-      await createAnotherCheckbox.scrollIntoViewIfNeeded();
-      await createAnotherCheckbox.check();
-      const submitBtn = modal.getNextStepButton();
-      await submitBtn.scrollIntoViewIfNeeded();
+        await expect(modal.timeForm).toBeVisible();
+        const dayButtons = modal.root.locator(
+          ".vc-day.in-month .vc-day-content[role='button']"
+        );
+        await dayButtons.first().click();
+        await dayButtons.nth(1).click();
+        await setFirstDayEndTimeToFuture(modal, page);
+        // Time step and modal both scroll: bring bottom into view so "Create another" checkbox is visible.
+        await modal.root.evaluate((el) => {
+          el.scrollTop = el.scrollHeight;
+        });
+        await modal.timeForm.evaluate((form) => {
+          const wrapper = form.parentElement;
+          if (wrapper) wrapper.scrollTop = wrapper.scrollHeight;
+        });
+        const createAnotherCheckbox = modal.timeForm.locator(
+          "input#form-item-createAnother"
+        );
+        await createAnotherCheckbox.scrollIntoViewIfNeeded();
+        await createAnotherCheckbox.check();
+        const submitBtn = modal.getNextStepButton();
+        await submitBtn.scrollIntoViewIfNeeded();
 
-      const createResponse = page.waitForResponse(isPostCreateEventResponse, {
-        timeout: 30000,
-      });
-      await submitBtn.click();
+        const createResponse = page.waitForResponse(isPostCreateEventResponse, {
+          timeout: 30000,
+        });
+        await submitBtn.click();
 
-      const createRes = await createResponse;
-      expect(
-        [200, 201].includes(createRes.status()),
-        `POST event create expected 200 or 201, got ${createRes.status()}`
-      ).toBe(true);
+        const createRes = await createResponse;
+        expect(
+          [200, 201].includes(createRes.status()),
+          `POST event create expected 200 or 201, got ${createRes.status()}`
+        ).toBe(true);
 
-      await expect(modal.root).toBeVisible({ timeout: 15000 });
-      await expect(modal.eventDetailsForm).toBeVisible();
-      await expect(modal.nameField).toHaveValue("");
-    });
+        await expect(modal.root).toBeVisible({ timeout: 15000 });
+        await expect(modal.eventDetailsForm).toBeVisible();
+        await expect(modal.nameField).toHaveValue("");
+      }
+    );
 
     // MARK: Full flow (physical) – depends on location API
 
@@ -762,73 +780,78 @@ test.describe(
         await page.unrouteAll();
       });
 
-      test("shows error toast when create event returns 500", async ({
-        page,
-      }, testInfo) => {
-        logTestPath(testInfo);
+      test(
+        "shows error toast when create event returns 500",
+        { tag: "@EC-ERR-01" },
+        async ({ page }, testInfo) => {
+          logTestPath(testInfo);
 
-        await page.route("**/api/auth/events/events", async (route) => {
-          if (route.request().method() !== "POST") {
-            await route.continue();
-            return;
-          }
-          await route.fulfill({
-            status: 500,
-            contentType: "application/json",
-            body: JSON.stringify({ detail: "E2E: event create failed." }),
+          await page.route("**/api/auth/events/events", async (route) => {
+            if (route.request().method() !== "POST") {
+              await route.continue();
+              return;
+            }
+            await route.fulfill({
+              status: 500,
+              contentType: "application/json",
+              body: JSON.stringify({ detail: "E2E: event create failed." }),
+            });
           });
-        });
 
-        const modal = newCreateEventModal(page);
+          const modal = newCreateEventModal(page);
 
-        await modal.nameField.fill("E2E Error Path Event");
-        await modal.descriptionField.fill(
-          "Should not persist after failed create."
-        );
-        await selectFirstOrganization(modal);
-        await modal.getNextStepButton().click({ force: true });
+          await modal.nameField.fill("E2E Error Path Event");
+          await modal.descriptionField.fill(
+            "Should not persist after failed create."
+          );
+          await selectFirstOrganization(modal);
+          await modal.getNextStepButton().click({ force: true });
 
-        await expect(modal.eventTypeForm).toBeVisible();
-        await modal.locationTypeSection
-          .getByRole("radio", { name: /online/i })
-          .click();
-        await modal.eventTypeSection
-          .getByRole("radio", { name: /learn/i })
-          .click();
-        await selectFirstTopic(modal);
-        await modal.getNextStepButton().click({ force: true });
+          await expect(modal.eventTypeForm).toBeVisible();
+          await modal.locationTypeSection
+            .getByRole("radio", { name: /online/i })
+            .click();
+          await modal.eventTypeSection
+            .getByRole("radio", { name: /learn/i })
+            .click();
+          await selectFirstTopic(modal);
+          await modal.getNextStepButton().click({ force: true });
 
-        await expect(modal.linkOnlineForm).toBeVisible();
-        await modal.onlineLinkField.fill("https://example.com/error-path");
-        await modal.getNextStepButton().click({ force: true });
+          await expect(modal.linkOnlineForm).toBeVisible();
+          await modal.onlineLinkField.fill("https://example.com/error-path");
+          await modal.getNextStepButton().click({ force: true });
 
-        await expect(modal.timeForm).toBeVisible();
-        const dayButtons = modal.root.locator(
-          ".vc-day.in-month .vc-day-content[role='button']"
-        );
-        await dayButtons.first().click();
-        await dayButtons.nth(1).click();
-        await setFirstDayEndTimeToFuture(modal, page);
+          await expect(modal.timeForm).toBeVisible();
+          const dayButtons = modal.root.locator(
+            ".vc-day.in-month .vc-day-content[role='button']"
+          );
+          await dayButtons.first().click();
+          await dayButtons.nth(1).click();
+          await setFirstDayEndTimeToFuture(modal, page);
 
-        const createResponse = page.waitForResponse(isPostCreateEventResponse, {
-          timeout: 30000,
-        });
-        await modal.getNextStepButton().click({ force: true });
+          const createResponse = page.waitForResponse(
+            isPostCreateEventResponse,
+            {
+              timeout: 30000,
+            }
+          );
+          await modal.getNextStepButton().click({ force: true });
 
-        const createRes = await createResponse;
-        expect(
-          createRes.status(),
-          `POST event create expected 500 error path, got ${createRes.status()}`
-        ).toBe(500);
+          const createRes = await createResponse;
+          expect(
+            createRes.status(),
+            `POST event create expected 500 error path, got ${createRes.status()}`
+          ).toBe(500);
 
-        await expect(errorToast(page)).toBeVisible({ timeout: 15000 });
-        await expect(errorToast(page)).toContainText(
-          /E2E: event create failed/i
-        );
-        // A failed create keeps the modal open so the entered data is not lost.
-        await expect(modal.root).toBeVisible({ timeout: 15000 });
-        await expect(page).not.toHaveURL(/\/events\/[^/]+\/about/);
-      });
+          await expect(errorToast(page)).toBeVisible({ timeout: 15000 });
+          await expect(errorToast(page)).toContainText(
+            /E2E: event create failed/i
+          );
+          // A failed create keeps the modal open so the entered data is not lost.
+          await expect(modal.root).toBeVisible({ timeout: 15000 });
+          await expect(page).not.toHaveURL(/\/events\/[^/]+\/about/);
+        }
+      );
     });
   }
 );
@@ -844,17 +867,19 @@ test.describe(
       await page.waitForURL("**/events**");
     });
 
-    test("Create control is not shown in left sidebar footer", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await expect(page.locator("#sidebar-left")).toBeVisible({
-        timeout: 15000,
-      });
-      const sidebarLeft = newSidebarLeft(page);
-      await sidebarLeft.open();
-      await expect(page.locator("#sidebar-left #create")).toHaveCount(0);
-    });
+    test(
+      "Create control is not shown in left sidebar footer",
+      { tag: "@A-AUTH-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await expect(page.locator("#sidebar-left")).toBeVisible({
+          timeout: 15000,
+        });
+        const sidebarLeft = newSidebarLeft(page);
+        await sidebarLeft.open();
+        await expect(page.locator("#sidebar-left #create")).toHaveCount(0);
+      }
+    );
   }
 );
 
@@ -869,14 +894,16 @@ test.describe(
       await page.waitForURL("**/events**");
     });
 
-    test("Create control is not shown in header drawer menu", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const sidebarRight = newSidebarRight(page);
-      await sidebarRight.openButton.click();
-      await expect(sidebarRight.closeButton).toBeVisible();
-      await expect(page.locator("#drawer-navigation #create")).toHaveCount(0);
-    });
+    test(
+      "Create control is not shown in header drawer menu",
+      { tag: "@A-AUTH-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const sidebarRight = newSidebarRight(page);
+        await sidebarRight.openButton.click();
+        await expect(sidebarRight.closeButton).toBeVisible();
+        await expect(page.locator("#drawer-navigation #create")).toHaveCount(0);
+      }
+    );
   }
 );

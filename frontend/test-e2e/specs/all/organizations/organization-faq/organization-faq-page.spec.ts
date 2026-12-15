@@ -13,37 +13,39 @@ test.beforeEach(async ({ page }) => {
 test.describe("Organization FAQ Page", { tag: ["@desktop", "@mobile"] }, () => {
   // MARK: Accessibility
 
-  test("Organization FAQ Page has no detectable accessibility issues", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "Organization FAQ Page has no detectable accessibility issues",
+    { tag: "@OF-A11Y-01" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    await withTestStep(
-      testInfo,
-      "Wait for lang attribute to be set",
-      async () => {
-        await expect(page.locator("html")).toHaveAttribute(
-          "lang",
-          /^[a-z]{2}(-[A-Z]{2})?$/
-        );
-      }
-    );
-
-    await withTestStep(testInfo, "Run accessibility scan", async () => {
-      const violations = await runAccessibilityTest(
-        "Organization FAQ Page",
-        page,
-        testInfo
+      await withTestStep(
+        testInfo,
+        "Wait for lang attribute to be set",
+        async () => {
+          await expect(page.locator("html")).toHaveAttribute(
+            "lang",
+            /^[a-z]{2}(-[A-Z]{2})?$/
+          );
+        }
       );
-      expect
-        .soft(violations, "Accessibility violations found:")
-        .toHaveLength(0);
 
-      if (violations.length > 0) {
-        // Note: For future implementation.
-      }
-    });
-  });
+      await withTestStep(testInfo, "Run accessibility scan", async () => {
+        const violations = await runAccessibilityTest(
+          "Organization FAQ Page",
+          page,
+          testInfo
+        );
+        expect
+          .soft(violations, "Accessibility violations found:")
+          .toHaveLength(0);
+
+        if (violations.length > 0) {
+          // Note: For future implementation.
+        }
+      });
+    }
+  );
 
   // MARK: CRUD Operations
 

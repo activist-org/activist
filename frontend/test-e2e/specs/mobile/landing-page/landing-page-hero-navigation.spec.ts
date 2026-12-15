@@ -91,11 +91,15 @@ test.describe(
       }
     );
 
-    test("Roadmap link is not in mobile layout", async ({ page }) => {
-      expect(
-        page.getByRole("link", { name: ROADMAP_LINK_NAME })
-      ).not.toBeAttached();
-    });
+    test(
+      "Roadmap link is not in mobile layout",
+      { tag: "@L-NAV-06" },
+      async ({ page }) => {
+        expect(
+          page.getByRole("link", { name: ROADMAP_LINK_NAME })
+        ).not.toBeAttached();
+      }
+    );
 
     // MARK: Authentication
 

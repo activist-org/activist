@@ -75,82 +75,92 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
     }
   );
 
-  test("Navigation submenus: Info and Join activist", async ({ page }) => {
-    const infoMenu = newInfoMenu(page);
-    const signInMenu = newSignInMenu(page);
-    const submenus = [
-      {
-        submenu: infoMenu,
-        options: [
-          { link: infoMenu.helpOption, path: "/help" },
-          { link: infoMenu.documentationOption, path: "/docs" },
-          { link: infoMenu.legalOption, path: "/legal" },
-        ],
-      },
-      {
-        submenu: signInMenu,
-        options: [
-          { link: signInMenu.signInOption, path: "/auth/sign-in" },
-          { link: signInMenu.signUpOption, path: "/auth/sign-up" },
-        ],
-      },
-    ];
+  test(
+    "Navigation submenus: Info and Join activist",
+    { tag: "@H-NAV-02" },
+    async ({ page }) => {
+      const infoMenu = newInfoMenu(page);
+      const signInMenu = newSignInMenu(page);
+      const submenus = [
+        {
+          submenu: infoMenu,
+          options: [
+            { link: infoMenu.helpOption, path: "/help" },
+            { link: infoMenu.documentationOption, path: "/docs" },
+            { link: infoMenu.legalOption, path: "/legal" },
+          ],
+        },
+        {
+          submenu: signInMenu,
+          options: [
+            { link: signInMenu.signInOption, path: "/auth/sign-in" },
+            { link: signInMenu.signUpOption, path: "/auth/sign-up" },
+          ],
+        },
+      ];
 
-    for (const { submenu, options } of submenus) {
-      for (const { link, path } of options) {
-        await submenu.toggleOpenButton.click();
-        await link.click();
+      for (const { submenu, options } of submenus) {
+        for (const { link, path } of options) {
+          await submenu.toggleOpenButton.click();
+          await link.click();
 
-        await page.waitForURL(`**${path}`);
-        expect(page.url()).toContain(path);
+          await page.waitForURL(`**${path}`);
+          expect(page.url()).toContain(path);
 
-        await page.goto("/events");
+          await page.goto("/events");
+        }
       }
     }
-  });
+  );
 
-  test("Left Menu should expand, collapse, and lock open", async ({ page }) => {
-    const sidebarLeft = newSidebarLeft(page);
+  test(
+    "Left Menu should expand, collapse, and lock open",
+    { tag: "@H-UI-01" },
+    async ({ page }) => {
+      const sidebarLeft = newSidebarLeft(page);
 
-    await sidebarLeft.close();
+      await sidebarLeft.close();
 
-    await sidebarLeft.expectIsCollapsed("should be collapsed");
+      await sidebarLeft.expectIsCollapsed("should be collapsed");
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.expectIsExpanded("should expand on mouse enter");
-    await sidebarLeft.expectIsUnlocked("should be unlocked");
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.expectIsExpanded("should expand on mouse enter");
+      await sidebarLeft.expectIsUnlocked("should be unlocked");
 
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsCollapsed("should collapse on mouse leave");
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsCollapsed("should collapse on mouse leave");
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.expectIsExpanded("should expand on mouse enter");
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.expectIsExpanded("should expand on mouse enter");
 
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsLockedOpen(
-      "lock toggle button should point left when locked"
-    );
-    await sidebarLeft.expectIsExpanded(
-      "should stay expanded on mouse leave when locked"
-    );
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsLockedOpen(
+        "lock toggle button should point left when locked"
+      );
+      await sidebarLeft.expectIsExpanded(
+        "should stay expanded on mouse leave when locked"
+      );
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.expectIsUnlocked(
-      "lock toggle button should point right when unlocked"
-    );
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.expectIsUnlocked(
+        "lock toggle button should point right when unlocked"
+      );
 
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsCollapsed(
-      "should collapse on mouse leave when unlocked"
-    );
-  });
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsCollapsed(
+        "should collapse on mouse leave when unlocked"
+      );
+    }
+  );
 
-  test("Signed-out users are redirected to sign in from Home", async ({
-    page,
-  }) => {
-    await page.goto("/home");
-    await expect(page).toHaveURL(/\/auth\/sign-in/);
-  });
+  test(
+    "Signed-out users are redirected to sign in from Home",
+    { tag: "@A-AUTH-01" },
+    async ({ page }) => {
+      await page.goto("/home");
+      await expect(page).toHaveURL(/\/auth\/sign-in/);
+    }
+  );
 });

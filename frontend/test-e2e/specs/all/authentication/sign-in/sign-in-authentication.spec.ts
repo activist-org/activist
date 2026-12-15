@@ -50,14 +50,18 @@ test.describe(
 
     // MARK: Navigation
 
-    test("User can go to Reset Password page", async ({ page }) => {
-      const signInPage = newSignInPage(page);
+    test(
+      "User can go to Reset Password page",
+      { tag: "@A-NAV-02" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
 
-      await signInPage.forgotPasswordLink.click();
-      await page.waitForURL("**/auth/pwreset/email");
+        await signInPage.forgotPasswordLink.click();
+        await page.waitForURL("**/auth/pwreset/email");
 
-      expect(page.url()).toContain("/auth/pwreset/email");
-    });
+        expect(page.url()).toContain("/auth/pwreset/email");
+      }
+    );
 
     // MARK: Sign In Flow
 

@@ -75,28 +75,32 @@ test.describe("Organizations Home Page", { tag: "@desktop" }, () => {
 
   // Skip this test until topic filtering functionality is implemented.
   // Currently the combobox UI works but doesn't actually filter the organizations displayed.
-  test.skip("User can filter organizations by topic", async ({ page }) => {
-    const organizationsHomePage = newOrganizationsHomePage(page);
+  test.skip(
+    "User can filter organizations by topic",
+    { tag: "@O-INT-02" },
+    async ({ page }) => {
+      const organizationsHomePage = newOrganizationsHomePage(page);
 
-    // Verify all organizations are initially visible.
-    await expect(page.locator('[data-testid="organization-card"]')).toHaveCount(
-      9
-    );
+      // Verify all organizations are initially visible.
+      await expect(
+        page.locator('[data-testid="organization-card"]')
+      ).toHaveCount(9);
 
-    // Filter by Environment topic.
-    await organizationsHomePage.comboboxButton.click();
-    await page.getByRole("option", { name: "Environment" }).click();
+      // Filter by Environment topic.
+      await organizationsHomePage.comboboxButton.click();
+      await page.getByRole("option", { name: "Environment" }).click();
 
-    // Verify only environment organizations are shown (should be 1 card).
-    await expect(page.locator('[data-testid="organization-card"]')).toHaveCount(
-      1
-    );
+      // Verify only environment organizations are shown (should be 1 card).
+      await expect(
+        page.locator('[data-testid="organization-card"]')
+      ).toHaveCount(1);
 
-    // Reset filter to show all organizations again.
-    await organizationsHomePage.comboboxButton.click();
-    await page.getByRole("option", { name: /all topics/i }).click();
-    await expect(page.locator('[data-testid="organization-card"]')).toHaveCount(
-      9
-    );
-  });
+      // Reset filter to show all organizations again.
+      await organizationsHomePage.comboboxButton.click();
+      await page.getByRole("option", { name: /all topics/i }).click();
+      await expect(
+        page.locator('[data-testid="organization-card"]')
+      ).toHaveCount(9);
+    }
+  );
 });

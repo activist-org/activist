@@ -40,29 +40,33 @@ test.describe(
     // of navigating there: a real click would make the test depend on that
     // site being up and fast, not on anything this app controls.
 
-    test("Become a Supporter button links to the support-us page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: OUR_SUPPORTERS_BECOME_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Become a Supporter button links to the support-us page",
+      { tag: "@L-NAV-05" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: OUR_SUPPORTERS_BECOME_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/welcome/support-us"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/welcome/support-us"
+        );
+      }
+    );
 
-    test("View all Supporters button links to the supporters page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: OUR_SUPPORTERS_VIEW_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "View all Supporters button links to the supporters page",
+      { tag: "@L-NAV-05" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: OUR_SUPPORTERS_VIEW_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/community/supporters"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/community/supporters"
+        );
+      }
+    );
 
     // MARK: Footer Links
 

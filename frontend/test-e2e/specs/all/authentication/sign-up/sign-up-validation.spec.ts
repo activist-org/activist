@@ -27,52 +27,60 @@ test.describe(
 
     // MARK: Pass Visibility
 
-    test("User can show and hide password", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
+    test(
+      "User can show and hide password",
+      { tag: "@A-UI-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
 
-      await page.waitForLoadState("domcontentloaded");
+        await page.waitForLoadState("domcontentloaded");
 
-      await signUpPage.passwordInput.fill("testpassword");
-      await expect(signUpPage.passwordInput).toHaveAttribute(
-        "type",
-        "password"
-      );
+        await signUpPage.passwordInput.fill("testpassword");
+        await expect(signUpPage.passwordInput).toHaveAttribute(
+          "type",
+          "password"
+        );
 
-      await expect(signUpPage.showPasswordToggle).toBeVisible();
-      await signUpPage.showPasswordToggle.click();
-      await expect(signUpPage.passwordInput).toHaveAttribute("type", "text");
+        await expect(signUpPage.showPasswordToggle).toBeVisible();
+        await signUpPage.showPasswordToggle.click();
+        await expect(signUpPage.passwordInput).toHaveAttribute("type", "text");
 
-      await signUpPage.showPasswordToggle.click();
-      await expect(signUpPage.passwordInput).toHaveAttribute(
-        "type",
-        "password"
-      );
-    });
+        await signUpPage.showPasswordToggle.click();
+        await expect(signUpPage.passwordInput).toHaveAttribute(
+          "type",
+          "password"
+        );
+      }
+    );
 
-    test("User can show and hide repeat password", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
+    test(
+      "User can show and hide repeat password",
+      { tag: "@A-UI-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
 
-      await page.waitForLoadState("domcontentloaded");
+        await page.waitForLoadState("domcontentloaded");
 
-      await signUpPage.repeatPasswordInput.fill("testpassword");
-      await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
-        "type",
-        "password"
-      );
+        await signUpPage.repeatPasswordInput.fill("testpassword");
+        await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
+          "type",
+          "password"
+        );
 
-      await expect(signUpPage.showRepeatPasswordToggle).toBeVisible();
-      await signUpPage.showRepeatPasswordToggle.click();
-      await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
-        "type",
-        "text"
-      );
+        await expect(signUpPage.showRepeatPasswordToggle).toBeVisible();
+        await signUpPage.showRepeatPasswordToggle.click();
+        await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
+          "type",
+          "text"
+        );
 
-      await signUpPage.showRepeatPasswordToggle.click();
-      await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
-        "type",
-        "password"
-      );
-    });
+        await signUpPage.showRepeatPasswordToggle.click();
+        await expect(signUpPage.repeatPasswordInput).toHaveAttribute(
+          "type",
+          "password"
+        );
+      }
+    );
 
     // MARK: Pass Strength
 
@@ -221,20 +229,24 @@ test.describe(
 
     // MARK: Navigation
 
-    test("User can go to Sign In page", async ({ page }) => {
-      const signUpPage = newSignUpPage(page);
+    test(
+      "User can go to Sign In page",
+      { tag: "@A-NAV-02" },
+      async ({ page }) => {
+        const signUpPage = newSignUpPage(page);
 
-      await signUpPage.signInLink.click();
-      await page.waitForURL("**/auth/sign-in");
+        await signUpPage.signInLink.click();
+        await page.waitForURL("**/auth/sign-in");
 
-      expect(page.url()).toContain("/auth/sign-in");
-    });
+        expect(page.url()).toContain("/auth/sign-in");
+      }
+    );
 
     // MARK: Accessibility
 
     test(
       "Sign Up Page has no detectable accessibility issues",
-      { tag: "@accessibility" },
+      { tag: ["@accessibility", "@A-A11Y-02"] },
       async ({ page }, testInfo) => {
         logTestPath(testInfo);
 

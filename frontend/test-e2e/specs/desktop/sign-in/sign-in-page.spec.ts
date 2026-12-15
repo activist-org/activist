@@ -15,12 +15,16 @@ test.describe("Sign In Page", { tag: ["@desktop", "@unauth"] }, () => {
     await context.clearCookies();
   });
 
-  test("User can go to Sign Up page", async ({ page }) => {
-    const signInPage = newSignInPage(page);
+  test(
+    "User can go to Sign Up page",
+    { tag: "@A-NAV-02" },
+    async ({ page }) => {
+      const signInPage = newSignInPage(page);
 
-    await signInPage.signUpLink.click();
-    await page.waitForURL("**/auth/sign-up");
+      await signInPage.signUpLink.click();
+      await page.waitForURL("**/auth/sign-up");
 
-    expect(page.url()).toContain("/auth/sign-up");
-  });
+      expect(page.url()).toContain("/auth/sign-up");
+    }
+  );
 });

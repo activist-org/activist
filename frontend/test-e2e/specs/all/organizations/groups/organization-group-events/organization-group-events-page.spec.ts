@@ -14,56 +14,60 @@ test.describe(
   "Organization Group Events Page",
   { tag: ["@desktop", "@mobile"] },
   () => {
-    test("Organization Group Events Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization Group Events Page has no detectable accessibility issues",
+      { tag: "@GE-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Wait for lang attribute to be set",
-        async () => {
-          await expect(page.locator("html")).toHaveAttribute(
-            "lang",
-            /^[a-z]{2}(-[A-Z]{2})?$/
-          );
-        }
-      );
-
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization Group Events Page",
-          page,
-          testInfo
+        await withTestStep(
+          testInfo,
+          "Wait for lang attribute to be set",
+          async () => {
+            await expect(page.locator("html")).toHaveAttribute(
+              "lang",
+              /^[a-z]{2}(-[A-Z]{2})?$/
+            );
+          }
         );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization Group Events Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
+
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
     // MARK: Create
 
-    test("New event button opens create event modal", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupEventsPage } = organizationPage;
+    test(
+      "New event button opens create event modal",
+      { tag: "@GE-INT-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupEventsPage } = organizationPage;
 
-      await expect(groupEventsPage.newEventButton).toBeVisible();
-      await groupEventsPage.newEventButton.click();
+        await expect(groupEventsPage.newEventButton).toBeVisible();
+        await groupEventsPage.newEventButton.click();
 
-      const modal = page.getByTestId("modal-ModalCreateEvent");
-      await expect(modal).toBeVisible({ timeout: 10000 });
+        const modal = page.getByTestId("modal-ModalCreateEvent");
+        await expect(modal).toBeVisible({ timeout: 10000 });
 
-      await modal.getByTestId("modal-close-button").click();
-      await expect(modal).not.toBeVisible({ timeout: 5000 });
-    });
+        await modal.getByTestId("modal-close-button").click();
+        await expect(modal).not.toBeVisible({ timeout: 5000 });
+      }
+    );
 
     // MARK: Display
 

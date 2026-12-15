@@ -49,37 +49,39 @@ test.describe(
   () => {
     // MARK: Accessibility
 
-    test("Organization Group Resources Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization Group Resources Page has no detectable accessibility issues",
+      { tag: "@GR-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Wait for lang attribute to be set",
-        async () => {
-          await expect(page.locator("html")).toHaveAttribute(
-            "lang",
-            /^[a-z]{2}(-[A-Z]{2})?$/
-          );
-        }
-      );
-
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization Group Resources Page",
-          page,
-          testInfo
+        await withTestStep(
+          testInfo,
+          "Wait for lang attribute to be set",
+          async () => {
+            await expect(page.locator("html")).toHaveAttribute(
+              "lang",
+              /^[a-z]{2}(-[A-Z]{2})?$/
+            );
+          }
         );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization Group Resources Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
+
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
     // MARK: View
 
@@ -134,46 +136,53 @@ test.describe(
 
     // MARK: Share
 
-    test("User can share group resources", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupResourcesPage, shareModal } = organizationPage;
+    test(
+      "User can share group resources",
+      { tag: "@GR-INT-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupResourcesPage, shareModal } = organizationPage;
 
-      // Wait for resources to load.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for resources to load.
+        await page.waitForLoadState("domcontentloaded");
 
-      const resourceCount = await groupResourcesPage.getResourceCount();
+        const resourceCount = await groupResourcesPage.getResourceCount();
 
-      if (resourceCount > 0) {
-        // Open the tooltip menu for the first resource.
-        const menuButton = groupResourcesPage.getResourceMenuButton(0);
-        await expect(menuButton).toBeVisible();
-        await menuButton.click();
+        if (resourceCount > 0) {
+          // Open the tooltip menu for the first resource.
+          const menuButton = groupResourcesPage.getResourceMenuButton(0);
+          await expect(menuButton).toBeVisible();
+          await menuButton.click();
 
-        // Verify tooltip menu appears.
-        const menuTooltip = groupResourcesPage.getResourceMenuTooltip(0);
-        await expect(menuTooltip).toBeVisible();
+          // Verify tooltip menu appears.
+          const menuTooltip = groupResourcesPage.getResourceMenuTooltip(0);
+          await expect(menuTooltip).toBeVisible();
 
-        // Verify share button exists and is clickable.
-        const shareButton = groupResourcesPage.getResourceShareButton(0);
-        await expect(shareButton).toBeVisible();
-        await expect(shareButton).toBeEnabled();
+          // Verify share button exists and is clickable.
+          const shareButton = groupResourcesPage.getResourceShareButton(0);
+          await expect(shareButton).toBeVisible();
+          await expect(shareButton).toBeEnabled();
 
-        // Click share button to open share modal.
-        await shareButton.click();
+          // Click share button to open share modal.
+          await shareButton.click();
 
-        // Verify share modal opens.
-        await expect(shareModal.modal).toBeVisible();
+          // Verify share modal opens.
+          await expect(shareModal.modal).toBeVisible();
 
-        // Close the modal using the close button.
-        // Use force: true to bypass icon interception.
-        const closeButton = shareModal.closeButton(shareModal.modal);
-        await closeButton.click({ force: true });
-        // Verify modal closes.
-        await expect(shareModal.modal).not.toBeVisible();
-      } else {
-        test.skip(resourceCount > 0, "No resources available to test sharing");
+          // Close the modal using the close button.
+          // Use force: true to bypass icon interception.
+          const closeButton = shareModal.closeButton(shareModal.modal);
+          await closeButton.click({ force: true });
+          // Verify modal closes.
+          await expect(shareModal.modal).not.toBeVisible();
+        } else {
+          test.skip(
+            resourceCount > 0,
+            "No resources available to test sharing"
+          );
+        }
       }
-    });
+    );
   }
 );

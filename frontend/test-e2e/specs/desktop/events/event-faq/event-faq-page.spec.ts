@@ -48,41 +48,45 @@ test.describe("Event FAQ Page", { tag: "@desktop" }, () => {
     }
   );
 
-  test("User can expand and collapse FAQ items", async ({ page }) => {
-    const eventPage = newEventPage(page);
-    const { faqPage } = eventPage;
+  test(
+    "User can expand and collapse FAQ items",
+    { tag: "@EF-DISP-01" },
+    async ({ page }) => {
+      const eventPage = newEventPage(page);
+      const { faqPage } = eventPage;
 
-    // Wait for page to load completely.
-    await page
-      .waitForLoadState("networkidle", { timeout: 15000 })
-      .catch(() => {});
+      // Wait for page to load completely.
+      await page
+        .waitForLoadState("networkidle", { timeout: 15000 })
+        .catch(() => {});
 
-    // Wait for FAQ cards to be visible before getting count.
-    await faqPage.faqCards
-      .first()
-      .waitFor({ state: "visible", timeout: 15000 })
-      .catch(() => {});
+      // Wait for FAQ cards to be visible before getting count.
+      await faqPage.faqCards
+        .first()
+        .waitFor({ state: "visible", timeout: 15000 })
+        .catch(() => {});
 
-    const faqCount = await faqPage.getFAQCount();
+      const faqCount = await faqPage.getFAQCount();
 
-    // Skip test if no FAQs available.
-    test.skip(faqCount === 0, "No FAQs available to test");
+      // Skip test if no FAQs available.
+      test.skip(faqCount === 0, "No FAQs available to test");
 
-    if (faqCount > 0) {
-      // Check initial state (should be collapsed).
-      const initiallyExpanded = await faqPage.isFAQExpanded(0);
+      if (faqCount > 0) {
+        // Check initial state (should be collapsed).
+        const initiallyExpanded = await faqPage.isFAQExpanded(0);
 
-      // Expand the first FAQ.
-      await faqPage.expandFAQ(0);
+        // Expand the first FAQ.
+        await faqPage.expandFAQ(0);
 
-      // Verify it's now expanded.
-      await expect(faqPage.getFAQAnswer(0)).toBeVisible();
-      // Collapse it again.
-      await faqPage.collapseFAQ(0);
+        // Verify it's now expanded.
+        await expect(faqPage.getFAQAnswer(0)).toBeVisible();
+        // Collapse it again.
+        await faqPage.collapseFAQ(0);
 
-      // Verify it's collapsed (or check that answer is hidden).
-      const isExpanded = await faqPage.isFAQExpanded(0);
-      expect(isExpanded).toBe(initiallyExpanded);
+        // Verify it's collapsed (or check that answer is hidden).
+        const isExpanded = await faqPage.isFAQExpanded(0);
+        expect(isExpanded).toBe(initiallyExpanded);
+      }
     }
-  });
+  );
 });

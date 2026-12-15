@@ -37,12 +37,16 @@ test.describe(
 
     // MARK: Hero Navigation
 
-    test("User can go to Roadmap on desktop", async ({ page }) => {
-      await page.getByRole("link", { name: ROADMAP_LINK_NAME }).click();
-      await page.waitForURL("**/about/roadmap");
+    test(
+      "User can go to Roadmap on desktop",
+      { tag: "@L-NAV-06" },
+      async ({ page }) => {
+        await page.getByRole("link", { name: ROADMAP_LINK_NAME }).click();
+        await page.waitForURL("**/about/roadmap");
 
-      expect(page.url()).toContain("/about/roadmap");
-    });
+        expect(page.url()).toContain("/about/roadmap");
+      }
+    );
 
     test(
       "User can go to Learn More page from Get Active learn more link",

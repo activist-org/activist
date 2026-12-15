@@ -59,42 +59,44 @@ test.describe(
       }
     );
 
-    test("User can open QR code modal via Share on About page", async ({
-      page,
-    }) => {
-      const { organizationPage } = await navigateToOrganizationSubpage(
-        page,
-        "about"
-      );
-
-      // Wait for page to be fully loaded.
-      await expect(async () => {
-        const isReady = await page.evaluate(
-          () => document.readyState === "complete"
+    test(
+      "User can open QR code modal via Share on About page",
+      { tag: "@OA-INT-02" },
+      async ({ page }) => {
+        const { organizationPage } = await navigateToOrganizationSubpage(
+          page,
+          "about"
         );
-        expect(isReady).toBe(true);
-      }).toPass({ timeout: 10000, intervals: [100, 250] });
 
-      const shareModal = newShareModal(page);
-      const qrCodeModal = newQRCodeModal(page);
+        // Wait for page to be fully loaded.
+        await expect(async () => {
+          const isReady = await page.evaluate(
+            () => document.readyState === "complete"
+          );
+          expect(isReady).toBe(true);
+        }).toPass({ timeout: 10000, intervals: [100, 250] });
 
-      // Click the Share button on the About page.
-      await expect(organizationPage.shareButton).toBeVisible({
-        timeout: 15000,
-      });
-      await organizationPage.shareButton.click();
+        const shareModal = newShareModal(page);
+        const qrCodeModal = newQRCodeModal(page);
 
-      // Share modal opens.
-      await expect(shareModal.modal).toBeVisible({ timeout: 10000 });
+        // Click the Share button on the About page.
+        await expect(organizationPage.shareButton).toBeVisible({
+          timeout: 15000,
+        });
+        await organizationPage.shareButton.click();
 
-      // Click QR code button inside share modal.
-      const qrCodeBtn = shareModal.qrCodeButton(shareModal.modal);
-      await expect(qrCodeBtn).toBeVisible();
-      await qrCodeBtn.click();
+        // Share modal opens.
+        await expect(shareModal.modal).toBeVisible({ timeout: 10000 });
 
-      // QR code modal opens — regression test for About page fix.
-      await expect(qrCodeModal.modal).toBeVisible({ timeout: 10000 });
-      await expect(qrCodeModal.qrCodeImage(qrCodeModal.modal)).toBeVisible();
-    });
+        // Click QR code button inside share modal.
+        const qrCodeBtn = shareModal.qrCodeButton(shareModal.modal);
+        await expect(qrCodeBtn).toBeVisible();
+        await qrCodeBtn.click();
+
+        // QR code modal opens — regression test for About page fix.
+        await expect(qrCodeModal.modal).toBeVisible({ timeout: 10000 });
+        await expect(qrCodeModal.qrCodeImage(qrCodeModal.modal)).toBeVisible();
+      }
+    );
   }
 );

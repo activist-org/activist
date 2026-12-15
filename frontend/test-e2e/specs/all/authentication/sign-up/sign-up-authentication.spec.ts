@@ -81,68 +81,70 @@ test.describe.serial(
 
     // MARK: Unconfirmed User
 
-    test("Unconfirmed user sees error on sign in attempt", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Unconfirmed user sees error on sign in attempt",
+      { tag: "@A-ERR-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      const username = `testuser_${Date.now()}`;
-      const email = `${username}@example.com`;
-      const password = "Activist123!?";
+        const username = `testuser_${Date.now()}`;
+        const email = `${username}@example.com`;
+        const password = "Activist123!?";
 
-      const signUpPage = newSignUpPage(page);
+        const signUpPage = newSignUpPage(page);
 
-      await withTestStep(testInfo, "Fill in sign-up form", async () => {
-        await signUpPage.usernameInput.fill(username);
-        await signUpPage.emailInput.fill(email);
-        await signUpPage.passwordInput.fill(password);
-        await signUpPage.repeatPasswordInput.fill(password);
-      });
-
-      await withTestStep(testInfo, "Handle captcha and terms", async () => {
-        if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
-          await signUpPage.captcha.click();
-        }
-        await signUpPage.termsCheckbox.click();
-      });
-
-      await withTestStep(testInfo, "Submit sign-up form", async () => {
-        await signUpPage.submitButton.click();
-        await expect(page).toHaveURL(/\/auth\/confirm\/email/, {
-          timeout: 10000,
+        await withTestStep(testInfo, "Fill in sign-up form", async () => {
+          await signUpPage.usernameInput.fill(username);
+          await signUpPage.emailInput.fill(email);
+          await signUpPage.passwordInput.fill(password);
+          await signUpPage.repeatPasswordInput.fill(password);
         });
-      });
 
-      await withTestStep(
-        testInfo,
-        "Attempt sign in without confirming email",
-        async () => {
-          await page.goto("/auth/sign-in");
-          const signInPage = newSignInPage(page);
-
-          await signInPage.usernameInput.fill(username);
-          await signInPage.passwordInput.fill(password);
-
-          if (await signInPage.captcha.isVisible({ timeout: 2000 })) {
-            await signInPage.captcha.click();
+        await withTestStep(testInfo, "Handle captcha and terms", async () => {
+          if (await signUpPage.captcha.isVisible({ timeout: 2000 })) {
+            await signUpPage.captcha.click();
           }
+          await signUpPage.termsCheckbox.click();
+        });
 
-          await signInPage.signInButton.click();
+        await withTestStep(testInfo, "Submit sign-up form", async () => {
+          await signUpPage.submitButton.click();
+          await expect(page).toHaveURL(/\/auth\/confirm\/email/, {
+            timeout: 10000,
+          });
+        });
 
-          const errorToast = page.locator(
-            '[data-sonner-toast][data-type="error"]'
-          );
-          await expect(errorToast).toBeVisible();
-          await expect(errorToast).toContainText(
-            new RegExp(
-              getEnglishText("i18n.pages.auth.sign_in.invalid_credentials"),
-              "i"
-            )
-          );
+        await withTestStep(
+          testInfo,
+          "Attempt sign in without confirming email",
+          async () => {
+            await page.goto("/auth/sign-in");
+            const signInPage = newSignInPage(page);
 
-          expect(page.url()).toContain("/auth/sign-in");
-        }
-      );
-    });
+            await signInPage.usernameInput.fill(username);
+            await signInPage.passwordInput.fill(password);
+
+            if (await signInPage.captcha.isVisible({ timeout: 2000 })) {
+              await signInPage.captcha.click();
+            }
+
+            await signInPage.signInButton.click();
+
+            const errorToast = page.locator(
+              '[data-sonner-toast][data-type="error"]'
+            );
+            await expect(errorToast).toBeVisible();
+            await expect(errorToast).toContainText(
+              new RegExp(
+                getEnglishText("i18n.pages.auth.sign_in.invalid_credentials"),
+                "i"
+              )
+            );
+
+            expect(page.url()).toContain("/auth/sign-in");
+          }
+        );
+      }
+    );
   }
 );

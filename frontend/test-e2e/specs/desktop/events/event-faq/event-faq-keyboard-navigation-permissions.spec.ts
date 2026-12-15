@@ -54,40 +54,42 @@ test.describe(
       }
     );
 
-    test("not signed in: no edit controls visible (canEdit should be false)", async ({
-      page,
-    }) => {
-      const eventPage = newEventPage(page);
-      const { faqPage } = eventPage;
+    test(
+      "not signed in: no edit controls visible (canEdit should be false)",
+      { tag: "@EF-PERM-01" },
+      async ({ page }) => {
+        const eventPage = newEventPage(page);
+        const { faqPage } = eventPage;
 
-      await page
-        .waitForLoadState("networkidle", { timeout: 15000 })
-        .catch(() => {});
+        await page
+          .waitForLoadState("networkidle", { timeout: 15000 })
+          .catch(() => {});
 
-      const faqCardsVisible = await faqPage.faqCards
-        .first()
-        .isVisible({ timeout: 15000 })
-        .catch(() => false);
+        const faqCardsVisible = await faqPage.faqCards
+          .first()
+          .isVisible({ timeout: 15000 })
+          .catch(() => false);
 
-      test.skip(!faqCardsVisible, "No FAQs available to test");
+        test.skip(!faqCardsVisible, "No FAQs available to test");
 
-      if (faqCardsVisible) {
-        const dragHandles = await page
-          .locator('[data-testid="faq-drag-handle"]')
-          .count();
-        expect(dragHandles).toBe(0);
+        if (faqCardsVisible) {
+          const dragHandles = await page
+            .locator('[data-testid="faq-drag-handle"]')
+            .count();
+          expect(dragHandles).toBe(0);
 
-        const editButtons = await page
-          .locator('[data-testid="faq-edit-button"]')
-          .count();
-        expect(editButtons).toBe(0);
+          const editButtons = await page
+            .locator('[data-testid="faq-edit-button"]')
+            .count();
+          expect(editButtons).toBe(0);
 
-        const deleteButtons = await page
-          .locator('[data-testid="faq-delete-button"]')
-          .count();
-        expect(deleteButtons).toBe(0);
+          const deleteButtons = await page
+            .locator('[data-testid="faq-delete-button"]')
+            .count();
+          expect(deleteButtons).toBe(0);
+        }
       }
-    });
+    );
 
     test(
       "not signed in: arrow keys do not trigger API calls (canEdit should be false)",
@@ -175,35 +177,37 @@ test.describe(
       }
     );
 
-    test("admin user: edit controls are visible (canEdit should be true)", async ({
-      page,
-    }) => {
-      const eventPage = newEventPage(page);
-      const { faqPage } = eventPage;
+    test(
+      "admin user: edit controls are visible (canEdit should be true)",
+      { tag: "@EF-PERM-01" },
+      async ({ page }) => {
+        const eventPage = newEventPage(page);
+        const { faqPage } = eventPage;
 
-      await page
-        .waitForLoadState("networkidle", { timeout: 15000 })
-        .catch(() => {});
+        await page
+          .waitForLoadState("networkidle", { timeout: 15000 })
+          .catch(() => {});
 
-      const faqCardsVisible = await faqPage.faqCards
-        .first()
-        .isVisible({ timeout: 15000 })
-        .catch(() => false);
+        const faqCardsVisible = await faqPage.faqCards
+          .first()
+          .isVisible({ timeout: 15000 })
+          .catch(() => false);
 
-      test.skip(!faqCardsVisible, "No FAQs available to test");
+        test.skip(!faqCardsVisible, "No FAQs available to test");
 
-      if (faqCardsVisible) {
-        const dragHandles = await page
-          .locator('[data-testid="faq-drag-handle"]')
-          .count();
-        expect(dragHandles).toBeGreaterThan(0);
+        if (faqCardsVisible) {
+          const dragHandles = await page
+            .locator('[data-testid="faq-drag-handle"]')
+            .count();
+          expect(dragHandles).toBeGreaterThan(0);
 
-        const editButtons = await page
-          .locator('[data-testid="faq-edit-button"]')
-          .count();
-        expect(editButtons).toBeGreaterThan(0);
+          const editButtons = await page
+            .locator('[data-testid="faq-edit-button"]')
+            .count();
+          expect(editButtons).toBeGreaterThan(0);
+        }
       }
-    });
+    );
 
     test(
       "admin user: can reorder FAQs with keyboard (canEdit should be true)",

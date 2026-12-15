@@ -20,6 +20,10 @@ export const EVENT_SCENARIOS = [
     "E-EMPTY-02",
     "A filter with no results shows the empty state, without an error"
   ),
+  c(
+    "E-EMPTY-03",
+    "An empty events list shows the empty state, without an error"
+  ),
   c("E-A11Y-01", "The events page passes an accessibility scan"),
   c("E-NAV-01", "The events search page opens"),
 
@@ -28,17 +32,23 @@ export const EVENT_SCENARIOS = [
   c("EA-DISP-01", "The event About page loads and its text expands"),
   c("EA-CRUD-01", "An admin can edit the About and Get Involved sections"),
   c("EA-PERM-01", "Only admins see the edit buttons on the event About page"),
+  c(
+    "EA-PERM-02",
+    "The member who created an event can edit its About and Get Involved text"
+  ),
   c("EA-INT-01", "An admin can add, edit and remove social links"),
   c("EA-INT-02", "A visitor can open, close and download the event QR code"),
   c("EA-INT-03", "A visitor can share the event"),
   c("EA-ERR-01", "Not found, forbidden and server errors show an error page"),
+  c("EA-ERR-02", "A failed About save shows an error and keeps the form open"),
   c("EA-A11Y-01", "The event About page passes an accessibility scan"),
   c("EA-NAV-01", "A visitor can move between event sections on desktop"),
   c("EA-VAL-01", "Editing About with invalid input shows an error"),
 
   // MARK: Event FAQ
 
-  c("EF-DISP-01", "The event FAQ page loads"),
+  c("EF-DISP-01", "The event FAQ page loads and entries expand"),
+  c("EF-VAL-01", "The FAQ form shows errors for missing fields"),
   c("EF-CRUD-01", "An admin can add, edit and delete FAQ entries"),
   c("EF-PERM-01", "Only admins see the add, edit and delete FAQ buttons"),
   c(
@@ -62,6 +72,10 @@ export const EVENT_SCENARIOS = [
   c("ER-DISP-01", "The event resources page loads"),
   c("ER-CRUD-01", "An admin can add, edit and delete resources"),
   c("ER-PERM-01", "Only admins see the add, edit and delete resource buttons"),
+  c(
+    "ER-VAL-01",
+    "The resource form shows errors for missing fields and invalid links"
+  ),
   c(
     "ER-EMPTY-01",
     "With no resources, admins and visitors each see the right empty state"

@@ -15,37 +15,39 @@ test.describe(
   { tag: ["@desktop", "@mobile"] },
   () => {
     // Note: Check to make sure that this is eventually done for light and dark modes.
-    test("Organization Groups Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization Groups Page has no detectable accessibility issues",
+      { tag: "@OG-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Wait for lang attribute to be set",
-        async () => {
-          await expect(page.locator("html")).toHaveAttribute(
-            "lang",
-            /^[a-z]{2}(-[A-Z]{2})?$/
-          );
-        }
-      );
-
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization Groups Page",
-          page,
-          testInfo
+        await withTestStep(
+          testInfo,
+          "Wait for lang attribute to be set",
+          async () => {
+            await expect(page.locator("html")).toHaveAttribute(
+              "lang",
+              /^[a-z]{2}(-[A-Z]{2})?$/
+            );
+          }
         );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization Groups Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
+
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
     test(
       "User can view organization groups",
@@ -104,90 +106,102 @@ test.describe(
       }
     );
 
-    test("User can navigate to individual groups", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { groupsPage } = organizationPage;
+    test(
+      "User can navigate to individual groups",
+      { tag: "@OG-INT-01" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { groupsPage } = organizationPage;
 
-      // Wait for groups to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for groups to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      const groupCount = await groupsPage.getGroupCount();
+        const groupCount = await groupsPage.getGroupCount();
 
-      if (groupCount > 0) {
-        // Get the first group link URL before clicking.
-        const firstGroupLink = groupsPage.getGroupLink(0);
-        const groupUrl = await firstGroupLink.getAttribute("href");
+        if (groupCount > 0) {
+          // Get the first group link URL before clicking.
+          const firstGroupLink = groupsPage.getGroupLink(0);
+          const groupUrl = await firstGroupLink.getAttribute("href");
 
-        expect(groupUrl).toBeTruthy();
-        expect(groupUrl).toMatch(/\/organizations\/.+\/groups\/.+/);
+          expect(groupUrl).toBeTruthy();
+          expect(groupUrl).toMatch(/\/organizations\/.+\/groups\/.+/);
 
-        // Click the group to navigate to it.
-        await groupsPage.navigateToGroup(0);
+          // Click the group to navigate to it.
+          await groupsPage.navigateToGroup(0);
 
-        // Verify we navigated to the group page.
-        await expect(page).toHaveURL(new RegExp(groupUrl!));
-      } else {
-        // Skip test if no groups are available.
-        test.skip(groupCount > 0, "No groups available to test navigation");
+          // Verify we navigated to the group page.
+          await expect(page).toHaveURL(new RegExp(groupUrl!));
+        } else {
+          // Skip test if no groups are available.
+          test.skip(groupCount > 0, "No groups available to test navigation");
+        }
       }
-    });
+    );
 
     // MARK: Create
 
-    test("New group button opens create group modal", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { groupsPage } = organizationPage;
+    test(
+      "New group button opens create group modal",
+      { tag: "@OG-INT-02" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { groupsPage } = organizationPage;
 
-      await expect(groupsPage.newGroupButton).toBeVisible();
-      await groupsPage.newGroupButton.click();
+        await expect(groupsPage.newGroupButton).toBeVisible();
+        await groupsPage.newGroupButton.click();
 
-      const modal = page.getByTestId("modal-ModalCreateGroup");
-      await expect(modal).toBeVisible({ timeout: 10000 });
+        const modal = page.getByTestId("modal-ModalCreateGroup");
+        await expect(modal).toBeVisible({ timeout: 10000 });
 
-      await modal.getByTestId("modal-close-button").click();
-      await expect(modal).not.toBeVisible({ timeout: 5000 });
-    });
+        await modal.getByTestId("modal-close-button").click();
+        await expect(modal).not.toBeVisible({ timeout: 5000 });
+      }
+    );
 
     // MARK: Share
 
-    test("User can share organization groups", async ({ page }) => {
-      const organizationPage = newOrganizationPage(page);
-      const { groupsPage, shareModal } = organizationPage;
+    test(
+      "User can share organization groups",
+      { tag: "@OG-INT-03" },
+      async ({ page }) => {
+        const organizationPage = newOrganizationPage(page);
+        const { groupsPage, shareModal } = organizationPage;
 
-      const groupCount = await groupsPage.getGroupCount();
+        const groupCount = await groupsPage.getGroupCount();
 
-      if (groupCount > 0) {
-        // Open the tooltip menu for the first group.
-        const menuButton = groupsPage.getGroupMenuButton(0);
-        await expect(menuButton).toBeVisible();
-        await menuButton.click();
+        if (groupCount > 0) {
+          // Open the tooltip menu for the first group.
+          const menuButton = groupsPage.getGroupMenuButton(0);
+          await expect(menuButton).toBeVisible();
+          await menuButton.click();
 
-        // Verify tooltip menu appears.
-        const menuTooltip = groupsPage.getGroupMenuTooltip(0);
-        await expect(menuTooltip).toBeVisible();
+          // Verify tooltip menu appears.
+          const menuTooltip = groupsPage.getGroupMenuTooltip(0);
+          await expect(menuTooltip).toBeVisible();
 
-        // Verify share button exists and is clickable.
-        const shareButton = groupsPage.getGroupShareButton(0);
-        await expect(shareButton).toBeVisible();
-        await expect(shareButton).toBeEnabled();
+          // Verify share button exists and is clickable.
+          const shareButton = groupsPage.getGroupShareButton(0);
+          await expect(shareButton).toBeVisible();
+          await expect(shareButton).toBeEnabled();
 
-        // Click share button to open share modal.
-        await shareButton.click();
+          // Click share button to open share modal.
+          await shareButton.click();
 
-        // Verify share modal opens.
-        await expect(shareModal.modal).toBeVisible();
+          // Verify share modal opens.
+          await expect(shareModal.modal).toBeVisible();
 
-        // Close the modal.
-        const closeButton = shareModal.closeButton(shareModal.modal);
-        await expect(closeButton).toBeVisible();
-        await closeButton.click({ force: true });
+          // Close the modal.
+          const closeButton = shareModal.closeButton(shareModal.modal);
+          await expect(closeButton).toBeVisible();
+          await closeButton.click({ force: true });
 
-        // Verify modal closes.
-        await expect(shareModal.modal).not.toBeVisible();
-      } else {
-        // Skip test if no groups are available.
-        test.skip(groupCount > 0, "No groups available to test sharing");
+          // Verify modal closes.
+          await expect(shareModal.modal).not.toBeVisible();
+        } else {
+          // Skip test if no groups are available.
+          test.skip(groupCount > 0, "No groups available to test sharing");
+        }
       }
-    });
+    );
   }
 );

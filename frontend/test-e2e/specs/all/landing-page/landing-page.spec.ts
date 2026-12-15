@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 test.describe("Landing Page", { tag: ["@desktop", "@mobile"] }, () => {
   test(
     "Landing Page has no detectable accessibility issues",
-    { tag: "@accessibility" },
+    { tag: ["@accessibility", "@L-A11Y-01"] },
     async ({ page }, testInfo) => {
       logTestPath(testInfo);
 
@@ -114,62 +114,68 @@ test.describe("Landing Page", { tag: ["@desktop", "@mobile"] }, () => {
     }
   );
 
-  test("Important links have correct urls", async ({ page }) => {
-    const links = [
-      {
-        name: new RegExp(
-          getEnglishText("i18n.pages.index.get_active_aria_label"),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist",
-      },
-
-      {
-        name: new RegExp(
-          getEnglishText("i18n.pages.index.get_organized_aria_label"),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist",
-      },
-
-      {
-        name: new RegExp(
-          getEnglishText("i18n.pages.index.grow_organization_aria_label"),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist",
-      },
-
-      {
-        name: new RegExp(
-          getEnglishText("i18n.pages.index.activist_section_btn_aria_label"),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist",
-      },
-
-      {
-        name: new RegExp(
-          getEnglishText(
-            "i18n.pages.index.our_supporters_btn_become_aria_label"
+  test(
+    "Important links have correct urls",
+    { tag: "@L-NAV-04" },
+    async ({ page }) => {
+      const links = [
+        {
+          name: new RegExp(
+            getEnglishText("i18n.pages.index.get_active_aria_label"),
+            "i"
           ),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist/welcome/support-us",
-      },
+          url: "https://docs.activist.org/activist",
+        },
 
-      {
-        name: new RegExp(
-          getEnglishText("i18n.pages.index.our_supporters_btn_view_aria_label"),
-          "i"
-        ),
-        url: "https://docs.activist.org/activist/organization/community/supporters",
-      },
-    ];
+        {
+          name: new RegExp(
+            getEnglishText("i18n.pages.index.get_organized_aria_label"),
+            "i"
+          ),
+          url: "https://docs.activist.org/activist",
+        },
 
-    for (const { name, url } of links) {
-      const link = page.getByRole("link", { name });
-      await expect(link).toHaveAttribute("href", url);
+        {
+          name: new RegExp(
+            getEnglishText("i18n.pages.index.grow_organization_aria_label"),
+            "i"
+          ),
+          url: "https://docs.activist.org/activist",
+        },
+
+        {
+          name: new RegExp(
+            getEnglishText("i18n.pages.index.activist_section_btn_aria_label"),
+            "i"
+          ),
+          url: "https://docs.activist.org/activist",
+        },
+
+        {
+          name: new RegExp(
+            getEnglishText(
+              "i18n.pages.index.our_supporters_btn_become_aria_label"
+            ),
+            "i"
+          ),
+          url: "https://docs.activist.org/activist/welcome/support-us",
+        },
+
+        {
+          name: new RegExp(
+            getEnglishText(
+              "i18n.pages.index.our_supporters_btn_view_aria_label"
+            ),
+            "i"
+          ),
+          url: "https://docs.activist.org/activist/organization/community/supporters",
+        },
+      ];
+
+      for (const { name, url } of links) {
+        const link = page.getByRole("link", { name });
+        await expect(link).toHaveAttribute("href", url);
+      }
     }
-  });
+  );
 });

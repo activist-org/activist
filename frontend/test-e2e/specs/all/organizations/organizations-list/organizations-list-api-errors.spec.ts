@@ -60,38 +60,40 @@ test.describe(
       }
     );
 
-    test("Successful empty list shows empty state without error toast", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Successful empty list shows empty state without error toast",
+      { tag: "@O-EMPTY-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 0,
-            next: null,
-            previous: null,
-            results: [],
-          }),
+        await page.route(ORGANIZATIONS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 0,
+              next: null,
+              previous: null,
+              results: [],
+            }),
+          });
         });
-      });
 
-      await page.goto("/organizations");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        getEnglishText("i18n.pages.organizations.index.header_title")
-      );
+        await page.goto("/organizations");
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          getEnglishText("i18n.pages.organizations.index.header_title")
+        );
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
+        });
 
-      await expect(errorToasts(page)).toHaveCount(0);
-    });
+        await expect(errorToasts(page)).toHaveCount(0);
+      }
+    );
   }
 );

@@ -12,6 +12,9 @@ export const GROUP_SCENARIOS = [
   c("GA-DISP-01", "The group About page loads"),
   c("GA-CRUD-01", "An admin can edit the group About section"),
   c("GA-NAV-01", "A visitor can move between group sections"),
+  c("GA-INT-01", "A visitor can share the group"),
+  c("GA-INT-02", "An admin can add, edit and remove the group's social links"),
+  c("GA-A11Y-01", "The group About page passes an accessibility scan"),
   c("GA-PERM-01", "Only admins see the edit buttons on the group About page", {
     required: false,
     reason: ROLES_IN_DEVELOPMENT,
@@ -31,6 +34,7 @@ export const GROUP_SCENARIOS = [
     "A failed FAQ save or delete shows an error and keeps the user's work"
   ),
   c("GF-VAL-01", "The FAQ form shows errors for missing fields"),
+  c("GF-A11Y-01", "The group FAQ page passes an accessibility scan"),
   c(
     "GF-INT-01",
     "An admin can reorder FAQ entries by dragging on desktop and mobile"
@@ -60,6 +64,8 @@ export const GROUP_SCENARIOS = [
     "GR-INT-01",
     "An admin can reorder resources by dragging on desktop and mobile"
   ),
+  c("GR-INT-02", "A visitor can share the group's resources"),
+  c("GR-A11Y-01", "The group resources page passes an accessibility scan"),
   c("GR-PERM-01", "Only admins see the add, edit and delete resource buttons", {
     required: false,
     reason: ROLES_IN_DEVELOPMENT,
@@ -68,4 +74,6 @@ export const GROUP_SCENARIOS = [
   // MARK: Group events
 
   c("GE-DISP-01", "The group events tab lists its events"),
+  c("GE-INT-01", "The New event button opens the create-event window"),
+  c("GE-A11Y-01", "The group events tab passes an accessibility scan"),
 ];

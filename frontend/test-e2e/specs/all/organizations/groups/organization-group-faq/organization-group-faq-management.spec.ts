@@ -111,60 +111,66 @@ test.describe(
 
     // MARK: Reorder
 
-    test("User can reorder FAQ entries using drag and drop", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
+    test(
+      "User can reorder FAQ entries using drag and drop",
+      { tag: "@GF-INT-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
 
-      // Wait for page to load and then for FAQ cards to appear.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for page to load and then for FAQ cards to appear.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for FAQ cards to be present (with timeout to handle empty state).
-      try {
-        await expect(groupFaqPage.faqCards.first()).toBeVisible({});
-      } catch {
-        // If no FAQ cards appear, that's fine - could be empty state.
+        // Wait for FAQ cards to be present (with timeout to handle empty state).
+        try {
+          await expect(groupFaqPage.faqCards.first()).toBeVisible({});
+        } catch {
+          // If no FAQ cards appear, that's fine - could be empty state.
+        }
+
+        const faqCount = await groupFaqPage.getFaqCount();
+
+        if (faqCount >= 2) {
+          // Get initial order of first 2 FAQ questions for drag and drop test.
+          const initialOrder = await getFAQCardOrder(page);
+          const firstQuestion = initialOrder[0];
+          const secondQuestion = initialOrder[1];
+
+          // Verify drag handles are visible and have correct classes.
+          const firstFaqDragHandle = groupFaqPage.getFaqDragHandle(0);
+          const secondFaqDragHandle = groupFaqPage.getFaqDragHandle(1);
+
+          await expect(firstFaqDragHandle).toBeVisible();
+          await expect(secondFaqDragHandle).toBeVisible();
+
+          // Validate drag handles have the correct CSS class.
+          await expect(firstFaqDragHandle).toContainClass("drag-handle");
+          await expect(secondFaqDragHandle).toContainClass("drag-handle");
+
+          // Perform drag and drop using shared utility.
+          await performDragAndDrop(
+            page,
+            firstFaqDragHandle,
+            secondFaqDragHandle
+          );
+
+          // Verify the reorder using shared utility.
+          await verifyReorder(
+            page,
+            firstQuestion ?? "",
+            secondQuestion ?? "",
+            getFAQCardOrder
+          );
+        } else {
+          // Skip test if insufficient FAQ entries for drag and drop testing.
+          test.skip(
+            faqCount >= 2,
+            "Need at least 2 FAQ entries to test drag and drop functionality"
+          );
+        }
       }
-
-      const faqCount = await groupFaqPage.getFaqCount();
-
-      if (faqCount >= 2) {
-        // Get initial order of first 2 FAQ questions for drag and drop test.
-        const initialOrder = await getFAQCardOrder(page);
-        const firstQuestion = initialOrder[0];
-        const secondQuestion = initialOrder[1];
-
-        // Verify drag handles are visible and have correct classes.
-        const firstFaqDragHandle = groupFaqPage.getFaqDragHandle(0);
-        const secondFaqDragHandle = groupFaqPage.getFaqDragHandle(1);
-
-        await expect(firstFaqDragHandle).toBeVisible();
-        await expect(secondFaqDragHandle).toBeVisible();
-
-        // Validate drag handles have the correct CSS class.
-        await expect(firstFaqDragHandle).toContainClass("drag-handle");
-        await expect(secondFaqDragHandle).toContainClass("drag-handle");
-
-        // Perform drag and drop using shared utility.
-        await performDragAndDrop(page, firstFaqDragHandle, secondFaqDragHandle);
-
-        // Verify the reorder using shared utility.
-        await verifyReorder(
-          page,
-          firstQuestion ?? "",
-          secondQuestion ?? "",
-          getFAQCardOrder
-        );
-      } else {
-        // Skip test if insufficient FAQ entries for drag and drop testing.
-        test.skip(
-          faqCount >= 2,
-          "Need at least 2 FAQ entries to test drag and drop functionality"
-        );
-      }
-    });
+    );
 
     // MARK: Edit
 
@@ -292,70 +298,77 @@ test.describe(
 
     // MARK: Delete
 
-    test("Delete button is visible and accessible on FAQ entries", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
+    test(
+      "Delete button is visible and accessible on FAQ entries",
+      { tag: "@GF-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
 
-      await page.waitForLoadState("domcontentloaded");
-      const faqCount = await groupFaqPage.getFaqCount();
-
-      if (faqCount > 0) {
-        const deleteButton = page
-          .getByTestId("faq-card")
-          .first()
-          .getByTestId("faq-delete-button");
-        await expect(deleteButton).toBeVisible();
-        await expect(deleteButton).toBeEnabled();
-        await expect(deleteButton).toHaveAttribute("aria-label");
-      } else {
-        test.skip(faqCount > 0, "No FAQ entries available to test deletion");
-      }
-    });
-
-    test("User can cancel FAQ deletion", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupFaqPage } = organizationPage;
-
-      await page.waitForLoadState("domcontentloaded");
-      const initialFaqCount = await groupFaqPage.getFaqCount();
-
-      if (initialFaqCount > 0) {
-        const originalQuestion = await groupFaqPage.getFaqQuestionText(0);
-
-        const deleteButton = page
-          .getByTestId("faq-card")
-          .first()
-          .getByTestId("faq-delete-button");
-        await deleteButton.evaluate((el: HTMLElement) => el.click());
-
-        const confirmationModal = page.locator("#modal").first();
-        await expect(confirmationModal).toBeVisible();
-        await expect(confirmationModal).toContainText(/delete|remove/i);
-
-        const cancelButton = confirmationModal.getByRole("button", {
-          name: /cancel|no/i,
-        });
-        await cancelButton.click();
-
-        await expect(confirmationModal).not.toBeVisible();
         await page.waitForLoadState("domcontentloaded");
+        const faqCount = await groupFaqPage.getFaqCount();
 
-        const finalFaqCount = await groupFaqPage.getFaqCount();
-        expect(finalFaqCount).toBe(initialFaqCount);
-
-        const stillExistingQuestion = await groupFaqPage.getFaqQuestionText(0);
-        expect(stillExistingQuestion).toBe(originalQuestion);
-      } else {
-        test.skip(
-          initialFaqCount > 0,
-          "No FAQ entries available to test deletion"
-        );
+        if (faqCount > 0) {
+          const deleteButton = page
+            .getByTestId("faq-card")
+            .first()
+            .getByTestId("faq-delete-button");
+          await expect(deleteButton).toBeVisible();
+          await expect(deleteButton).toBeEnabled();
+          await expect(deleteButton).toHaveAttribute("aria-label");
+        } else {
+          test.skip(faqCount > 0, "No FAQ entries available to test deletion");
+        }
       }
-    });
+    );
+
+    test(
+      "User can cancel FAQ deletion",
+      { tag: "@GF-CRUD-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupFaqPage } = organizationPage;
+
+        await page.waitForLoadState("domcontentloaded");
+        const initialFaqCount = await groupFaqPage.getFaqCount();
+
+        if (initialFaqCount > 0) {
+          const originalQuestion = await groupFaqPage.getFaqQuestionText(0);
+
+          const deleteButton = page
+            .getByTestId("faq-card")
+            .first()
+            .getByTestId("faq-delete-button");
+          await deleteButton.evaluate((el: HTMLElement) => el.click());
+
+          const confirmationModal = page.locator("#modal").first();
+          await expect(confirmationModal).toBeVisible();
+          await expect(confirmationModal).toContainText(/delete|remove/i);
+
+          const cancelButton = confirmationModal.getByRole("button", {
+            name: /cancel|no/i,
+          });
+          await cancelButton.click();
+
+          await expect(confirmationModal).not.toBeVisible();
+          await page.waitForLoadState("domcontentloaded");
+
+          const finalFaqCount = await groupFaqPage.getFaqCount();
+          expect(finalFaqCount).toBe(initialFaqCount);
+
+          const stillExistingQuestion =
+            await groupFaqPage.getFaqQuestionText(0);
+          expect(stillExistingQuestion).toBe(originalQuestion);
+        } else {
+          test.skip(
+            initialFaqCount > 0,
+            "No FAQ entries available to test deletion"
+          );
+        }
+      }
+    );
 
     test(
       "User can successfully delete an FAQ entry",

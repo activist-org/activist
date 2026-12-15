@@ -54,21 +54,25 @@ test.describe(
       }
     );
 
-    test("User can share the organization page", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { shareModal } = organizationPage;
+    test(
+      "User can share the organization page",
+      { tag: "@OA-INT-03" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { shareModal } = organizationPage;
 
-      await withTestStep(testInfo, "Open share modal", async () => {
-        await organizationPage.shareButton.click();
-        await expect(shareModal.modal).toBeVisible();
-      });
-      await withTestStep(testInfo, "Close share modal", async () => {
-        const closeModalButton = shareModal.closeButton(shareModal.modal);
-        await expect(closeModalButton).toBeVisible();
-        await closeModalButton.click({ force: true });
-        await expect(shareModal.modal).not.toBeVisible();
-      });
-    });
+        await withTestStep(testInfo, "Open share modal", async () => {
+          await organizationPage.shareButton.click();
+          await expect(shareModal.modal).toBeVisible();
+        });
+        await withTestStep(testInfo, "Close share modal", async () => {
+          const closeModalButton = shareModal.closeButton(shareModal.modal);
+          await expect(closeModalButton).toBeVisible();
+          await closeModalButton.click({ force: true });
+          await expect(shareModal.modal).not.toBeVisible();
+        });
+      }
+    );
   }
 );

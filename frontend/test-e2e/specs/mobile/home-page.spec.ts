@@ -51,46 +51,52 @@ test.describe("Home Page", { tag: ["@mobile", "@unauth"] }, () => {
     }
   );
 
-  test("Navigation submenus: Info and Join activist", async ({ page }) => {
-    const sidebarRight = newSidebarRight(page);
-    const infoMenu = newInfoMenu(page);
-    const signInMenu = newSignInMenu(page);
-    const submenus = [
-      {
-        submenu: infoMenu,
-        options: [
-          { link: infoMenu.helpOption, path: "/help" },
-          { link: infoMenu.documentationOption, path: "/docs" },
-          { link: infoMenu.legalOption, path: "/legal" },
-        ],
-      },
-      {
-        submenu: signInMenu,
-        options: [
-          { link: signInMenu.signInOption, path: "/auth/sign-in" },
-          { link: signInMenu.signUpOption, path: "/auth/sign-up" },
-        ],
-      },
-    ];
+  test(
+    "Navigation submenus: Info and Join activist",
+    { tag: "@H-NAV-02" },
+    async ({ page }) => {
+      const sidebarRight = newSidebarRight(page);
+      const infoMenu = newInfoMenu(page);
+      const signInMenu = newSignInMenu(page);
+      const submenus = [
+        {
+          submenu: infoMenu,
+          options: [
+            { link: infoMenu.helpOption, path: "/help" },
+            { link: infoMenu.documentationOption, path: "/docs" },
+            { link: infoMenu.legalOption, path: "/legal" },
+          ],
+        },
+        {
+          submenu: signInMenu,
+          options: [
+            { link: signInMenu.signInOption, path: "/auth/sign-in" },
+            { link: signInMenu.signUpOption, path: "/auth/sign-up" },
+          ],
+        },
+      ];
 
-    for (const { submenu, options } of submenus) {
-      for (const { link, path } of options) {
-        await sidebarRight.openButton.click();
-        await submenu.toggleOpenButton.click();
-        await link.click();
+      for (const { submenu, options } of submenus) {
+        for (const { link, path } of options) {
+          await sidebarRight.openButton.click();
+          await submenu.toggleOpenButton.click();
+          await link.click();
 
-        await page.waitForURL(`**${path}`);
-        expect(page.url()).toContain(path);
+          await page.waitForURL(`**${path}`);
+          expect(page.url()).toContain(path);
 
-        await page.goto("/events");
+          await page.goto("/events");
+        }
       }
     }
-  });
+  );
 
-  test("Signed-out users are redirected to sign in from Home", async ({
-    page,
-  }) => {
-    await page.goto("/home");
-    await expect(page).toHaveURL(/\/auth\/sign-in/);
-  });
+  test(
+    "Signed-out users are redirected to sign in from Home",
+    { tag: "@A-AUTH-01" },
+    async ({ page }) => {
+      await page.goto("/home");
+      await expect(page).toHaveURL(/\/auth\/sign-in/);
+    }
+  );
 });
