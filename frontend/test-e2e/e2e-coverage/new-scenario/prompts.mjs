@@ -6,7 +6,13 @@ import { createInterface } from "readline/promises";
 
 import { CATEGORIES, ID_PREFIXES } from "../catalog/index.mjs";
 import { legend } from "../report/legend.mjs";
+import { suggestSpecFiles } from "./suggest-spec.mjs";
 import { addScenario, areaFiles } from "./write-row.mjs";
+
+function addAndSuggest(prefix, category, name, newArea) {
+  addScenario(prefix, category, name, newArea);
+  suggestSpecFiles(prefix, category);
+}
 
 /** Numbered menu over `codes`. With `extra`, a last option that returns null. */
 async function choose(rl, question, codes, extra) {
@@ -86,7 +92,7 @@ async function askForScenario() {
         await rl.question("\nIn one sentence, what does the test prove?\n> ")
       ).trim();
     }
-    addScenario(prefix, category, name, newArea);
+    addAndSuggest(prefix, category, name, newArea);
   } finally {
     rl.close();
   }
@@ -103,5 +109,5 @@ export function newScenario(args) {
     process.exitCode = 2;
     return;
   }
-  addScenario(prefix, category, name.trim());
+  addAndSuggest(prefix, category, name.trim());
 }
