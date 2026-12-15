@@ -11,6 +11,7 @@ export const EVENT_SCENARIOS = [
   c("E-INT-01", "View types: list / map / calendar"),
   c("E-INT-02", "Sidebar filters"),
   c("E-INT-04", "Pagination / infinite scroll"),
+  c("E-INT-05", "Sidebar filters on mobile"),
   c("E-EMPTY-01", "API failure empty catalog"),
   c("E-EMPTY-02", "Filtered query empty / non-empty"),
   c("E-A11Y-01", "Events list axe"),
@@ -27,6 +28,7 @@ export const EVENT_SCENARIOS = [
   c("EA-ERR-01", "404 / 403 / 500"),
   c("EA-A11Y-01", "About axe"),
   c("EA-NAV-01", "Desktop section tabs"),
+  c("EA-VAL-01", "Edit About shows errors for invalid fields"),
 
   // MARK: Event FAQ
 

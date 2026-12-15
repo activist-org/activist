@@ -12,6 +12,7 @@ export const GROUP_SCENARIOS = [
   // Role-based UI on group surfaces is still in development, so the PERM
   // rows marked `required: false` stay in the catalog but out of the percentage.
   c("GA-PERM-01", "4-role edit matrix", { required: false }),
+  c("GA-VAL-01", "Edit About shows errors for invalid fields"),
 
   // MARK: Group FAQ
 

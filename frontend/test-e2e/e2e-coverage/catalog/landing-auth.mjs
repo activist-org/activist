@@ -44,6 +44,14 @@ export const LANDING_AUTH_SCENARIOS = [
   // MARK: Sign out
 
   c("A-HAPPY-04", "Sign out"),
+  // No page uses the userOnly middleware yet, and it drops the requested URL,
+  // so neither redirect exists to test.
+  c("A-AUTH-01", "Protected page sends a signed-out user to sign in", {
+    required: false,
+  }),
+  c("A-NAV-01", "Sign in returns to the page that was requested", {
+    required: false,
+  }),
 
   // MARK: Home & shell
 

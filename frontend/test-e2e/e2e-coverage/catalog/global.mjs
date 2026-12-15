@@ -11,7 +11,8 @@ export const GLOBAL_SCENARIOS = [
 
   // MARK: Global groups catalog
 
-  c("GG-DISP-01", "/groups catalog loads"),
+  // Excluded on purpose by #1959: it mirrors the events and organizations catalogs.
+  c("GG-DISP-01", "/groups catalog loads", { required: false }),
 
   // MARK: Contact
 

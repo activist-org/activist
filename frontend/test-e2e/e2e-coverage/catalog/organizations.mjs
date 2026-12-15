@@ -13,6 +13,7 @@ export const ORGANIZATION_SCENARIOS = [
   c("O-INT-02", "Topic / multi-filter sidebar"),
   c("O-INT-04", "Pagination / infinite scroll"),
   c("O-ERR-01", "API failure toast"),
+  c("O-NAV-01", "/organizations/search page"),
 
   // MARK: Organization about
 
@@ -26,6 +27,7 @@ export const ORGANIZATION_SCENARIOS = [
   // Role-based UI on org and group surfaces is still in development, so the
   // PERM rows marked `required: false` stay in the catalog but out of the percentage.
   c("OA-PERM-01", "4-role edit matrix", { required: false }),
+  c("OA-VAL-01", "Edit About shows errors for invalid fields"),
 
   // MARK: Organization FAQ
 
@@ -51,6 +53,8 @@ export const ORGANIZATION_SCENARIOS = [
   c("OE-DISP-01", "Events tab loads"),
   c("OE-INT-01", "Navigate to event"),
   c("OE-INT-02", "Open create event modal"),
+  c("OE-INT-03", "Subscribe downloads the calendar file"),
+  c("OE-INT-04", "Pagination / infinite scroll"),
 
   // MARK: Organization groups list
 
