@@ -26,7 +26,7 @@ export const commandPaletteData = [
     id: 4,
     category: "create_modals",
     iconName: "EVENT",
-    displayName: "i18n.components.empty_state.create_event",
+    displayName: "i18n._global.create_event",
     action: {
       type: "openModal",
       target: "ModalCreateEvent",
@@ -36,7 +36,7 @@ export const commandPaletteData = [
     id: 5,
     category: "create_modals",
     iconName: "ORGANIZATION",
-    displayName: "i18n.components.empty_state.create_organization",
+    displayName: "i18n._global.create_organization",
     action: {
       type: "openModal",
       target: "ModalCreateOrganization",
