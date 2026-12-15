@@ -205,7 +205,7 @@ Paste this on the test that proves it:
 
 - **You wrote a test for it:** paste the tag onto that test.
 - **You did not:** commit the row anyway. It shows as missing in every report until someone writes the test. The percentage drops, but the gate does not fail, so recording a gap never blocks your pull request.
-- **You removed a feature:** delete its rows. If some of them were covered, the gate fails and tells you to lower `MIN_COVERED_SCENARIOS` in `coverage.mjs`; do that in the same pull request.
+- **You removed a feature:** delete its rows. If some of them were covered, the gate fails and tells you to lower `MIN_COVERED_SCENARIOS` in `scoring/baseline.mjs`; do that in the same pull request.
 
 #### If you are writing tests
 
@@ -268,7 +268,7 @@ You do not need to memorize the codes: `--new` asks in plain words, and every re
 - **New behavior needs a row added by hand.** The report cannot tell that new code arrived without a scenario.
 - **The gate is not in CI.** `yarn test:e2e:coverage:gate` runs locally only. A regression is invisible until someone runs it by hand.
 - **Stale rows need manual cleanup.** If a feature is removed or reshaped, its row stays missing until someone deletes or updates it.
-- **The gate guards covered scenarios, not the percentage.** It fails when the number of covered scenarios drops below `MIN_COVERED_SCENARIOS` in `coverage.mjs`, for example because a tagged test was deleted or skipped. Recording a new gap lowers the percentage but never fails the gate, so nobody is punished for writing down what is untested. When coverage goes up, the gate prints the new number to set. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
+- **The gate guards covered scenarios, not the percentage.** It fails when the number of covered scenarios drops below `MIN_COVERED_SCENARIOS` in `scoring/baseline.mjs`, for example because a tagged test was deleted or skipped. Recording a new gap lowers the percentage but never fails the gate, so nobody is punished for writing down what is untested. When coverage goes up, the gate prints the new number to set. `required: false` rows list known gaps without counting against the percentage; they are not reviewed on any schedule.
 
 <sub><a href="#top">Back to top.</a></sub>
 

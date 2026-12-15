@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
- * The required E2E scenarios, scored by `../coverage.mjs`.
+ * The required E2E scenarios, scored by `../scoring/score.mjs`.
  *
  * To add a behavior, add one `c(...)` row to the matching file in this folder.
  * See FRONTEND_TESTING.md (Checking E2E coverage) for a walkthrough.

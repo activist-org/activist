@@ -9,10 +9,19 @@ yarn test:e2e:coverage --new      # add a scenario: answer three questions, past
 yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
 ```
 
-| Path           | What it is                                                           |
-| -------------- | -------------------------------------------------------------------- |
-| `catalog/`     | The checklist: one `c("<id>", "<what we promise>")` row per behavior |
-| `coverage.mjs` | Reads the spec files, scores the rows, prints the report             |
+| Path                         | What it is                                                           |
+| ---------------------------- | -------------------------------------------------------------------- |
+| `catalog/`                   | The checklist: one `c("<id>", "<what we promise>")` row per behavior |
+| `parsers/spec-tests.mjs`     | Finds every `test()` in the spec files and the ids it is tagged with |
+| `scoring/score.mjs`          | Marks each row covered, partial (skipped tests only) or missing      |
+| `scoring/baseline.mjs`       | `MIN_COVERED_SCENARIOS`, the one number you edit by hand             |
+| `scoring/gate.mjs`           | `--check`: fails when a covered scenario loses its test              |
+| `report/render.mjs`          | Writes the Markdown report                                           |
+| `report/legend.mjs`          | The list of area and kind codes                                      |
+| `new-scenario/prompts.mjs`   | `--new`: asks for a scenario in plain words                          |
+| `new-scenario/write-row.mjs` | Adds the row to the right catalog file                               |
+| `utils/paths.mjs`            | Folder and file paths                                                |
+| `coverage.mjs`               | Entry point: reads the flags and calls the steps above               |
 
 ## Adding a scenario
 
