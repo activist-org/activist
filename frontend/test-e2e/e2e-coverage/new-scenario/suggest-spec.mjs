@@ -2,7 +2,7 @@
 /* eslint-disable no-console */
 /** After `--new`, points to the spec files where tests for that area already live. */
 
-import { readTests } from "../parsers/spec-tests.mjs";
+import { readTests } from "../parsers/read-tests.mjs";
 
 const MAX_SUGGESTIONS = 3;
 

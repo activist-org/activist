@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /** The full Markdown report saved to test-results/e2e-coverage-latest.md. */
 
-import { MIN_COVERED_SCENARIOS } from "../scoring/baseline.mjs";
+import { READERS } from "../parsers/read-tests.mjs";
 import { needsTest, statusLabel } from "./status.mjs";
 
 // The report is saved in frontend/test-results/, so specs are one level up.
@@ -80,7 +80,7 @@ function everyScenarioSection(result) {
   ]);
 }
 
-export function render(result) {
+export function render(result, { reader }) {
   return [
     "# E2E scenario coverage",
     "",
@@ -91,12 +91,13 @@ export function render(result) {
     "| Metric | Value |",
     "|--------|-------|",
     `| Required scenarios | **${result.required}** |`,
-    `| Covered | **${result.covered} (${result.pct}%)**, gate needs at least ${MIN_COVERED_SCENARIOS} |`,
+    `| Covered | **${result.covered} (${result.pct}%)** |`,
     `| Skipped tests only | ${result.partial} |`,
     `| Missing | ${result.missing} |`,
     `| Deferred (listed, not counted) | ${result.deferred} |`,
     `| Spec files | ${result.specFiles} |`,
     `| \`test()\` cases | ${result.testCount} (${result.skippedCount} skip/fixme) |`,
+    `| Tags read by | ${READERS[reader]} |`,
     "",
     "## Missing scenarios",
     "",

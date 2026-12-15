@@ -1,34 +1,37 @@
 # E2E coverage
 
-This folder scores the E2E suite against a checklist of behaviors, without starting a browser. Run it from `frontend/`:
+This folder checks which behaviors in a hand-written list have an E2E test that claims them with a tag such as `{ tag: "@EF-CRUD-01" }`. It lists the tests with Playwright but never runs them, so no browser or backend is needed. Run it from `frontend/`:
 
 ```bash
-yarn test:e2e:coverage            # short summary: missing scenarios by area, with the tag for each
-yarn test:e2e:coverage --verbose  # also every scenario, plus the tests that claim it
-yarn test:e2e:coverage --new      # add a scenario: answer three questions, paste one tag
-yarn test:e2e:coverage:gate       # exits 1 if a covered scenario lost its test
+yarn test:e2e:coverage            # which behaviors have no test yet, grouped by area
+yarn test:e2e:coverage --verbose  # also every behavior and the tests that claim it
+yarn test:e2e:coverage --new      # record a new behavior: answer three questions, paste one tag
+yarn test:e2e:coverage:gate       # fail if a behavior with a test on origin/main has none here
 ```
 
-| Path                            | What it is                                                           |
-| ------------------------------- | -------------------------------------------------------------------- |
-| `catalog/`                      | The checklist: one `c("<id>", "<what we promise>")` row per behavior |
-| `parsers/spec-tests.mjs`        | Finds every `test()` in the spec files and the ids it is tagged with |
-| `scoring/score.mjs`             | Marks each row covered, partial (skipped tests only) or missing      |
-| `scoring/baseline.mjs`          | `MIN_COVERED_SCENARIOS`, the one number you edit by hand             |
-| `scoring/gate.mjs`              | `--check`: fails when a covered scenario loses its test              |
-| `report/terminal.mjs`           | The short summary printed to the terminal                            |
-| `report/render.mjs`             | The full Markdown report saved to `test-results/`                    |
-| `report/status.mjs`             | Status labels shared by both reports                                 |
-| `report/legend.mjs`             | The list of area and kind codes                                      |
-| `new-scenario/prompts.mjs`      | `--new`: asks for a scenario in plain words                          |
-| `new-scenario/write-row.mjs`    | Adds the row to the right catalog file                               |
-| `new-scenario/suggest-spec.mjs` | Points to spec files that already test that area                     |
-| `utils/paths.mjs`               | Folder and file paths                                                |
-| `coverage.mjs`                  | Entry point: reads the flags and calls the steps above               |
+For contributors, the guide is [FRONTEND_TESTING.md, Checking E2E coverage](../../../FRONTEND_TESTING.md#checking-e2e-coverage).
 
-## Adding a scenario
+## How the code is organized
 
-- **Added a feature:** run `yarn test:e2e:coverage --new` once per behavior. Commit the rows even without tests; they show as missing until someone writes them, and they never fail the gate.
-- **Writing a test:** copy the tag for your scenario from the report's missing table, or run `--new` if it is not listed, and paste the tag onto the test.
+Each folder is one step, in the order the data flows:
 
-See FRONTEND_TESTING.md, Checking E2E coverage, for the id legend and the known limitations.
+| Path                            | What it does                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| `catalog/`                      | The list of behaviors: one `c("<id>", "<sentence>")` row each. Data only        |
+| `parsers/read-tests.mjs`        | Lists the tests and their tags, with Playwright when it is installed            |
+| `parsers/playwright-list.mjs`   | Runs `playwright test --list --reporter=json` and reads the tags                |
+| `parsers/source-scan.mjs`       | Fallback without Playwright: scans the spec files as text                       |
+| `parsers/scenario-id.mjs`       | Picks catalog ids out of a test's tags                                          |
+| `scoring/score.mjs`             | Marks each behavior covered, partial (only skipped tests) or missing            |
+| `scoring/compare.mjs`           | Compares two branches: which behaviors lost or gained a test, or were deleted   |
+| `scoring/gate.mjs`              | `--check`: reads the base branch, compares, and prints what to fix              |
+| `report/terminal.mjs`           | The short summary printed to the terminal                                       |
+| `report/render.mjs`             | The full Markdown report saved to `test-results/e2e-coverage-latest.md`         |
+| `report/status.mjs`             | Status labels shared by both reports                                            |
+| `report/legend.mjs`             | The list of area and kind codes                                                 |
+| `new-scenario/prompts.mjs`      | `--new`: asks for a behavior in plain words                                     |
+| `new-scenario/write-row.mjs`    | Adds the row to the right catalog file                                          |
+| `new-scenario/suggest-spec.mjs` | Points to spec files that already test that area                                |
+| `utils/git.mjs`                 | Unpacks another branch's `frontend/` into a temporary folder with `git archive` |
+| `utils/paths.mjs`               | Folder and file paths                                                           |
+| `coverage.mjs`                  | Entry point: reads the flags and calls the steps above                          |
