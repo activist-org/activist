@@ -16,6 +16,17 @@ function explainUnknownTag(id, test) {
   return `${where} has no catalog row. Fix the tag, or add the scenario with:\n  yarn test:e2e:coverage --new ${prefix}-${category} "<what the test proves>"\nand use the tag it prints.`;
 }
 
+/** One entry per title and file: specs repeat a title once per role or viewport. */
+function distinct(tests) {
+  const seen = new Set();
+  return tests.filter((t) => {
+    const key = `${t.file}\n${t.title}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 function pct(covered, required) {
   return required ? Math.round((covered / required) * 100) : 0;
 }
@@ -63,18 +74,17 @@ export function score(scenarios, tests) {
       prefix,
       category,
       status,
-      tests: running.length > 0 ? running : claimedBy,
+      tests: distinct(running.length > 0 ? running : claimedBy),
     };
   });
 
   const group = (key, names) =>
     Object.entries(names)
-      .map(([code, name]) => ({
-        code,
-        name,
-        ...tally(rows.filter((row) => row[key] === code)),
-      }))
-      .filter((entry) => entry.required + entry.deferred > 0);
+      .map(([code, name]) => {
+        const inGroup = rows.filter((row) => row[key] === code);
+        return { code, name, rows: inGroup, ...tally(inGroup) };
+      })
+      .filter((entry) => entry.rows.length > 0);
 
   return {
     rows,

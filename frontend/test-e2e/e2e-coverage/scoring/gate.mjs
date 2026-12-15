@@ -2,7 +2,7 @@
 /* eslint-disable no-console */
 /** The `--check` gate: fails when a covered scenario loses its test. */
 
-import { missingLines } from "../report/render.mjs";
+import { missingByArea } from "../report/terminal.mjs";
 import { MIN_COVERED_SCENARIOS } from "./baseline.mjs";
 
 /** Prints the gate result and returns the process exit code. */
@@ -17,9 +17,9 @@ export function checkGate(result) {
     }
     return 0;
   }
-  console.error(missingLines(result).join("\n"));
+  console.error(["Missing, by area:", "", ...missingByArea(result)].join("\n"));
   console.error(
-    `\nE2E coverage gate failed: a scenario that had a test lost it. ${summary} Re-tag or restore the test, or lower MIN_COVERED_SCENARIOS if the feature was removed.`
+    `E2E coverage gate failed: a scenario that had a test lost it. ${summary} Re-tag or restore the test, or lower MIN_COVERED_SCENARIOS if the feature was removed.`
   );
   return 1;
 }

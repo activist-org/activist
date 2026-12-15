@@ -19,6 +19,7 @@ import { newScenario } from "./new-scenario/prompts.mjs";
 import { readTests } from "./parsers/spec-tests.mjs";
 import { legend } from "./report/legend.mjs";
 import { render } from "./report/render.mjs";
+import { summarize } from "./report/terminal.mjs";
 import { MIN_COVERED_SCENARIOS } from "./scoring/baseline.mjs";
 import { checkGate } from "./scoring/gate.mjs";
 import { score } from "./scoring/score.mjs";
@@ -26,18 +27,19 @@ import { REPORT_PATH } from "./utils/paths.mjs";
 
 const USAGE = `Usage, from frontend/: node test-e2e/scripts/e2e-coverage.mjs [flag]
 
-  (no flag)                        summary and missing scenarios
-  --verbose                        every scenario, plus the tests that claim it
+  (no flag)                        summary and missing scenarios, grouped by area
+  --verbose                        also every scenario, plus the tests that claim it
   --check                          exit 1 if fewer than ${MIN_COVERED_SCENARIOS} scenarios are covered
   --new                            add a scenario, asking which page and kind of test
   --new <AREA>-<KIND> "<sentence>"  add a scenario without the questions
   --help                           show this message`;
 
-function writeReport(report) {
-  console.log(report);
+/** Saves the full Markdown report and prints the short terminal summary. */
+function report(result, verbose) {
   mkdirSync(dirname(REPORT_PATH), { recursive: true });
-  writeFileSync(REPORT_PATH, `${report}\n`);
-  console.error(`Wrote ${relative(process.cwd(), REPORT_PATH)}`);
+  writeFileSync(REPORT_PATH, `${render(result)}\n`);
+  const reportPath = relative(process.cwd(), REPORT_PATH);
+  console.log(summarize(result, { verbose, reportPath }));
 }
 
 export function main(argv = process.argv.slice(2)) {
@@ -68,5 +70,5 @@ export function main(argv = process.argv.slice(2)) {
     process.exitCode = checkGate(result);
     return;
   }
-  writeReport(render(result, { verbose: argv.includes("--verbose") }));
+  report(result, argv.includes("--verbose"));
 }

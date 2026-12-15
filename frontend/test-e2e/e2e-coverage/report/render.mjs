@@ -1,27 +1,46 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-/** Turns a scored result into the Markdown report. */
+/** The full Markdown report saved to test-results/e2e-coverage-latest.md. */
 
-import { ID_PREFIXES } from "../catalog/index.mjs";
 import { MIN_COVERED_SCENARIOS } from "../scoring/baseline.mjs";
-import { legend } from "./legend.mjs";
+import { needsTest, statusLabel } from "./status.mjs";
 
-const STATUS_LABEL = {
-  covered: "✅ covered",
-  partial: "⚠️ skipped",
-  missing: "❌ missing",
-};
+// The report is saved in frontend/test-results/, so specs are one level up.
+const SPEC_LINK_BASE = "../test-e2e/specs/";
 
-export function missingLines(result) {
-  const missing = result.rows.filter(
-    (row) => row.required && row.status !== "covered"
-  );
-  if (missing.length === 0) return ["_None._"];
+const cell = (text) => text.replace(/\|/g, "/");
+
+function nextStep(result) {
+  const open = result.missing + result.partial;
+  if (open === 0) return "> **Every required scenario has a test.**";
+  return `> **Next step:** ${open} scenarios need a test. Pick one under **Missing scenarios**, write the test, and paste the tag shown onto it. To record a behavior that is not listed, run \`yarn test:e2e:coverage --new\`.`;
+}
+
+function missingSection(result) {
+  const areas = result.areas.filter((area) => area.rows.some(needsTest));
+  if (areas.length === 0) return ["_None._"];
+  return areas.flatMap((area) => [
+    `### ${area.name}`,
+    "",
+    "| ID | Scenario | Tag to paste on the test |",
+    "|----|----------|--------------------------|",
+    ...area.rows
+      .filter(needsTest)
+      .map(
+        (row) =>
+          `| ${row.id} | ${cell(row.name)} | \`{ tag: "@${row.id}" }\`${row.status === "partial" ? " (tagged tests are all skipped)" : ""} |`
+      ),
+    "",
+  ]);
+}
+
+function deferredSection(result) {
+  const deferred = result.rows.filter((row) => !row.required);
+  if (deferred.length === 0) return ["_None._"];
   return [
-    "| ID | Area | Scenario | Tag to add to the test that proves it |",
-    "|----|------|----------|----------------------------------------|",
-    ...missing.map(
-      (row) =>
-        `| ${row.id} | ${ID_PREFIXES[row.prefix]} | ${row.name} | \`{ tag: "@${row.id}" }\`${row.status === "partial" ? " (tagged tests are all skip/fixme)" : ""} |`
+    "| ID | Scenario | Why it is not counted yet |",
+    "|----|----------|---------------------------|",
+    ...deferred.map(
+      (row) => `| ${row.id} | ${cell(row.name)} | ${cell(row.reason)} |`
     ),
   ];
 }
@@ -37,11 +56,37 @@ function statsTable(firstColumn, entries) {
   ];
 }
 
-export function render(result, { verbose = false } = {}) {
-  const lines = [
+function claimedBy(row) {
+  const links = row.tests.map(
+    (t) => `[${cell(t.title)}](${encodeURI(SPEC_LINK_BASE + t.file)})`
+  );
+  if (!row.required) links.push(`_${cell(row.reason)}_`);
+  return links.join("<br>") || "-";
+}
+
+function everyScenarioSection(result) {
+  return result.areas.flatMap((area) => [
+    `<details><summary><b>${area.name}</b> (${area.code}): ${area.covered}/${area.required} covered</summary>`,
+    "",
+    "| ID | Scenario | Status | Tests that claim it |",
+    "|----|----------|--------|---------------------|",
+    ...area.rows.map(
+      (row) =>
+        `| ${row.id} | ${cell(row.name)} | ${statusLabel(row)} | ${claimedBy(row)} |`
+    ),
+    "",
+    "</details>",
+    "",
+  ]);
+}
+
+export function render(result) {
+  return [
     "# E2E scenario coverage",
     "",
-    `Generated ${new Date().toISOString().slice(0, 10)}. A scenario is covered when a test that runs is tagged with its id, for example \`{ tag: "@EF-PERM-01" }\`. The catalog lives in \`frontend/test-e2e/e2e-coverage/catalog/\`.`,
+    `Generated ${new Date().toISOString().slice(0, 10)}. A scenario is covered when a test that runs is tagged with its id, for example \`{ tag: "@EF-PERM-01" }\`: area \`EF\` (Event FAQ), kind \`PERM\` (permissions), first case. The catalog lives in \`frontend/test-e2e/e2e-coverage/catalog/\`.`,
+    "",
+    nextStep(result),
     "",
     "| Metric | Value |",
     "|--------|-------|",
@@ -55,9 +100,13 @@ export function render(result, { verbose = false } = {}) {
     "",
     "## Missing scenarios",
     "",
-    "To cover one, paste its tag onto the test that proves it. To add a new scenario, run `yarn test:e2e:coverage --new`.",
+    ...missingSection(result),
     "",
-    ...missingLines(result),
+    "## Deferred scenarios",
+    "",
+    "Known gaps that cannot be tested yet. They do not count toward the percentage.",
+    "",
+    ...deferredSection(result),
     "",
     "## Coverage by kind of test",
     "",
@@ -71,36 +120,10 @@ export function render(result, { verbose = false } = {}) {
     "",
     ...statsTable("Area", result.areas),
     "",
-    "## Id legend",
+    "## Every scenario",
     "",
-    "`EF-PERM-01` is area `EF` (Event FAQ), kind `PERM` (Permissions), first case.",
+    "Open an area to see each scenario and the tests that claim it. Test titles link to their spec files.",
     "",
-    "```text",
-    legend(),
-    "```",
-    "",
-  ];
-
-  if (verbose) {
-    lines.push("## Every scenario", "");
-    lines.push("| ID | Scenario | Status | Claimed by |");
-    lines.push("|----|----------|--------|------------|");
-    for (const row of result.rows) {
-      const status = row.required ? STATUS_LABEL[row.status] : "⏳ deferred";
-      const claimedBy = row.tests
-        .map((t) => `\`${t.title.replace(/\|/g, "/")}\` (${t.file})`)
-        .join("<br>");
-      lines.push(
-        `| ${row.id} | ${row.name} | ${status} | ${claimedBy || "-"} |`
-      );
-    }
-    lines.push("");
-  } else {
-    lines.push(
-      "Every scenario and the tests that claim it: `yarn test:e2e:coverage --verbose`.",
-      ""
-    );
-  }
-
-  return lines.join("\n");
+    ...everyScenarioSection(result),
+  ].join("\n");
 }
