@@ -2714,7 +2714,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/schema@npm:4.6.4":
+"@nuxt/schema@npm:4.6.4, @nuxt/schema@npm:^4.6.0":
   version: 4.6.4
   resolution: "@nuxt/schema@npm:4.6.4"
   dependencies:
@@ -2725,20 +2725,6 @@ __metadata:
     pkg-types: "npm:^2.4.0"
     std-env: "npm:^4.3.0"
   checksum: 10c0/ed48ac73d12cef48885374972b2f0e709008c408475d2df27c3e2699991f63e86af2181cbcf15b5459c7979184b854dde2d2cb7e097102aff5045ae7f64e33c7
-  languageName: node
-  linkType: hard
-
-"@nuxt/schema@npm:^4.6.0":
-  version: 4.6.1
-  resolution: "@nuxt/schema@npm:4.6.1"
-  dependencies:
-    "@vue/shared": "npm:^3.5.43"
-    defu: "npm:^6.1.7"
-    nostics: "npm:^1.3.0"
-    pathe: "npm:^2.0.3"
-    pkg-types: "npm:^2.3.3"
-    std-env: "npm:^4.3.0"
-  checksum: 10c0/733b203b8325a39f244f24ab1d636e391f46807524aa0912cac1d066a4ee6a60782c67664e53a544d1d7e5552decd233877a38c9d69756a3daa193b400a39378
   languageName: node
   linkType: hard
 
@@ -6064,7 +6050,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/shared@npm:3.5.45, @vue/shared@npm:^3.5.0, @vue/shared@npm:^3.5.22, @vue/shared@npm:^3.5.43, @vue/shared@npm:^3.5.44":
+"@vue/shared@npm:3.5.45, @vue/shared@npm:^3.5.0, @vue/shared@npm:^3.5.22, @vue/shared@npm:^3.5.44":
   version: 3.5.45
   resolution: "@vue/shared@npm:3.5.45"
   checksum: 10c0/19db97b4dcefe751462b13d4f9a7685833fc5f9817122979542ae42e4f18e0cf7bb828e7561b220c5ba48983fb4d1a17894e57f5a8b0de389a40a376ec2f9dac
