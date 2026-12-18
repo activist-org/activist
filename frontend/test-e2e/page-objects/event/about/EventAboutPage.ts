@@ -34,6 +34,14 @@ export const newEventAboutPage = (page: Page) => ({
       ),
     }),
 
+  // MARK: Details Card
+
+  detailsCard: page.getByTestId("card-details"),
+  detailsCardEditIcon: page
+    .getByTestId("card-details")
+    .getByTestId("icon-edit")
+    .first(),
+
   // MARK: Connect Card
 
   connectCard: page.getByTestId("card-connect"),

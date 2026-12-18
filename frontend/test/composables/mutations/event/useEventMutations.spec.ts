@@ -16,14 +16,18 @@ const sampleEventInput = {
   topics: [],
 } as never;
 
-const { showToastError, createEvent, eventBaseUrl } = vi.hoisted(() => ({
-  showToastError: vi.fn(),
-  createEvent: vi.fn(),
-  eventBaseUrl: "/events",
-}));
+const { showToastError, createEvent, updateEvent, eventBaseUrl } = vi.hoisted(
+  () => ({
+    showToastError: vi.fn(),
+    createEvent: vi.fn(),
+    updateEvent: vi.fn(),
+    eventBaseUrl: "/events",
+  })
+);
 
 vi.mock("../../../../app/services/event/event", () => ({
   createEvent: (...args: unknown[]) => createEvent(...args),
+  updateEvent: (...args: unknown[]) => updateEvent(...args),
   eventBaseUrl,
 }));
 
@@ -36,17 +40,34 @@ vi.mock("../../../../app/composables/generic/useToaster", () => ({
 }));
 
 const mockInvalidateEventList = vi.fn();
+const mockInvalidateEventCache = vi.fn();
 // The events list is refreshed.
 vi.mock("../../../../app/composables/cache/useEventCache", () => ({
   useEventCache: () => ({
     invalidateEventList: mockInvalidateEventList,
+    invalidateEventCache: mockInvalidateEventCache,
   }),
 }));
 
+const sampleUpdateInput = {
+  eventId: "event-123",
+  data: {
+    location_type: "online",
+    online_location_link: "https://example.com/live",
+    times: [],
+  },
+} as never;
+
 describe("useEventMutations", () => {
   beforeEach(() => {
-    setupMutationMocks([mockInvalidateEventList, createEvent]);
+    setupMutationMocks([
+      mockInvalidateEventList,
+      mockInvalidateEventCache,
+      createEvent,
+      updateEvent,
+    ]);
     createEvent.mockResolvedValue({ id: "event-123" });
+    updateEvent.mockResolvedValue({ id: "event-123" });
   });
 
   describe("create", () => {
@@ -79,6 +100,49 @@ describe("useEventMutations", () => {
 
       expect(error.value).not.toBeNull();
       expect(showToastError).toHaveBeenCalled();
+    });
+  });
+
+  describe("update", () => {
+    it("calls updateEvent with the event id and data", async () => {
+      const { update } = useEventMutations();
+
+      update(sampleUpdateInput);
+
+      await vi.waitFor(() => {
+        expect(updateEvent).toHaveBeenCalledWith(
+          sampleUpdateInput.eventId,
+          sampleUpdateInput.data
+        );
+      });
+    });
+
+    it("invalidates the event and the list on success", async () => {
+      const onSuccess = vi.fn();
+      const { update } = useEventMutations({ update: { onSuccess } });
+
+      update(sampleUpdateInput);
+
+      await vi.waitFor(() => {
+        expect(mockInvalidateEventCache).toHaveBeenCalledWith(
+          sampleUpdateInput.eventId
+        );
+        expect(mockInvalidateEventList).toHaveBeenCalled();
+        expect(onSuccess).toHaveBeenCalled();
+      });
+    });
+
+    it("handles the error and invalidates nothing when the service fails", async () => {
+      updateEvent.mockRejectedValue(new Error("Update failed"));
+      const { update, error } = useEventMutations();
+
+      update(sampleUpdateInput);
+
+      await vi.waitFor(() => {
+        expect(showToastError).toHaveBeenCalled();
+      });
+      expect(error.value).not.toBeNull();
+      expect(mockInvalidateEventCache).not.toHaveBeenCalled();
     });
   });
 });

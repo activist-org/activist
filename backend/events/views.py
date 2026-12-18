@@ -49,6 +49,7 @@ from events.serializers import (
     EventFaqSerializer,
     EventFlagSerializers,
     EventPOSTSerializer,
+    EventPUTSerializer,
     EventResourceSerializer,
     EventSerializer,
     EventSocialLinkSerializer,
@@ -221,12 +222,13 @@ class EventDetailAPIView(APIView):
             )
 
     @extend_schema(
+        request=EventPUTSerializer,
         responses={
             200: EventSerializer,
             400: OpenApiResponse(response={"detail": "Event ID is required."}),
             403: OpenApiResponse(response={"detail": "User not authorized."}),
             404: OpenApiResponse(response={"detail": "Event Not Found."}),
-        }
+        },
     )
     def put(self, request: Request, id: UUID | None = None) -> Response:
         if id is None:
@@ -251,13 +253,17 @@ class EventDetailAPIView(APIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        serializer = self.serializer_class(
+        serializer = EventPUTSerializer(
             event, data=request.data, partial=True, context={"request": request}
         )
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        updated_event = serializer.save()
 
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        response_serializer = self.serializer_class(
+            updated_event, context={"request": request}
+        )
+
+        return Response(response_serializer.data, status=status.HTTP_200_OK)
 
     @extend_schema(
         responses={
