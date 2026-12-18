@@ -107,7 +107,7 @@ describe("useMenuEntriesState", () => {
     //   "i18n.composables.use_menu_entries_state.affiliates"
     // );
     // expect(labels).toContain("i18n.composables.use_menu_entries_state.tasks");
-    // expect(labels).toContain("i18n._global.discussions");
+    // expect(labels).toContain("i18n.composables.use_menu_entries_state.discussions");
     // expect(labels).toContain("i18n._global.settings");
   });
 
@@ -120,7 +120,7 @@ describe("useMenuEntriesState", () => {
     expect(labels).toContain("i18n._global.resources");
     expect(labels).toContain("i18n._global.faq");
     // expect(labels).toContain("i18n.composables.use_menu_entries_state.tasks");
-    // expect(labels).toContain("i18n._global.discussion");
+    // expect(labels).toContain("i18n.composables.use_menu_entries_state.discussion");
     // expect(labels).toContain("i18n._global.settings");
   });
 

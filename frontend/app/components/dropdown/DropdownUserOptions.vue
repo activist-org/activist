@@ -62,7 +62,7 @@ const userOptionsSignedIn: MenuSelector[] = [
   {
     id: "user-options-your-notifications",
     "data-testid": "user-options-your-notifications",
-    label: "i18n._global.notifications",
+    label: "i18n.components.dropdown_user_options.notifications",
     routeUrl: "/",
     iconUrl: `${IconMap.BELL}`,
     selected: false,
