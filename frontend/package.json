@@ -135,7 +135,9 @@
     "commander": "15.1.0",
     "eslint-plugin-vue": "10.12.1",
     "node-forge": "^1.4.1",
-    "js-beautify/glob": "14.0.6"
+    "js-beautify/glob": "14.0.6",
+    "readdir-glob/minimatch": "^11.0.10",
+    "tar": "^8.0.2"
   },
   "packageManager": "yarn@4.19.0"
 }
