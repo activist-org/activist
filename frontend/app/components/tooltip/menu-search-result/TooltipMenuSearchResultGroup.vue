@@ -2,7 +2,9 @@
 <template>
   <TooltipBase class="rounded-md" data-testid="menu-tooltip">
     <div class="space-y-2">
-      <!-- <BtnAction
+<BtnAction
+        v-if="group"
+        @click="toggleGroupSupport"
         @keydown="handleTabPress(false, $event)"
         class="flex max-h-10 w-full"
         :cta="true"
@@ -10,7 +12,7 @@
         leftIcon="IconSupport"
         fontSize="lg"
         ariaLabel="i18n._global.support_organization_aria_label"
-      /> -->
+      />
       <!-- <BtnRouteInternal
         class="flex max-h-10 w-full"
         :cta="true"
@@ -46,4 +48,8 @@ const emit = defineEmits(["tab"]);
 const { handleTabPress } = useTabNavigationEmit(emit);
 
 const { openModal: openModalSharePage } = useModalHandlers("ModalSharePage");
+
+const toggleGroupSupport = () => {
+  // Group support toggling to be implemented with backend in future
+};
 </script>
