@@ -108,7 +108,7 @@ function parseYarnLock(lockContent) {
       inDependencies = false;
     }
 
-    const versionMatch = line.match(/^  version:\s*"?([^"\s]+)"?$/);
+    const versionMatch = line.match(/^ {2}version:\s*"?([^"\s]+)"?$/);
     if (versionMatch) {
       current.version = versionMatch[1];
     }
@@ -168,9 +168,7 @@ function parseResolutionKey(key) {
 
   const target = splitPackageDescriptor(parts[parts.length - 1]);
   const parent =
-    parts.length >= 2
-      ? splitPackageDescriptor(parts[parts.length - 2])
-      : null;
+    parts.length >= 2 ? splitPackageDescriptor(parts[parts.length - 2]) : null;
 
   return {
     parentName: parent ? parent.name : null,
