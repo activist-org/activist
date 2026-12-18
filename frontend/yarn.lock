@@ -2584,7 +2584,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/kit@npm:^4.2.1, @nuxt/kit@npm:^4.5.1, @nuxt/kit@npm:^4.5.2":
+"@nuxt/kit@npm:^4.2.1, @nuxt/kit@npm:^4.5.1":
   version: 4.5.2
   resolution: "@nuxt/kit@npm:4.5.2"
   dependencies:
@@ -2714,7 +2714,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nuxt/schema@npm:4.6.4":
+"@nuxt/schema@npm:4.6.4, @nuxt/schema@npm:^4.6.0":
   version: 4.6.4
   resolution: "@nuxt/schema@npm:4.6.4"
   dependencies:
@@ -2725,20 +2725,6 @@ __metadata:
     pkg-types: "npm:^2.4.0"
     std-env: "npm:^4.3.0"
   checksum: 10c0/ed48ac73d12cef48885374972b2f0e709008c408475d2df27c3e2699991f63e86af2181cbcf15b5459c7979184b854dde2d2cb7e097102aff5045ae7f64e33c7
-  languageName: node
-  linkType: hard
-
-"@nuxt/schema@npm:^4.6.0":
-  version: 4.6.1
-  resolution: "@nuxt/schema@npm:4.6.1"
-  dependencies:
-    "@vue/shared": "npm:^3.5.43"
-    defu: "npm:^6.1.7"
-    nostics: "npm:^1.3.0"
-    pathe: "npm:^2.0.3"
-    pkg-types: "npm:^2.3.3"
-    std-env: "npm:^4.3.0"
-  checksum: 10c0/733b203b8325a39f244f24ab1d636e391f46807524aa0912cac1d066a4ee6a60782c67664e53a544d1d7e5552decd233877a38c9d69756a3daa193b400a39378
   languageName: node
   linkType: hard
 
@@ -4307,267 +4293,267 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/core@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/core@npm:3.35.1"
+"@tiptap/core@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/core@npm:3.35.2"
   peerDependencies:
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/2aea2f685deade17c971c43f218338325d52a6362bc77a89485098e018fa8bcbb3c17ff2cb5937d674e68c37d06b956e054c1d25920ebeb76d3fa4405fd94c3f
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/fa28a88b1f2ab35be4477ec1994b422f58afaa0f105a199c0dd6fb0328cec0bf458263101a1620c74bb771f76859b83218a762e90fb1944701f3baaffe049cff
   languageName: node
   linkType: hard
 
-"@tiptap/extension-blockquote@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-blockquote@npm:3.35.1"
+"@tiptap/extension-blockquote@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-blockquote@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/83c8d29281eba6596e91ec904e06945460c32f6e770fa77d9437e7f75f60efdcdbdd05e68f0f9b5ea7fb36be6d71b7f220c455641d4ffaa8fdb87543eb7653f6
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/1b1790aee9085b8df11c77879f65527d47cc42a1522e39da7f5772b9f83c8c078afbc7c7ef047fc24c3d187e4dea74ae6b2ff537e7accce1f991a516de06ffd7
   languageName: node
   linkType: hard
 
-"@tiptap/extension-bold@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-bold@npm:3.35.1"
+"@tiptap/extension-bold@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-bold@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/d78b47b7989d98b2ccb57d94a5ed483c0d31bf371d589919bfabc61b0f69b3f5c2239959da5fc05ddd3eaf67149168699d46b4bde6e349d88bf7246e3b8f0427
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/f9fc8f499e81e51783e231d46120b4f4c51f16754e1458b2538fca5d199f3994bb6c348d777cbce7c6b27cd7b1f722fc5fc288e5a069aacc00fe889d15c71529
   languageName: node
   linkType: hard
 
-"@tiptap/extension-bubble-menu@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-bubble-menu@npm:3.35.1"
+"@tiptap/extension-bubble-menu@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-bubble-menu@npm:3.35.2"
   dependencies:
     "@floating-ui/dom": "npm:^1.0.0"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/5267e573a4ca3ded74fabd26ca6ac6193bbfbd21215f1b33cfba92a8b2331bac93b67c42870c3a802cc7d12e288863ff7f8a6d61abc8796c6661b998d77020af
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/52ff5d0669c08b90cf593c201f2be4e653583c1bb10819fe4906b39288b60572bc97b61c6980bbc62177605d33d0f41a7d35d97681c0b66f8f3e70f53b50af7a
   languageName: node
   linkType: hard
 
-"@tiptap/extension-bullet-list@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-bullet-list@npm:3.35.1"
+"@tiptap/extension-bullet-list@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-bullet-list@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extension-list": 3.35.1
-  checksum: 10c0/77701c8f39dc58563f8b5552ed17d4b7d8a7781edf7475cdd9655e3844aac8373ab8dce04cf56f34dfc60448f91198be0711a09a70f81fc055c20c11cea2d8dd
+    "@tiptap/extension-list": 3.35.2
+  checksum: 10c0/2b37a87ff7562036af78f603cdac0647ca362ced263fb4b6bb3bb64bc8b426bf78ed9039775d68053f4a312a3fd78092c94fe8f2a2c738685e91327cc10d40ed
   languageName: node
   linkType: hard
 
-"@tiptap/extension-code-block@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-code-block@npm:3.35.1"
+"@tiptap/extension-code-block@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-code-block@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/c021e31b2fc96555690e6922da30c4aa9ca55a6d15fff59ea3a23ee4a3a236369069e1b32df56f213baf033c11459734d1e85ae5916acf79dcfa01f6c7208ba0
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/01399d5881853a32d0bbc2f1c71119a67f9e322c148807723d1c74d4835926053c382d18bd47a63280ea764650640b7b5f1546feb197d83dbcc934240eb967b9
   languageName: node
   linkType: hard
 
-"@tiptap/extension-code@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-code@npm:3.35.1"
+"@tiptap/extension-code@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-code@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/886c9f35ebb845d774369a3ac028a983bb39a8c55a16864d4894e4a998536e50ce6e8c6ce4b4e7656eccdfbad5dbb71d9a3840a76bd2591dba1f79734aa45b48
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/099d488b22ae61b0356b64f62af9cfbde8eb3045caaa4fbc019484430bfb4d833bd5600a3122a986e8153ccdcd820b3e4d2e6a4efd3a897f88cf32ec9f1bf123
   languageName: node
   linkType: hard
 
-"@tiptap/extension-document@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-document@npm:3.35.1"
+"@tiptap/extension-document@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-document@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/79cdda0d6bbd352df8ee5bfe076438cce658bd74e43c347b97303161ff6c1f6a74f75a60431316aae8fe2f401f1f13bdba010944b591968bf90204a976d63ef6
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/818d6ca79b6f6dc45bbdabb1b3db3e8fd25fc6440d31e668bf99e57a45d97814d917db838e94a25b1bb75eeebf8f1766bac35d59f98a63b16b8a0e334830e1c1
   languageName: node
   linkType: hard
 
-"@tiptap/extension-dropcursor@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-dropcursor@npm:3.35.1"
+"@tiptap/extension-dropcursor@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-dropcursor@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extensions": 3.35.1
-  checksum: 10c0/a64f430d51ae7c4e3e9fcd95dc7d7c398e4fee8a91b7f14a445f59781ce7e1368c4427e177a9ec4304877041bece16a30f2be9f12031b4a78435bc8f7c205f1e
+    "@tiptap/extensions": 3.35.2
+  checksum: 10c0/d109b7aa3af371fec0420a0d45d5397a8d9dca188d773f656934d0e6be992a5f46eee6df74aa39666b62335d98ec6481073c807ad65073ee5d2d2d91e1cde8ac
   languageName: node
   linkType: hard
 
-"@tiptap/extension-floating-menu@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-floating-menu@npm:3.35.1"
+"@tiptap/extension-floating-menu@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-floating-menu@npm:3.35.2"
   peerDependencies:
     "@floating-ui/dom": ^1.0.0
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/d68f794fc0ad8f189e8d867773cab74b1728eece97c29d1b14300d2fbb738f22d78cdec2c063e85665a658a9be38e867926fef8bea487a2e61b3b7cd95f7737c
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/11fb220e2184f3de2771fa74628747575bd5d6be25c7d776593df371a14d9cf3b51f8c759ebb3cfd1f74a98969bb2a2c2d30fe8aa7162657283047e0d8889fa9
   languageName: node
   linkType: hard
 
-"@tiptap/extension-gapcursor@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-gapcursor@npm:3.35.1"
+"@tiptap/extension-gapcursor@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-gapcursor@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extensions": 3.35.1
-  checksum: 10c0/238f8d7513e8c34d7e5cd4c3da5078d17df282e37f732cb8b20024006e6b2e95e5951b3d748e4f547631a98b2f1439e54731487a619588629af24a2dfb117f47
+    "@tiptap/extensions": 3.35.2
+  checksum: 10c0/c4bd7d41d15902745a55df7524fa1d8e4be1c5b093b39c51a5d77af1994a7059b5a653c138b99920f1204fe078fa7037be51409d586a99547f44066d7b8d1ed5
   languageName: node
   linkType: hard
 
-"@tiptap/extension-hard-break@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-hard-break@npm:3.35.1"
+"@tiptap/extension-hard-break@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-hard-break@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/1330819c8806b9ceaa81d9932689c8f3a2aa4da2bc250d45622fdb0daaa8cbb4733fa4ed9941e60193ab0ca6c2cc2abe22b3bd6d9b1146e127da31f7de3ce6e9
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/aaa8fb7f7fac1f2323902ac29ca281d6fc5ed98eaa1f95272fa54c6c39345fe3ea2b8ebf3fe43bfe437bfe3f7f058af1abc8f37ce7a788af06420fb787cbc6f0
   languageName: node
   linkType: hard
 
-"@tiptap/extension-heading@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-heading@npm:3.35.1"
+"@tiptap/extension-heading@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-heading@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/4e43e01e84dd555c5709d83bfedb5caa7ec0109fd385d9b63f47a56b098197bf54fda26fedf5fcec76bef70823773240dd2f90506841621e92ffc6bd566c747f
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/fe6e7605935879e9b7f7acc5beab26ce4e07315f7ff22defc5cf0d971d0714520fe75b5f4c7d1c92f43330a8693f22b5360a14d8aeeb2cbd0532aebc4ce661c4
   languageName: node
   linkType: hard
 
-"@tiptap/extension-horizontal-rule@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-horizontal-rule@npm:3.35.1"
+"@tiptap/extension-horizontal-rule@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-horizontal-rule@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/0a07380d329b36a885a3d9c19c8e14b62b0ffd7304fe62a45d37cb9efacbae1f003be45aca109f09f5fb63b95a32a518028cf46cb68fbbb62574bcce3b7ece12
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/14ffa355373a56a50f0a4a8652258ae631e3b03764f388a5d9633217419af53d90e6496c55ea74dd8f1df415a6a7708e166190c099879838ce73a6b1a2e9a1e0
   languageName: node
   linkType: hard
 
-"@tiptap/extension-italic@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-italic@npm:3.35.1"
+"@tiptap/extension-italic@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-italic@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/997c8515f80a62d31f343b6c2c00c64c6f955a73d4c5bb9e4d59b88579b4628aec517b53082aeb682790e59b4b3ef482784184a925f70927f52ae0410d422cc8
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/1397a5ce9fb517ee7b0965b292787642bb6ea1d9462b5318f5dbf28bb0c0b7708dd62755512d00ad50ac7abf7cdb4b72b042fb723aadcbe9c0cf6e38dc1aab77
   languageName: node
   linkType: hard
 
-"@tiptap/extension-link@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-link@npm:3.35.1"
+"@tiptap/extension-link@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-link@npm:3.35.2"
   dependencies:
     linkifyjs: "npm:^4.3.3"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/5c808fd87f3d60ac62adf1c87341010ca9deed09aff1cb8820b3b5069b102f85477ba266bdee44dc71ae1ce21a589d9db5ee2c9bc565822cff839772aeab2613
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/dc0b86cd3ac237059957ae45633d0799d147c9a2acccc4b92f6718d65f484d391626fab7a7f52ba3f32c738736e56ef34658f2c9dc850ac7b96d82c758f6bce4
   languageName: node
   linkType: hard
 
-"@tiptap/extension-list-item@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-list-item@npm:3.35.1"
+"@tiptap/extension-list-item@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-list-item@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extension-list": 3.35.1
-  checksum: 10c0/b98087cbf143158144e698aff9dcb39ad1188f9c5d148c758f41bed13894ae7a1c067a86e29a68c1a4e94fd930a699d0c9c30f601b7e46acfc402a3a3e3b8ed5
+    "@tiptap/extension-list": 3.35.2
+  checksum: 10c0/ab4bab0963e32bd9a3a5a300cac461f979debad8dd8e17f9c3c6779debd26fb7d2a0d3ac3b9aef84a30674eb2624f6d81f264d4c0e3dc0237daf73e3db4ef62a
   languageName: node
   linkType: hard
 
-"@tiptap/extension-list-keymap@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-list-keymap@npm:3.35.1"
+"@tiptap/extension-list-keymap@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-list-keymap@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extension-list": 3.35.1
-  checksum: 10c0/706a1710582eb83d9f2f3fba796ba1c45266fb7765e6787dfaa7b061143074bcb81d47d74bab6402a99b87a309b7df7a698609cd18c863a3c9094bc6e9c24cb8
+    "@tiptap/extension-list": 3.35.2
+  checksum: 10c0/82249c2d0e696a1fb438970ab398888a6e4e03f76eeb938335ca13570dca1c2a919328ea3a4839a73906e0adbc1a5db4c4ea0c025900a58c7389b00c9281c7a1
   languageName: node
   linkType: hard
 
-"@tiptap/extension-list@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-list@npm:3.35.1"
+"@tiptap/extension-list@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-list@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/731bdf85e2b833d0352c193ee47f6eaa93ee33b99cc4e79f2064a027ed05e0c2bdbb73f675efbd43dff73a23840fbe1ddf308451260e6de4c3e92a90c2a82d5b
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/278a95e6bd7b710ab33654e81451a670014b586255e847bb501d90f95b7a0455e0910658079da78f3f83001bd551c36716834fadb146a0e249c78c57a8c17460
   languageName: node
   linkType: hard
 
-"@tiptap/extension-mention@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-mention@npm:3.35.1"
+"@tiptap/extension-mention@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-mention@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-    "@tiptap/suggestion": 3.35.1
-  checksum: 10c0/103b35984ba27068f57adf084629d89f8c280bcdd958c0545e0242e618f932964b2fb0155ef60adabf2589f7f6f641a6de81d2469fe4b576227773f686d8e994
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+    "@tiptap/suggestion": 3.35.2
+  checksum: 10c0/7a30f631783c4e8c6a4beedd9f48e12e53ae62a1fc7da00015e1fabe49d5e7d38008bde8ffd24dab859b7852607e5b885e162fd47cfeb28b272b9158fc70c2ba
   languageName: node
   linkType: hard
 
-"@tiptap/extension-ordered-list@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-ordered-list@npm:3.35.1"
+"@tiptap/extension-ordered-list@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-ordered-list@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extension-list": 3.35.1
-  checksum: 10c0/3e031b997bdf7aba429f58034f85b9048855994e7b50c604575601c720fdf968bb4ab671ec6e61ea29f86cd2515619381d5c3b9d16bc07080259f84e8627a8f3
+    "@tiptap/extension-list": 3.35.2
+  checksum: 10c0/ee53b45d0f736d28538615dc9c48afd46e8b32fc345ab850e7f788fcf975eb816ad0d4da87130b674f987681f2ff055f999140c02b9ae7d91c99d35aae4b060b
   languageName: node
   linkType: hard
 
-"@tiptap/extension-paragraph@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-paragraph@npm:3.35.1"
+"@tiptap/extension-paragraph@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-paragraph@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/8cbd4b7cd8710ebfd5f7e27f9eceb1c9c2574661abdf45f7e29f5f14526bb71d693185a4e15a91c2c8e7450c55e024a08a989066eb5ff6018e5915968c755684
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/4177fe580f39231b422a91d5c35e102b2b26249c19eb6e03e86c2ab9c25b0d620ebf57281ad808ef437f86071d071896d98b02b66b7b79535f989c9f0921e0b3
   languageName: node
   linkType: hard
 
-"@tiptap/extension-placeholder@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-placeholder@npm:3.35.1"
+"@tiptap/extension-placeholder@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-placeholder@npm:3.35.2"
   peerDependencies:
-    "@tiptap/extensions": 3.35.1
-  checksum: 10c0/d90b31696c79c627a4d53817652b3120d77ced25cb7f2fb1d195bb5df1b356810e4abbedc65b262ebbea78514ed9d5ed60872585e07e924e10262eadabd8d4f9
+    "@tiptap/extensions": 3.35.2
+  checksum: 10c0/7444cf3203bad917a99bc788f25ba1d545592478441c64a9d80f3436b2086cd92c73a43fc11cb2890dca9885459cafb540afaad3fab337d1f1707960579e61c4
   languageName: node
   linkType: hard
 
-"@tiptap/extension-strike@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-strike@npm:3.35.1"
+"@tiptap/extension-strike@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-strike@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/c11832e04320a076a3a2e2e58dea4c93c42874982bd8b5de32a931aa087c365822589990eb402337360e3bf752b7de5ff5ccc7da4a47003bbd8632fe7d8e12c7
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/d7a31160f63bfa2598b21fbe70c6cd51149296e5310316ac907bc2bb0065033f635402a77b1f247ab672bba9eb03402b78e13e9eb52d6556204f72bdc6a2ebf3
   languageName: node
   linkType: hard
 
-"@tiptap/extension-text@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-text@npm:3.35.1"
+"@tiptap/extension-text@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-text@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/1b2d23330b35111f49049b85c1485097a4a8387b6df9547df888b54e7596abb596b68609446e2e7a2acd0c65d2994c7428ce14bde0b070f11e9efdfffbd81f9f
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/f5ca20143e50bb2e1d3a5a731632f4cdca1a844cd6fec768ba43972c0fb670984a543a8bb9d1baeca80092f463123cc6e461364fe1d32f7642089757f8ca97e2
   languageName: node
   linkType: hard
 
-"@tiptap/extension-underline@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-underline@npm:3.35.1"
+"@tiptap/extension-underline@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extension-underline@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/ec834bca42934b5f7004a4844ec7397fb985ed4d3bf7e70fd8791af97f288c1425b103ead58abd2badfa726e8d5a3e71c958fbd26eba7d853a98eaedcdf8ac38
+    "@tiptap/core": 3.35.2
+  checksum: 10c0/ffe63e4373edaac9a85037fbba7da6cdd8db63080a1662196ff1579468548ac9f1680ae0287391186be88bdb405c052d3650745b335b5316e264541006aaae2e
   languageName: node
   linkType: hard
 
-"@tiptap/extensions@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extensions@npm:3.35.1"
+"@tiptap/extensions@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/extensions@npm:3.35.2"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/23656e4c26bc862b33f9588718585240adc58bb0a7cc2dd697203d2fd9e6764bafa86382594fd39d6736a89f021de0623bac4394215322edd82a2350ee376d07
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/b89302c689043be6ed60d34c0329a6120f39a20b5a491a21812ae06de9e144d8a260bc0f585e966c51b2ca5375610ef29c4dc626d353c13099f33e69ac84ce90
   languageName: node
   linkType: hard
 
-"@tiptap/pm@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/pm@npm:3.35.1"
+"@tiptap/pm@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/pm@npm:3.35.2"
   dependencies:
     prosemirror-changeset: "npm:^2.4.4"
     prosemirror-commands: "npm:^1.7.2"
@@ -4582,70 +4568,70 @@ __metadata:
     prosemirror-tables: "npm:^1.8.5"
     prosemirror-transform: "npm:^1.12.2"
     prosemirror-view: "npm:^1.42.6"
-  checksum: 10c0/956d53516ea5220d2892ff2e40e2f3d221a68cc27d309d1653b8695f381bc4098cc4da42af4549c8c1263b5581632690a0b83b2288a3f634333d3a99f039d44b
+  checksum: 10c0/bc4a4f974b7cbbe544fc7de9cd209dd4d128ad13d59e6fdf63a92d5c86774ab980d9ef799b6f2b4dab24b49e7328b9ad569cc195ab99c59c6c6fe44421a58f57
   languageName: node
   linkType: hard
 
-"@tiptap/starter-kit@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/starter-kit@npm:3.35.1"
+"@tiptap/starter-kit@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/starter-kit@npm:3.35.2"
   dependencies:
-    "@tiptap/core": "npm:3.35.1"
-    "@tiptap/extension-blockquote": "npm:3.35.1"
-    "@tiptap/extension-bold": "npm:3.35.1"
-    "@tiptap/extension-bullet-list": "npm:3.35.1"
-    "@tiptap/extension-code": "npm:3.35.1"
-    "@tiptap/extension-code-block": "npm:3.35.1"
-    "@tiptap/extension-document": "npm:3.35.1"
-    "@tiptap/extension-dropcursor": "npm:3.35.1"
-    "@tiptap/extension-gapcursor": "npm:3.35.1"
-    "@tiptap/extension-hard-break": "npm:3.35.1"
-    "@tiptap/extension-heading": "npm:3.35.1"
-    "@tiptap/extension-horizontal-rule": "npm:3.35.1"
-    "@tiptap/extension-italic": "npm:3.35.1"
-    "@tiptap/extension-link": "npm:3.35.1"
-    "@tiptap/extension-list": "npm:3.35.1"
-    "@tiptap/extension-list-item": "npm:3.35.1"
-    "@tiptap/extension-list-keymap": "npm:3.35.1"
-    "@tiptap/extension-ordered-list": "npm:3.35.1"
-    "@tiptap/extension-paragraph": "npm:3.35.1"
-    "@tiptap/extension-strike": "npm:3.35.1"
-    "@tiptap/extension-text": "npm:3.35.1"
-    "@tiptap/extension-underline": "npm:3.35.1"
-    "@tiptap/extensions": "npm:3.35.1"
-    "@tiptap/pm": "npm:3.35.1"
-  checksum: 10c0/13941e09ffd3c5d381e6ffb4d72599fbab1a4b4d8ee6ece0a1187bd6ebf36d06a17d489a63e7fe9d2670d7e9f33fa7ae5f20114136f41130ab294edc0108804c
+    "@tiptap/core": "npm:3.35.2"
+    "@tiptap/extension-blockquote": "npm:3.35.2"
+    "@tiptap/extension-bold": "npm:3.35.2"
+    "@tiptap/extension-bullet-list": "npm:3.35.2"
+    "@tiptap/extension-code": "npm:3.35.2"
+    "@tiptap/extension-code-block": "npm:3.35.2"
+    "@tiptap/extension-document": "npm:3.35.2"
+    "@tiptap/extension-dropcursor": "npm:3.35.2"
+    "@tiptap/extension-gapcursor": "npm:3.35.2"
+    "@tiptap/extension-hard-break": "npm:3.35.2"
+    "@tiptap/extension-heading": "npm:3.35.2"
+    "@tiptap/extension-horizontal-rule": "npm:3.35.2"
+    "@tiptap/extension-italic": "npm:3.35.2"
+    "@tiptap/extension-link": "npm:3.35.2"
+    "@tiptap/extension-list": "npm:3.35.2"
+    "@tiptap/extension-list-item": "npm:3.35.2"
+    "@tiptap/extension-list-keymap": "npm:3.35.2"
+    "@tiptap/extension-ordered-list": "npm:3.35.2"
+    "@tiptap/extension-paragraph": "npm:3.35.2"
+    "@tiptap/extension-strike": "npm:3.35.2"
+    "@tiptap/extension-text": "npm:3.35.2"
+    "@tiptap/extension-underline": "npm:3.35.2"
+    "@tiptap/extensions": "npm:3.35.2"
+    "@tiptap/pm": "npm:3.35.2"
+  checksum: 10c0/ff9720fc4e89683a2ece8da984b98f01f4d9c852d7f0786cff7cc78193abf4170da0aedbf5c5f45732940e2ec45b6d2691616fea72dce8ffc020b6cd5602735e
   languageName: node
   linkType: hard
 
-"@tiptap/suggestion@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/suggestion@npm:3.35.1"
+"@tiptap/suggestion@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/suggestion@npm:3.35.2"
   peerDependencies:
     "@floating-ui/dom": ^1.0.0
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/855ad5bcedcfaae116c3a8681080829585ebdd126ea76629f879948ca5b67e1573fff58922148f84b04f327f7318a208b8d58d7931e8cd5eaa5d6d349ffb4760
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/18c479c9d2236afc6776059a7af76b8e046d3271a59edac4a2c6457cda4d0aa1c5fd8e0567ed6dc635657e730c854b84b93415811e7625790ea7b59987bf84c4
   languageName: node
   linkType: hard
 
-"@tiptap/vue-3@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/vue-3@npm:3.35.1"
+"@tiptap/vue-3@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/vue-3@npm:3.35.2"
   dependencies:
-    "@tiptap/extension-bubble-menu": "npm:3.35.1"
-    "@tiptap/extension-floating-menu": "npm:3.35.1"
+    "@tiptap/extension-bubble-menu": "npm:3.35.2"
+    "@tiptap/extension-floating-menu": "npm:3.35.2"
   peerDependencies:
     "@floating-ui/dom": ^1.0.0
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
+    "@tiptap/core": 3.35.2
+    "@tiptap/pm": 3.35.2
     vue: ^3.0.0
   dependenciesMeta:
     "@tiptap/extension-bubble-menu":
       optional: true
     "@tiptap/extension-floating-menu":
       optional: true
-  checksum: 10c0/f7c19878f25304c72aa9f8cdcd280d9e411d312f7dd80e129f75919a1543fffa87bf7fd87cb796240ec5b8a8081e5a12240eae873e8b3b3bf00eb736fa1e4103
+  checksum: 10c0/33ddefd15eb55165428f86261f379e22f5b1c0a3914df6063f852a5368d9f8b925e52037d6592ea79c54a93a876972b7a3efc68e3bd7e7eaa2ba9c1be71e6bac
   languageName: node
   linkType: hard
 
@@ -4816,10 +4802,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/web-bluetooth@npm:^0.0.21":
-  version: 0.0.21
-  resolution: "@types/web-bluetooth@npm:0.0.21"
-  checksum: 10c0/5f47c5ec452ca31e6a9b44c8aaa54b66c4f57d4aca00166c45902a3883139580e14b254b774172ff982ba4458cc444b5aa59bb4573c2fd34562cfa599721f8e4
+"@types/web-bluetooth@npm:^0.0.22":
+  version: 0.0.22
+  resolution: "@types/web-bluetooth@npm:0.0.22"
+  checksum: 10c0/8392a625d5f9bdf741241de5e5c06fdb29b8aa2a59b33b9678e9a163f59cc469b466380b5c4b847ec5fed151ca2e34484fe0844b72ac5d39b81ef051067d4683
   languageName: node
   linkType: hard
 
@@ -5130,84 +5116,84 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@unocss/autocomplete@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/autocomplete@npm:66.13.0"
+"@unocss/autocomplete@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/autocomplete@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
+    "@unocss/core": "npm:66.14.0"
     fzf: "npm:^0.5.2"
-  checksum: 10c0/c0e43491a3dc1e959d7846b31bf8b9e620ce4b4fe2108c6658d3df199a7633013c156e0551eda1a25efd6771ca16eb1109b877df56239b20ba39fe84634a3ccb
+  checksum: 10c0/56893f8b283191ca0dc3f8be99db6599f3ac8b3031f63cdfdaf06f7febd32b4daf5fca3c0fd3639ddb46270b23001ae886189d92f4f1b17da96d22e715f13475
   languageName: node
   linkType: hard
 
-"@unocss/cli@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/cli@npm:66.13.0"
+"@unocss/cli@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/cli@npm:66.14.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
-    "@unocss/config": "npm:66.13.0"
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-wind3": "npm:66.13.0"
-    "@unocss/preset-wind4": "npm:66.13.0"
-    "@unocss/transformer-directives": "npm:66.13.0"
-    cac: "npm:^7.1.0"
+    "@unocss/config": "npm:66.14.0"
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-wind3": "npm:66.14.0"
+    "@unocss/preset-wind4": "npm:66.14.0"
+    "@unocss/transformer-directives": "npm:66.14.0"
+    cac: "npm:^7.1.1"
     chokidar: "npm:^5.0.0"
     colorette: "npm:^2.0.20"
     consola: "npm:^3.4.2"
-    magic-string: "npm:^1.4.4"
+    magic-string: "npm:^1.4.5"
     pathe: "npm:^2.0.3"
     perfect-debounce: "npm:^2.1.0"
     tinyglobby: "npm:^0.2.17"
     unplugin-utils: "npm:^0.3.2"
   bin:
     unocss: ./bin/unocss.mjs
-  checksum: 10c0/5e17c5a273d766cbbec3e0511104aecbcec707f53bf89a8b92d41778a71ff04cd21a3dc9466d47392eb4f586e1b00d4ac4b920ccf0c200f64708fca60e72446a
+  checksum: 10c0/cd6770fb06f5c7c6723f4e67d963cef8618d3625e3306ade00d4bdd43a139c15993aa839828ba834033901ab05ce77a78de508d0c5b70d9cfd750a81fddc47f9
   languageName: node
   linkType: hard
 
-"@unocss/config@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/config@npm:66.13.0"
+"@unocss/config@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/config@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
+    "@unocss/core": "npm:66.14.0"
     colorette: "npm:^2.0.20"
     consola: "npm:^3.4.2"
     unconfig: "npm:^7.5.0"
-  checksum: 10c0/41be149892b9febbe984d9eedb20309c8a45ced0d5fb78f329ef97abad743fc2fd13005ce50cdcc8b101a95f97fc439bfdb5ca1c69668ca1cd64d07c806cfe49
+  checksum: 10c0/fd5b27bff77b698fcd688e91307e52e0ccff25a5fc614c8703847aafdbb03b2ee7b1dea1d1dc5f9b5e1ad0c24ce615e215afe1b9d10b99175c85ffd1dbd2ca17
   languageName: node
   linkType: hard
 
-"@unocss/core@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/core@npm:66.13.0"
+"@unocss/core@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/core@npm:66.14.0"
   dependencies:
-    magic-string: "npm:^1.4.4"
+    magic-string: "npm:^1.4.5"
     unconfig: "npm:^7.5.0"
-  checksum: 10c0/e457352c8d64ea65a19691101f64f807318818fe0d25b6965d3f93ac644e5183d427409f86591b9dde2f017ac0546aa4ef0f9f55ef949c37f5a383ca4d684d93
+  checksum: 10c0/77632f8f781d221776cf3f159a19d2749d3faa2d00bf0f8469a64a79e5309704391902d150883a4292c592ced1d482ac9bf94086a547b2e665bea527a9877621
   languageName: node
   linkType: hard
 
-"@unocss/extractor-arbitrary-variants@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/extractor-arbitrary-variants@npm:66.13.0"
+"@unocss/extractor-arbitrary-variants@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/extractor-arbitrary-variants@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-  checksum: 10c0/0b26824e6e1e27ad0c2cfef1882bf5b5e74c4c459dec40a68d8d1a63bc42f83b517c7b28302a3af38e2021ee304e7d81936c3fb5e01eb89f0c5fb75be1e45190
+    "@unocss/core": "npm:66.14.0"
+  checksum: 10c0/0fa1cdc7669cf1ff0795ebce2f332d0b2810bd91bbfa62e712d1f3503c285a82d7338d955c862e919f67163d3f5a353a824fffa9e1063630d43b8ba864b6c494
   languageName: node
   linkType: hard
 
-"@unocss/inspector@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/inspector@npm:66.13.0"
+"@unocss/inspector@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/inspector@npm:66.14.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
-    "@unocss/autocomplete": "npm:66.13.0"
-    "@unocss/config": "npm:66.13.0"
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-mini": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
-    devframe: "npm:^1.2.6"
-    magic-string: "npm:^1.4.4"
+    "@unocss/autocomplete": "npm:66.14.0"
+    "@unocss/config": "npm:66.14.0"
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-mini": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
+    devframe: "npm:1.2.6"
+    magic-string: "npm:^1.4.5"
     tinyglobby: "npm:^0.2.17"
     unplugin-utils: "npm:^0.3.2"
   peerDependencies:
@@ -5215,129 +5201,129 @@ __metadata:
   peerDependenciesMeta:
     vite:
       optional: true
-  checksum: 10c0/cb25e7735de9cad8edbdfa1337aa94a1d84b99863d59c5c926eaab2ce3cb1d87cd01e72b0cc208cc03578b6ed0edb1608678c29d7bb1e7dd7dbc8e869e8cfd10
+  checksum: 10c0/c70932bd729780b60325b4e68b99967d063934de05e3d344ac31938dbc17b58e613b202db34aa306f043f0dc7aae583a6fe7a94cb5ae68c3be99b63b4447dd36
   languageName: node
   linkType: hard
 
-"@unocss/preset-attributify@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-attributify@npm:66.13.0"
+"@unocss/preset-attributify@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-attributify@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-  checksum: 10c0/3e4068e676d6e19e234f60101cf91aa06ae7b0dc7e23fab18153b56f70fcf8b9b699eeb71aedbdc7191f47a3af09627ebdbf8b6384ca47974eb3bfd96fe67a20
+    "@unocss/core": "npm:66.14.0"
+  checksum: 10c0/1cd795530afab807f2fb391cbbe9a54acc16ab49638eebb3f1e147dc7067b6c70bd0d02b060edbc07137ea995ba656b8063ff99bef8028d9c54af613b4e752fd
   languageName: node
   linkType: hard
 
-"@unocss/preset-icons@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-icons@npm:66.13.0"
+"@unocss/preset-icons@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-icons@npm:66.14.0"
   dependencies:
     "@iconify/types": "npm:^2.0.0"
     "@iconify/utils": "npm:^3.1.7"
-    "@unocss/core": "npm:66.13.0"
+    "@unocss/core": "npm:66.14.0"
     ofetch: "npm:^1.5.1"
-  checksum: 10c0/613afbe2a92cc09f7ccdfea6d6ab034a3d1b966108c01679480055090ba37c2316b9938830d9895d8494cee825545aeefd2c00e12ecb0cf76652b4fd595ef613
+  checksum: 10c0/d53e1e2b530957e6014f68ccfabb9fe102ad7c65ebc4ace7feda02bd9acb166cf1993fff014dd6037c6919504ec4c1ebe39106dfb9f29a974dc894713af00518
   languageName: node
   linkType: hard
 
-"@unocss/preset-mini@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-mini@npm:66.13.0"
+"@unocss/preset-mini@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-mini@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/extractor-arbitrary-variants": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
-  checksum: 10c0/e908033589c8b3de7fc0f03536a2ffc8fbeacfb7dfe6d1f68d1af7dae72d303600c5030f88e8433ab245bed86f8eef3518893bbb559bb599143e752ca3384d34
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/extractor-arbitrary-variants": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
+  checksum: 10c0/15be7f98b7461b55a4eced28a648580029f4db45d7ddb494aaa90f215811a35472325c7dc048d8e1405bfaa2d879de59fc802251b2da5ca9a4c544480ff2f911
   languageName: node
   linkType: hard
 
-"@unocss/preset-tagify@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-tagify@npm:66.13.0"
+"@unocss/preset-tagify@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-tagify@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-  checksum: 10c0/39c646488497335a2ea97fc3693726576bf075b6afb92879430e478a1e5cef860d1569c724dbc21c7f0b5dfb7fb1e3561317bb101c5475bd01a8f51eb90d6f6a
+    "@unocss/core": "npm:66.14.0"
+  checksum: 10c0/3de2faa249dbdff8bf5cef9781a5c56c2faddaf5c58201f9c556de49ba1f93007a56262c7f8b81baea4f724880283e5b45382f3d54c7903a8b7348dfe29e5393
   languageName: node
   linkType: hard
 
-"@unocss/preset-typography@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-typography@npm:66.13.0"
+"@unocss/preset-typography@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-typography@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
-  checksum: 10c0/c71aa1bb1eaf6346dbcecd82ae2bbe3328ce537a9ae7d226e5362f05633815cbfc0a4d66567b21a348fc4f4a34777c9eb394e2412aa0e2b939789c1acbd78fd3
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
+  checksum: 10c0/a20874813857547c31fbe0fe91a04b69cc370bdbe81de858dba978f5f4d85b970c13148ce8657f48dccbb1dfb53afa788141f91086e5ce1f75130ed2335e675d
   languageName: node
   linkType: hard
 
-"@unocss/preset-uno@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-uno@npm:66.13.0"
+"@unocss/preset-uno@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-uno@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-wind3": "npm:66.13.0"
-  checksum: 10c0/cc8e6cfab8831d8b933a74098d6c6170f92046a3d890964907799b4558324039bb1c85c0b4292d32ab90b59898d2877cd573bb883ec3435928134b65831c8217
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-wind3": "npm:66.14.0"
+  checksum: 10c0/84e6359291391ea990d8518795ea38590dc6bfc6fed833317f3b399dfb29ef78283ceae377740e9331166b207dd93cff02059f9788201f369d4f8d2cc68db40b
   languageName: node
   linkType: hard
 
-"@unocss/preset-web-fonts@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-web-fonts@npm:66.13.0"
+"@unocss/preset-web-fonts@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-web-fonts@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
+    "@unocss/core": "npm:66.14.0"
     ofetch: "npm:^1.5.1"
-  checksum: 10c0/91978bbee59e8a9f44daaa86fc768b96fc34d79f0d255f2dba6acd49a7216f74c31ee9baef13cf880b98c9abcadff8521bb8a1057c9295e78ffede832e795057
+  checksum: 10c0/1efa364a871d0f45284cc6b8bfdbfeb7a7b4c142bf092e4ecf919089e2597b36bb406ee396dccf21eadeb2dbe038ba06b605d73c6d7cd87c7866da2720e490f4
   languageName: node
   linkType: hard
 
-"@unocss/preset-wind3@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-wind3@npm:66.13.0"
+"@unocss/preset-wind3@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-wind3@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-mini": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
-  checksum: 10c0/e36f72e78d9ed2ff5ad1226f4dabdb0e9e6c378f1f48ff541641d608cc468c4af1919fc10ba8bc6d555f8ffaec7cc0dd2d74b0a5009203d57b56474a5161e0d1
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-mini": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
+  checksum: 10c0/8b29554be39669759c6b03f7fa7f917e549d237de3001aa9d168c00f42a188add6c15a47f5d753e9f4ec6adcaa94d802876f49a28af75a7a10cfa9db7cc4b661
   languageName: node
   linkType: hard
 
-"@unocss/preset-wind4@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-wind4@npm:66.13.0"
+"@unocss/preset-wind4@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-wind4@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/extractor-arbitrary-variants": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
-  checksum: 10c0/d2f041a10a816707d6d84616f3694f469ec0a015bbe9ad5b9d3e9b33a17e1a4a4e50d87163387bee659b293bf71d4760b67c55da092c3ef6d4b2c7e212a86144
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/extractor-arbitrary-variants": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
+  checksum: 10c0/1c93a21806093beecb198d90923aa032b4394e2eaf9574a5b982d6c9a49af1b2eca2486de245aa777cd0962c81438ca3173b07b4a2107300ec615079b9aff302
   languageName: node
   linkType: hard
 
-"@unocss/preset-wind@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/preset-wind@npm:66.13.0"
+"@unocss/preset-wind@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/preset-wind@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-wind3": "npm:66.13.0"
-  checksum: 10c0/d5fec6959308bf109ab2862fcc6057f31f62df641303b2d475f361aaa429ba2001ef7209180939589386b40fde4413deab8472ca7e8c1dbcfc48bc81f6ad83b2
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-wind3": "npm:66.14.0"
+  checksum: 10c0/e9931c1e891d27c2a8b623ddf7251a4c0b9859ec30f5163b2a7ace610f712df8fcf20a411f6e5ba9701a6d14827013fdec385f0eae379b95a32141e7ba24ad2f
   languageName: node
   linkType: hard
 
-"@unocss/reset@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/reset@npm:66.13.0"
-  checksum: 10c0/eec224115e5c8ff26148729f947f070b679f3b265b4ec7695cc02a734ae680acc276d38fee5c639aa72b95de22f09ac9cf7281518635fdf44694189813933da2
+"@unocss/reset@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/reset@npm:66.14.0"
+  checksum: 10c0/35553eedb6c6a79ff097967715de7604e70c85f64cf586b13b50c08aa528e52b33851e42e99c88be4852db362d40cf4d43c056972b20054ddfac6299cfad7a46
   languageName: node
   linkType: hard
 
-"@unocss/rollup@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/rollup@npm:66.13.0"
+"@unocss/rollup@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/rollup@npm:66.14.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
-    "@unocss/config": "npm:66.13.0"
-    "@unocss/core": "npm:66.13.0"
+    "@unocss/config": "npm:66.14.0"
+    "@unocss/core": "npm:66.14.0"
     chokidar: "npm:^5.0.0"
-    magic-string: "npm:^1.4.4"
+    magic-string: "npm:^1.4.5"
     pathe: "npm:^2.0.3"
     tinyglobby: "npm:^0.2.17"
     unplugin-utils: "npm:^0.3.2"
@@ -5349,78 +5335,78 @@ __metadata:
       optional: true
     rollup:
       optional: true
-  checksum: 10c0/4889ae84bb25ebd9b9a0395bfc8a82719288ed3b64ef29c08c6fa5451c3e82894792053fcb463d86ec6b7b1f6db9264f27a13e88395d350910c1c6a40f984805
+  checksum: 10c0/5e38e54f8ed656b36611c3c6d654b8a0df223c913e6598c5e72d0f251c9d1a1ee61700ae08e7c3eef9cf49f24b2a9ef2780315b34b3f3fc1e20d625379d3f3e9
   languageName: node
   linkType: hard
 
-"@unocss/rule-utils@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/rule-utils@npm:66.13.0"
+"@unocss/rule-utils@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/rule-utils@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    magic-string: "npm:^1.4.4"
-  checksum: 10c0/23d4b5f5022ca114b60bff9e4d3ab1c33f11da51e38cb4ed9b3e2209b05261a680ef54fcd62ce7e0b48af63fd2a385cf940f9299f51ee3ec155c86aee67c94b9
+    "@unocss/core": "npm:66.14.0"
+    magic-string: "npm:^1.4.5"
+  checksum: 10c0/305cc85653f19b64cb86ff6be58371b5739fe264cb25b9768784109a34df3c9f28b939d9dc3a9a1b1308e31a0a9b82d81a95738b39876bb4819bc076ae45376b
   languageName: node
   linkType: hard
 
-"@unocss/transformer-attributify-jsx@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/transformer-attributify-jsx@npm:66.13.0"
+"@unocss/transformer-attributify-jsx@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/transformer-attributify-jsx@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    magic-string: "npm:^1.4.4"
+    "@unocss/core": "npm:66.14.0"
+    magic-string: "npm:^1.4.5"
     oxc-parser: "npm:^0.153.0"
     oxc-walker: "npm:^1.1.1"
-  checksum: 10c0/7a04ae91c19fc17a9d2c971cc729f28944bf969d16673b04d1e210d4b29179600b9c0474dc5dc9680cdb29e9d466ac63cc76aa569435c3d8e2b768f15a3cc34b
+  checksum: 10c0/c626bc83148733e83b728a6a39094b252bf320d0ee10a4bcb969eb40aee6d4f6b1fd1f0b26115bf40a13ee7ccdaff1f115cb0492fa472d3a6c099ef66e535cc0
   languageName: node
   linkType: hard
 
-"@unocss/transformer-compile-class@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/transformer-compile-class@npm:66.13.0"
+"@unocss/transformer-compile-class@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/transformer-compile-class@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-  checksum: 10c0/e3a3bdd746ffefea81373d2df23b0d33a4773cffd74eeb418f9e5c2cdb486155261b66e7b3d809f3e3b755e58f96a8e835fa92b879094a8a0145c5f0c9aa3e3e
+    "@unocss/core": "npm:66.14.0"
+  checksum: 10c0/defaa7833d089e1aa4c62a42a0420f9ef2dc98edb7ed874fefaa6d97de3004ab69b3906f9dfa2370ad57136a904d6acb8c8ad4f989600a4448fa55818ae7b507
   languageName: node
   linkType: hard
 
-"@unocss/transformer-directives@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/transformer-directives@npm:66.13.0"
+"@unocss/transformer-directives@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/transformer-directives@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/rule-utils": "npm:66.13.0"
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/rule-utils": "npm:66.14.0"
     css-tree: "npm:^3.2.1"
-    magic-string: "npm:^1.4.4"
-  checksum: 10c0/f46deedc35fe0e2da4025fceed6cfc2a6aa8f8ce597a495945555ce96b7f0bdee195b232452f2a2e418a71d50d42829f3de0d056284414fe48deb6f1f298aa61
+    magic-string: "npm:^1.4.5"
+  checksum: 10c0/fc0733151d0c5a62f59bc358209d59a681f11e5809d948055bf4acf7a90e2ccff36cd1c00f96bb995b3930a76bb9cb44b0d9c6806723a8ff94f0d5b742f5b228
   languageName: node
   linkType: hard
 
-"@unocss/transformer-variant-group@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/transformer-variant-group@npm:66.13.0"
+"@unocss/transformer-variant-group@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/transformer-variant-group@npm:66.14.0"
   dependencies:
-    "@unocss/core": "npm:66.13.0"
-  checksum: 10c0/6c07fc7fdf214f481255e9731985d61b56db0ca3d69180e4ec1699480ba071983b705ac3dacfe2005c2fa644b7b4cea6796c1399826b1639b1f23971a67b9ae3
+    "@unocss/core": "npm:66.14.0"
+  checksum: 10c0/73fdb3b579cc27b1ba092640775a7c841bbead1680f3493c9f3f4c848beef3db425d1295b30d9c315319901957640e3530714a759ca896c1a1e14cfa759572f2
   languageName: node
   linkType: hard
 
-"@unocss/vite@npm:66.13.0":
-  version: 66.13.0
-  resolution: "@unocss/vite@npm:66.13.0"
+"@unocss/vite@npm:66.14.0":
+  version: 66.14.0
+  resolution: "@unocss/vite@npm:66.14.0"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
-    "@unocss/config": "npm:66.13.0"
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/inspector": "npm:66.13.0"
+    "@unocss/config": "npm:66.14.0"
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/inspector": "npm:66.14.0"
     chokidar: "npm:^5.0.0"
-    magic-string: "npm:^1.4.4"
+    magic-string: "npm:^1.4.5"
     pathe: "npm:^2.0.3"
     tinyglobby: "npm:^0.2.17"
     unplugin-utils: "npm:^0.3.2"
   peerDependencies:
     vite: ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0 || ^8.0.0-0
-  checksum: 10c0/cd2fea1a458733536fdb18b0c8792f13dcdaa469a353e8ae5d96d28ea2e64ef63bfb6df82d1b737397b4649f73a70624effb0b14ee9f9356020cc3e8995e8249
+  checksum: 10c0/4a47974b12d9511e420c23d0b2b7261129718f5a2df591dfacfd03bf651d184d7b91eea7d8c7d1c54cc8f75e22f683566aba3b5a8406a14a46057c7277115cd9
   languageName: node
   linkType: hard
 
@@ -5677,52 +5663,52 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/coverage-v8@npm:5.1.0":
-  version: 5.1.0
-  resolution: "@vitest/coverage-v8@npm:5.1.0"
+"@vitest/coverage-v8@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/coverage-v8@npm:5.1.2"
   dependencies:
     "@bcoe/v8-coverage": "npm:^1.0.2"
-    "@vitest/istanbul-lib-coverage": "npm:^2.1.0"
-    "@vitest/istanbul-lib-report": "npm:^2.1.0"
-    ast-v8-to-istanbul: "npm:^1.0.7"
+    "@vitest/istanbul-lib-coverage": "npm:^2.1.1"
+    "@vitest/istanbul-lib-report": "npm:^2.1.1"
+    ast-v8-to-istanbul: "npm:^1.0.8"
     magicast: "npm:^0.5.5"
     obug: "npm:^3.0.0"
     std-env: "npm:^4.3.0"
     tinyrainbow: "npm:^3.2.0"
   peerDependencies:
-    "@vitest/browser": 5.1.0
-    vitest: 5.1.0
+    "@vitest/browser": 5.1.2
+    vitest: 5.1.2
   peerDependenciesMeta:
     "@vitest/browser":
       optional: true
-  checksum: 10c0/dc6f680a9bed5dca4eb64259b7195db77cedf8c01fc47e47529c9590a9d6ab3b0165ea60ca663b2dd7a44bcd5b4d1e01fd3285f2efab3f2697b3d4823a5527a7
+  checksum: 10c0/3c6e19941b450d8f3f085c07028e184be144d226aa74b5335c8f71cdb36ff7c81dae282b93dea5675b132399470729800acd9f5d5dc4e95c03bea635b628a697
   languageName: node
   linkType: hard
 
-"@vitest/istanbul-lib-coverage@npm:2.1.1, @vitest/istanbul-lib-coverage@npm:^2.1.0":
-  version: 2.1.1
-  resolution: "@vitest/istanbul-lib-coverage@npm:2.1.1"
-  checksum: 10c0/40585c38468dd721017b9d191f0defe597fad4ed993169dfcd0a74ea9d3873d49ec5a3f74dfcf3eeef3342e09a315bf6a79a2f595831929a44a7054294b4434b
+"@vitest/istanbul-lib-coverage@npm:2.2.0, @vitest/istanbul-lib-coverage@npm:^2.1.1":
+  version: 2.2.0
+  resolution: "@vitest/istanbul-lib-coverage@npm:2.2.0"
+  checksum: 10c0/34d549a53890967d7e0a5ce53c86710a11928ac992bac112d1c91775f88b4695d092d68075090c38a044f2c208411d32ffa3b31e41e1907fc7cd5de575b1dc85
   languageName: node
   linkType: hard
 
-"@vitest/istanbul-lib-report@npm:^2.1.0":
-  version: 2.1.1
-  resolution: "@vitest/istanbul-lib-report@npm:2.1.1"
+"@vitest/istanbul-lib-report@npm:^2.1.1":
+  version: 2.2.0
+  resolution: "@vitest/istanbul-lib-report@npm:2.2.0"
   dependencies:
-    "@vitest/istanbul-lib-coverage": "npm:2.1.1"
-  checksum: 10c0/deb12f36ceef5ba0b8482551ad8951c0abafcb0377f583e3b7d4c79c58bf3f733dff83e3a75e9112afed1ba77b78cefe8681a2fd39a1f847c521507fe6c5e5a7
+    "@vitest/istanbul-lib-coverage": "npm:2.2.0"
+  checksum: 10c0/baea41c7e56292ca3655b4f270b1ebb7add10adf8d8237bd911f46b516d33675f25e433b91608543b8c3398a9232f17c89f8dc84d7b1ed8329d95a0a362396be
   languageName: node
   linkType: hard
 
-"@vitest/mocker@npm:5.1.0":
-  version: 5.1.0
-  resolution: "@vitest/mocker@npm:5.1.0"
+"@vitest/mocker@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/mocker@npm:5.1.2"
   dependencies:
     "@jridgewell/trace-mapping": "npm:0.3.31"
-    "@vitest/spy": "npm:5.1.0"
+    "@vitest/spy": "npm:5.1.2"
     estree-walker: "npm:^3.0.3"
-    magic-string: "npm:^1.4.3"
+    magic-string: "npm:^1.4.5"
   peerDependencies:
     msw: ^2.4.9 || ^3.0.0
     vite: ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -5731,14 +5717,14 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10c0/b180d01dfcd6fe7065c1415814890bf062f73af2f7de41b1d0c97f22437b6722b39d96567b54081037b04a1e16dc96512aeaa1cff1fe9de94d8b7d2f75001f64
+  checksum: 10c0/2bf0ce051389c272332fc5c14b100e8c364e3e2829c0434d747125a6256fbca12c88e715c1d690aced3de8fc8a13d36bd8eb0bee6e002750292e55117ba141e2
   languageName: node
   linkType: hard
 
-"@vitest/spy@npm:5.1.0":
-  version: 5.1.0
-  resolution: "@vitest/spy@npm:5.1.0"
-  checksum: 10c0/6f57b9b0cf8fcf65f89cbe7f7688ee87b2bd64d8678d888c6ea5542b66efe041a0c2be6268de89ced0ee29c685b13d4e925b2e791be435e84236cc6d0394feb6
+"@vitest/spy@npm:5.1.2":
+  version: 5.1.2
+  resolution: "@vitest/spy@npm:5.1.2"
+  checksum: 10c0/9388eb19eb81b8283be32810c2f859853eb81386d58c8afefa2e434dc520c2bf54ec9d5c3eae24ef7dbdc0ff36c3ce2a950ee766128471a03717f5cda512c7e5
   languageName: node
   linkType: hard
 
@@ -6064,7 +6050,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/shared@npm:3.5.45, @vue/shared@npm:^3.5.0, @vue/shared@npm:^3.5.22, @vue/shared@npm:^3.5.43, @vue/shared@npm:^3.5.44":
+"@vue/shared@npm:3.5.45, @vue/shared@npm:^3.5.0, @vue/shared@npm:^3.5.22, @vue/shared@npm:^3.5.44":
   version: 3.5.45
   resolution: "@vue/shared@npm:3.5.45"
   checksum: 10c0/19db97b4dcefe751462b13d4f9a7685833fc5f9817122979542ae42e4f18e0cf7bb828e7561b220c5ba48983fb4d1a17894e57f5a8b0de389a40a376ec2f9dac
@@ -6088,25 +6074,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vueuse/core@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/core@npm:15.0.0"
+"@vueuse/core@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/core@npm:15.1.0"
   dependencies:
-    "@types/web-bluetooth": "npm:^0.0.21"
-    "@vueuse/metadata": "npm:15.0.0"
-    "@vueuse/shared": "npm:15.0.0"
+    "@types/web-bluetooth": "npm:^0.0.22"
+    "@vueuse/metadata": "npm:15.1.0"
+    "@vueuse/shared": "npm:15.1.0"
   peerDependencies:
     vue: ^3.5.0
-  checksum: 10c0/3691ae6db4e2f03afba1d78c2188b840cb3f9faf98c8abcf1c0be5aa1e533043d8399ce992871f681c8d305c736718b68d7887c1443ab87dfdcf34f2ac53bf87
+  checksum: 10c0/43763194cdade7cd53c30a093cd7387e88a0e9f5d74e91230b93374e6518e1e996c5f1368e367ca37bd47212dca56c39440fd54d251512e1aa4f1811ab49cecb
   languageName: node
   linkType: hard
 
-"@vueuse/integrations@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/integrations@npm:15.0.0"
+"@vueuse/integrations@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/integrations@npm:15.1.0"
   dependencies:
-    "@vueuse/core": "npm:15.0.0"
-    "@vueuse/shared": "npm:15.0.0"
+    "@vueuse/core": "npm:15.1.0"
+    "@vueuse/shared": "npm:15.1.0"
   peerDependencies:
     async-validator: ^4
     axios: ^1
@@ -6146,49 +6132,49 @@ __metadata:
       optional: true
     universal-cookie:
       optional: true
-  checksum: 10c0/01808600bd366053c0b830c42857ae0e5049dd9a024d6624d861b7137223831da6ac6b9f16ea2e2addcbb44f380c65e38cd0dd34b0723a4c5cb0ee90e0c26d25
+  checksum: 10c0/b330999a3190b6fdf703ea97910ab491f69732e96a15d5bffcf27f600f133213c461d3cb3b5d099eecda1cff987b60b941c8c9ce30579d03d897f583b8a2710a
   languageName: node
   linkType: hard
 
-"@vueuse/math@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/math@npm:15.0.0"
+"@vueuse/math@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/math@npm:15.1.0"
   dependencies:
-    "@vueuse/shared": "npm:15.0.0"
+    "@vueuse/shared": "npm:15.1.0"
   peerDependencies:
     vue: ^3.5.0
-  checksum: 10c0/d89fc9bd03adf28f99273e1c3aaeb7257f38119874a1a02929d9e506c0ad10506d1b5237288566fc0c53fc9d4c486f5149ce870ba385bf4ae4978bd52ba96200
+  checksum: 10c0/c2fa3c19c2ff235f6e296065f3b0e6f7ccfc82b6da52c2a648be7dd6df51700cad3ee27305c63a0672ae6ea5ad39c4af4a2661913b8f8e6d1419025d4af2ab8e
   languageName: node
   linkType: hard
 
-"@vueuse/metadata@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/metadata@npm:15.0.0"
-  checksum: 10c0/ffcdd271e976b2637cfb48947ce51d26319b78924ab82cd98fa21fd78b2f071b923f1e9a9ea807d009f40bf8ae5b4da64884bd7b6ae6d927ca9e1230d6f39bb1
+"@vueuse/metadata@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/metadata@npm:15.1.0"
+  checksum: 10c0/dfbc4b9c3c97e70dc2c4505a6b604af5b5d16a5d02296e7881c9cc73bf1432d664fa6cd9e294edf251a87ae26a2af3d14529336dbd4a8c2ba450ebad3004e39f
   languageName: node
   linkType: hard
 
-"@vueuse/nuxt@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/nuxt@npm:15.0.0"
+"@vueuse/nuxt@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/nuxt@npm:15.1.0"
   dependencies:
-    "@nuxt/kit": "npm:^4.5.2"
-    "@vueuse/core": "npm:15.0.0"
-    "@vueuse/metadata": "npm:15.0.0"
-    local-pkg: "npm:^1.2.1"
+    "@nuxt/kit": "npm:^4.6.4"
+    "@vueuse/core": "npm:15.1.0"
+    "@vueuse/metadata": "npm:15.1.0"
+    local-pkg: "npm:^2.0.0"
   peerDependencies:
     nuxt: ^3.0.0 || ^4.0.0-0 || ^5.0.0-0
     vue: ^3.5.0
-  checksum: 10c0/8d0b37d8760688e77e10ade6cc9ad0e5d4592bcd38f5e7cc20e550ca150b824dd1b50975b6b2b005f60f87d4ec0e3a3fa1610e7db1a0c0655fec994f2e7468e0
+  checksum: 10c0/bbb16d781797018278bfdb7e5d730301e6492e7cb7658d015dc3071ffa53bd715dbc258ff362dacc1881047c431f9f15da3f5d30d910edd7ebab997dae20a520
   languageName: node
   linkType: hard
 
-"@vueuse/shared@npm:15.0.0":
-  version: 15.0.0
-  resolution: "@vueuse/shared@npm:15.0.0"
+"@vueuse/shared@npm:15.1.0":
+  version: 15.1.0
+  resolution: "@vueuse/shared@npm:15.1.0"
   peerDependencies:
     vue: ^3.5.0
-  checksum: 10c0/59860a10ca4831172fec33daa6f4ed10b869cc0604c6bca74d8a1fabcdb4a74fa5126694fac08d670e7c13d08f3a5d7487ae18eb299988c8e34d699cca86efaa
+  checksum: 10c0/54e0fd1a805b48500a7e0d212addf4cafee8b23fedb6569c8b55636459ed8476420d91b1a1744659271517107ec7b1be14676a5bfbbd1a92a8a2b4821a3332f1
   languageName: node
   linkType: hard
 
@@ -6267,27 +6253,27 @@ __metadata:
     "@somushq/vue3-friendly-captcha": "npm:1.0.2"
     "@tailwindcss/vite": "npm:4.3.5"
     "@testing-library/vue": "npm:8.1.0"
-    "@tiptap/core": "npm:3.35.1"
-    "@tiptap/extension-link": "npm:3.35.1"
-    "@tiptap/extension-mention": "npm:3.35.1"
-    "@tiptap/extension-placeholder": "npm:3.35.1"
-    "@tiptap/extensions": "npm:3.35.1"
-    "@tiptap/pm": "npm:3.35.1"
-    "@tiptap/starter-kit": "npm:3.35.1"
-    "@tiptap/suggestion": "npm:3.35.1"
-    "@tiptap/vue-3": "npm:3.35.1"
+    "@tiptap/core": "npm:3.35.2"
+    "@tiptap/extension-link": "npm:3.35.2"
+    "@tiptap/extension-mention": "npm:3.35.2"
+    "@tiptap/extension-placeholder": "npm:3.35.2"
+    "@tiptap/extensions": "npm:3.35.2"
+    "@tiptap/pm": "npm:3.35.2"
+    "@tiptap/starter-kit": "npm:3.35.2"
+    "@tiptap/suggestion": "npm:3.35.2"
+    "@tiptap/vue-3": "npm:3.35.2"
     "@types/geojson": "npm:7946.0.16"
     "@types/node": "npm:26.6.6"
     "@types/zxcvbn": "npm:4.4.5"
-    "@unocss/reset": "npm:66.13.0"
+    "@unocss/reset": "npm:66.14.0"
     "@vee-validate/zod": "npm:4.15.1"
-    "@vitest/coverage-v8": "npm:5.1.0"
+    "@vitest/coverage-v8": "npm:5.1.2"
     "@vue/devtools-api": "npm:8.2.1"
     "@vue/test-utils": "npm:2.5.1"
-    "@vueuse/core": "npm:15.0.0"
-    "@vueuse/integrations": "npm:15.0.0"
-    "@vueuse/math": "npm:15.0.0"
-    "@vueuse/nuxt": "npm:15.0.0"
+    "@vueuse/core": "npm:15.1.0"
+    "@vueuse/integrations": "npm:15.1.0"
+    "@vueuse/math": "npm:15.1.0"
+    "@vueuse/nuxt": "npm:15.1.0"
     autoprefixer: "npm:10.6.2"
     axe-core: "npm:4.14.0"
     axe-html-reporter: "npm:2.2.11"
@@ -6328,12 +6314,12 @@ __metadata:
     tippy.js: "npm:6.3.7"
     tiptap-markdown: "npm:0.9.0"
     typescript: "npm:6.0.3"
-    unocss: "npm:66.13.0"
+    unocss: "npm:66.14.0"
     uuid: "npm:14.0.3"
     v-calendar: "npm:3.1.2"
     vee-validate: "npm:4.15.1"
     vite: "npm:8.3.8"
-    vitest: "npm:5.1.0"
+    vitest: "npm:5.1.2"
     vue: "npm:3.5.45"
     vue-eslint-parser: "npm:10.4.2"
     vue-i18n: "npm:11.4.24"
@@ -6529,14 +6515,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ast-v8-to-istanbul@npm:^1.0.7":
-  version: 1.0.7
-  resolution: "ast-v8-to-istanbul@npm:1.0.7"
+"ast-v8-to-istanbul@npm:^1.0.8":
+  version: 1.1.1
+  resolution: "ast-v8-to-istanbul@npm:1.1.1"
   dependencies:
     "@jridgewell/trace-mapping": "npm:^0.3.31"
     estree-walker: "npm:^3.0.3"
-    js-tokens: "npm:^10.0.0"
-  checksum: 10c0/c6bbfbf8b8adc8d793f8d10fbf9bcb25b0c65f2faa73ec1e41d2937a9c18327167b9395134943a4814dd3d095d2453b2f0f71a5d33aecd808ac4725c23e69918
+    js-tokens: "npm:^10.0.2"
+  checksum: 10c0/c5af2c60d9c6aba6f9cfdbfb6db7b2fe23af213522851c4602f3e722f6a4e8a3e4ce3280e96690e27fda468debc0bbc4f00bbc45efc9db1910da285961a3bedc
   languageName: node
   linkType: hard
 
@@ -6909,6 +6895,13 @@ __metadata:
   version: 7.1.0
   resolution: "cac@npm:7.1.0"
   checksum: 10c0/8bfeef75404cf7d1799abdf6e07b276f3bb646caacdef4d492c64dcff6d4277ec81254612343d041e00ede588fd57117d1a46238b6db18770461dcb2cb1f7487
+  languageName: node
+  linkType: hard
+
+"cac@npm:^7.1.1":
+  version: 7.1.1
+  resolution: "cac@npm:7.1.1"
+  checksum: 10c0/36a38c213019582b1fd14cf381477cb55be1a7c1a59dd78c86c943f2a7afde5d23ce4b12b9a976d2290c1554d6bd96f553b71362bb459c711bf5c5f99a910ac7
   languageName: node
   linkType: hard
 
@@ -7640,6 +7633,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"devframe@npm:1.2.6":
+  version: 1.2.6
+  resolution: "devframe@npm:1.2.6"
+  dependencies:
+    crossws: "npm:^0.4.12"
+    h3: "npm:^2.0.1"
+    nostics: "npm:^1.3.0"
+    pathe: "npm:^2.0.3"
+  peerDependencies:
+    "@devframes/agentic": 1.2.6
+    cac: ^7.0.0
+  peerDependenciesMeta:
+    "@devframes/agentic":
+      optional: true
+    cac:
+      optional: true
+  bin:
+    devframe: ./bin/devframe.mjs
+  checksum: 10c0/bb853ed633fb97f15f383df49addd862eaf45dcce98cf3fac375020c454e300191b4cdc0eda64eb31f9f1ce8c7b484e955c43950dc23e18e6a4bc6a2fdf00a9c
+  languageName: node
+  linkType: hard
+
 "devframe@npm:^1.0.0":
   version: 1.2.0
   resolution: "devframe@npm:1.2.0"
@@ -7662,7 +7677,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"devframe@npm:^1.2.6, devframe@npm:^1.3.5, devframe@npm:^1.4.0":
+"devframe@npm:^1.3.5, devframe@npm:^1.4.0":
   version: 1.4.0
   resolution: "devframe@npm:1.4.0"
   dependencies:
@@ -9302,6 +9317,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"h3@npm:^2.0.1":
+  version: 2.1.1
+  resolution: "h3@npm:2.1.1"
+  dependencies:
+    rou3: "npm:^1.0.0"
+    srvx: "npm:^1.0.10"
+  peerDependencies:
+    crossws: ^0.4.12
+    ocache: ">=0.3.0"
+  peerDependenciesMeta:
+    crossws:
+      optional: true
+    ocache:
+      optional: true
+  bin:
+    h3: ./bin/h3.mjs
+  checksum: 10c0/12b7439529ba8e913a019f4f9cd3665cae472b43d52201083f17d28561ba94d594d301dbb6ed6f13eacabb9d71f4168bb55bb7a02f266eb91ec78c75535c68e4
+  languageName: node
+  linkType: hard
+
 "h3@npm:^2.0.1-rc.32":
   version: 2.0.1-rc.32
   resolution: "h3@npm:2.0.1-rc.32"
@@ -10061,6 +10096,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-tokens@npm:^10.0.2":
+  version: 10.0.3
+  resolution: "js-tokens@npm:10.0.3"
+  checksum: 10c0/e57d219264d95f7dbb55c38d1cd2cb03159f313500dc518d1ad5e96c50bda8333209e3376f90f874069b205f4201366297d66a7764bc9b6c684453e25a9a22d0
+  languageName: node
+  linkType: hard
+
 "js-tokens@npm:^4.0.0":
   version: 4.0.0
   resolution: "js-tokens@npm:4.0.0"
@@ -10548,7 +10590,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"magic-string@npm:^1.0.0, magic-string@npm:^1.1.0, magic-string@npm:^1.2.0, magic-string@npm:^1.4.3":
+"magic-string@npm:^1.0.0, magic-string@npm:^1.1.0, magic-string@npm:^1.2.0":
   version: 1.4.3
   resolution: "magic-string@npm:1.4.3"
   dependencies:
@@ -10557,7 +10599,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"magic-string@npm:^1.2.3, magic-string@npm:^1.3.1, magic-string@npm:^1.4.4, magic-string@npm:^1.4.5":
+"magic-string@npm:^1.2.3, magic-string@npm:^1.3.1, magic-string@npm:^1.4.5":
   version: 1.4.5
   resolution: "magic-string@npm:1.4.5"
   dependencies:
@@ -13459,6 +13501,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"srvx@npm:^1.0.10":
+  version: 1.0.10
+  resolution: "srvx@npm:1.0.10"
+  bin:
+    srvx: ./bin/srvx.mjs
+  checksum: 10c0/97d9b152013d9bb89f0a03245c76348afacf8668207dad8f22bf085a6c47fcf104b0bc78ea2d6d4ae2af50be0fb6001ea250b46b0f9f2a1798fdf2dd2e67d1e9
+  languageName: node
+  linkType: hard
+
 "srvx@npm:^1.0.6, srvx@npm:^1.0.8":
   version: 1.0.8
   resolution: "srvx@npm:1.0.8"
@@ -13802,10 +13853,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinybench@npm:^6.2.2":
-  version: 6.2.2
-  resolution: "tinybench@npm:6.2.2"
-  checksum: 10c0/f0e6391f4ca86875ce5a64510696323aa841c10495fdd1c6ca530457c7e77f2b3aa82d9d6f1553126420062b1008607257677ce2b25ff1948732a79d7a56514a
+"tinybench@npm:^6.2.3":
+  version: 6.2.5
+  resolution: "tinybench@npm:6.2.5"
+  checksum: 10c0/35813c7ab9837f7a4b7429526ed09e56e843e4b1e5e2a298d352b9f09003aae58c8668945c573d741d282b826f3239f8ea8a95bdf02cd856c023b922da7a7068
   languageName: node
   linkType: hard
 
@@ -14277,32 +14328,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unocss@npm:66.13.0":
-  version: 66.13.0
-  resolution: "unocss@npm:66.13.0"
+"unocss@npm:66.14.0":
+  version: 66.14.0
+  resolution: "unocss@npm:66.14.0"
   dependencies:
-    "@unocss/cli": "npm:66.13.0"
-    "@unocss/core": "npm:66.13.0"
-    "@unocss/preset-attributify": "npm:66.13.0"
-    "@unocss/preset-icons": "npm:66.13.0"
-    "@unocss/preset-mini": "npm:66.13.0"
-    "@unocss/preset-tagify": "npm:66.13.0"
-    "@unocss/preset-typography": "npm:66.13.0"
-    "@unocss/preset-uno": "npm:66.13.0"
-    "@unocss/preset-web-fonts": "npm:66.13.0"
-    "@unocss/preset-wind": "npm:66.13.0"
-    "@unocss/preset-wind3": "npm:66.13.0"
-    "@unocss/preset-wind4": "npm:66.13.0"
-    "@unocss/rollup": "npm:66.13.0"
-    "@unocss/transformer-attributify-jsx": "npm:66.13.0"
-    "@unocss/transformer-compile-class": "npm:66.13.0"
-    "@unocss/transformer-directives": "npm:66.13.0"
-    "@unocss/transformer-variant-group": "npm:66.13.0"
-    "@unocss/vite": "npm:66.13.0"
+    "@unocss/cli": "npm:66.14.0"
+    "@unocss/core": "npm:66.14.0"
+    "@unocss/preset-attributify": "npm:66.14.0"
+    "@unocss/preset-icons": "npm:66.14.0"
+    "@unocss/preset-mini": "npm:66.14.0"
+    "@unocss/preset-tagify": "npm:66.14.0"
+    "@unocss/preset-typography": "npm:66.14.0"
+    "@unocss/preset-uno": "npm:66.14.0"
+    "@unocss/preset-web-fonts": "npm:66.14.0"
+    "@unocss/preset-wind": "npm:66.14.0"
+    "@unocss/preset-wind3": "npm:66.14.0"
+    "@unocss/preset-wind4": "npm:66.14.0"
+    "@unocss/rollup": "npm:66.14.0"
+    "@unocss/transformer-attributify-jsx": "npm:66.14.0"
+    "@unocss/transformer-compile-class": "npm:66.14.0"
+    "@unocss/transformer-directives": "npm:66.14.0"
+    "@unocss/transformer-variant-group": "npm:66.14.0"
+    "@unocss/vite": "npm:66.14.0"
   peerDependencies:
-    "@unocss/astro": 66.13.0
-    "@unocss/postcss": 66.13.0
-    "@unocss/webpack": 66.13.0
+    "@unocss/astro": 66.14.0
+    "@unocss/postcss": 66.14.0
+    "@unocss/webpack": 66.14.0
   peerDependenciesMeta:
     "@unocss/astro":
       optional: true
@@ -14310,7 +14361,7 @@ __metadata:
       optional: true
     "@unocss/webpack":
       optional: true
-  checksum: 10c0/a54671f17e23907f3d309202ccd2869c153cdfadfda5fc16656d3298852162b9c15e9a382952b8a8d1751b48adb62f55e689801fb2927ea8324119c104704f1b
+  checksum: 10c0/7ff203716ea42b0264255829933e36d67d1a12c99a018e806922c8af77ebdd3a8399577cf2efbcdfd9f925e2cbc6d90b17e988dcd41be1fe26488dd672b713d4
   languageName: node
   linkType: hard
 
@@ -15029,20 +15080,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vitest@npm:5.1.0":
-  version: 5.1.0
-  resolution: "vitest@npm:5.1.0"
+"vitest@npm:5.1.2":
+  version: 5.1.2
+  resolution: "vitest@npm:5.1.2"
   dependencies:
     "@types/chai": "npm:^5.2.2"
-    "@vitest/mocker": "npm:5.1.0"
+    "@vitest/mocker": "npm:5.1.2"
     chai: "npm:^6.3.0"
     es-module-lexer: "npm:^2.3.2"
     expect-type: "npm:^1.4.0"
-    magic-string: "npm:^1.4.3"
+    magic-string: "npm:^1.4.5"
     obug: "npm:^3.0.0"
     picomatch: "npm:^4.0.7"
     std-env: "npm:^4.3.0"
-    tinybench: "npm:^6.2.2"
+    tinybench: "npm:^6.2.3"
     tinyexec: "npm:^1.3.1"
     tinyglobby: "npm:^0.2.17"
     why-is-node-running: "npm:3.2.1"
@@ -15050,12 +15101,12 @@ __metadata:
     "@edge-runtime/vm": "*"
     "@opentelemetry/api": ^1.9.0
     "@types/node": ^22.0.0 || >=24.0.0
-    "@vitest/browser-playwright": 5.1.0
-    "@vitest/browser-preview": 5.1.0
+    "@vitest/browser-playwright": 5.1.2
+    "@vitest/browser-preview": 5.1.2
     "@vitest/browser-webdriverio": ^5.0.0-beta.5 || >=5.0.0
-    "@vitest/coverage-istanbul": 5.1.0
-    "@vitest/coverage-v8": 5.1.0
-    "@vitest/ui": 5.1.0
+    "@vitest/coverage-istanbul": 5.1.2
+    "@vitest/coverage-v8": 5.1.2
+    "@vitest/ui": 5.1.2
     happy-dom: "*"
     jsdom: "*"
     vite: ^6.4.0 || ^7.0.0 || ^8.0.0
@@ -15086,7 +15137,7 @@ __metadata:
       optional: false
   bin:
     vitest: ./vitest.mjs
-  checksum: 10c0/c1be6065fe9fa73ceef69b4fbd245938c4654ba429066b9283e09527ada3e1c91aa03c2b8520b444af4027e1a8a1ca388dbb6b7b3c973582d053b67ffeeac11c
+  checksum: 10c0/4f29cea4aa8e056ab1200708b423ad7cb2dfeaad0b80b3b49bdcb9f4064180f1cd09c2916035c7619135d0cd4d087c55fb6e7db5e4077a58fcb297fb44ffd77c
   languageName: node
   linkType: hard
 
