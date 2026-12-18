@@ -31,42 +31,48 @@ test.describe(
   () => {
     test.setTimeout(60000); // increased timeout for slow dev mode loading
 
-    test("Organization About Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization About Page has no detectable accessibility issues",
+      { tag: "@OA-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization About Page",
-          page,
-          testInfo
-        );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization About Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
-    test("User can share the organization page", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { shareModal } = organizationPage;
+    test(
+      "User can share the organization page",
+      { tag: "@OA-INT-03" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { shareModal } = organizationPage;
 
-      await withTestStep(testInfo, "Open share modal", async () => {
-        await organizationPage.shareButton.click();
-        await expect(shareModal.modal).toBeVisible();
-      });
-      await withTestStep(testInfo, "Close share modal", async () => {
-        const closeModalButton = shareModal.closeButton(shareModal.modal);
-        await expect(closeModalButton).toBeVisible();
-        await closeModalButton.click({ force: true });
-        await expect(shareModal.modal).not.toBeVisible();
-      });
-    });
+        await withTestStep(testInfo, "Open share modal", async () => {
+          await organizationPage.shareButton.click();
+          await expect(shareModal.modal).toBeVisible();
+        });
+        await withTestStep(testInfo, "Close share modal", async () => {
+          const closeModalButton = shareModal.closeButton(shareModal.modal);
+          await expect(closeModalButton).toBeVisible();
+          await closeModalButton.click({ force: true });
+          await expect(shareModal.modal).not.toBeVisible();
+        });
+      }
+    );
   }
 );

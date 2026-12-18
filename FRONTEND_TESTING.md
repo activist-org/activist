@@ -10,6 +10,15 @@
   - [Best Practices](#best-practices)
   - [Flaky Tests](#flaky-tests)
   - [Checking E2E coverage](#checking-e2e-coverage)
+    - [Quick reference](#quick-reference)
+    - [How it works](#how-it-works)
+    - [If you added or changed a feature](#if-you-added-or-changed-a-feature)
+    - [If you are writing tests](#if-you-are-writing-tests)
+    - [If the coverage check fails](#if-the-coverage-check-fails)
+    - [Behaviors that cannot be tested yet](#behaviors-that-cannot-be-tested-yet)
+    - [How to read an id](#how-to-read-an-id)
+    - [Where the results go](#where-the-results-go)
+    - [Known limitations](#known-limitations)
 - [Component and Unit Tests](#component-and-unit-tests)
 
 ## End to End Tests
@@ -156,27 +165,167 @@ await expect(myCard).not.toBeVisible();
 
 ### Checking E2E coverage
 
-To see which application routes are covered by the E2E test suite, run the coverage script from the `frontend/` directory:
+E2E coverage here means: for each behavior we care about, is there a test that proves it works? Opening a page is not enough. "An admin can delete an FAQ entry" is covered only when a test actually does that.
 
-```bash
-# Terminal output (colored, with coverage summary):
-node test-e2e/scripts/e2e-coverage.mjs
+In short:
 
-# GitHub-flavored markdown (for pasting into issues or PRs):
-node test-e2e/scripts/e2e-coverage.mjs --markdown
+- The list of behaviors lives in [`frontend/test-e2e/e2e-coverage/catalog/`](frontend/test-e2e/e2e-coverage/catalog/). Each behavior has an id such as `EF-CRUD-01`.
+- A test claims a behavior by carrying its id as a Playwright tag: `{ tag: "@EF-CRUD-01" }`.
+- A report shows which behaviors still have no test, and a check warns when a pull request removes a test that a behavior relied on.
 
-# Only show uncovered testable routes:
-node test-e2e/scripts/e2e-coverage.mjs --uncovered
+#### Quick reference
 
-# Machine-readable JSON output:
-node test-e2e/scripts/e2e-coverage.mjs --json
+Run these from `frontend/`:
+
+| I want to... | Command |
+|--------------|---------|
+| See which behaviors have no test yet | `yarn test:e2e:coverage` |
+| See every behavior and the tests behind it | `yarn test:e2e:coverage --verbose` |
+| Record a behavior that needs a test | `yarn test:e2e:coverage --new` |
+| Check that my branch did not lose a test | `yarn test:e2e:coverage:gate` |
+| Run only the tests for one behavior | `yarn playwright test --grep @EF-CRUD-01` |
+| List every area and kind code | `yarn test:e2e:coverage --help` |
+
+None of these start a browser or need the backend.
+
+#### How it works
+
+Each line of the catalog is one behavior, written as a plain sentence about what a user can do or see:
+
+```js
+c("EF-CRUD-01", "An admin can add, edit and delete FAQ entries"),
+//  id            the behavior
 ```
 
-The script distinguishes between:
+Write the sentence so someone new to the code understands it without opening a test: "An admin can add, edit and delete FAQ entries", not "Full CRUD".
 
-- **Covered routes** — routes with at least one `goto`, `waitForURL`, or `toHaveURL` assertion in specs, actions, or page objects
-- **Stub routes** — pages marked `:underDevelopment="true"` with no implemented UI (excluded from the testable coverage calculation)
-- **Uncovered testable routes** — implemented routes that have no E2E coverage yet
+A test claims the behavior with a tag. A tag on `test.describe` applies to every test inside it, and a test can carry several tags in a list:
+
+```ts
+test("User can manage FAQ entries", { tag: "@EF-CRUD-01" }, async ({ page }) => {
+  // ...
+});
+
+test("Page has no accessibility issues", { tag: ["@accessibility", "@EF-A11Y-01"] }, async ({ page }) => {
+  // ...
+});
+```
+
+Each behavior in the report is one of:
+
+| Result | Meaning |
+|--------|---------|
+| **covered** | At least one test that runs carries its tag |
+| **partial** | Every test that carries its tag is `skip` or `fixme` |
+| **missing** | No test carries its tag |
+
+#### If you added or changed a feature
+
+You do not have to write the E2E tests yourself, but please record what the feature should do, so whoever writes the tests can see the gap. Run this once per behavior:
+
+```bash
+yarn test:e2e:coverage --new
+```
+
+It asks three questions in plain words: which page, what kind of test, and what the behavior is in one sentence. For a page that is not listed yet, pick **A new area not listed here**. It then adds the row, prints the tag, and points to the spec files where similar tests already live:
+
+```text
+Added to test-e2e/e2e-coverage/catalog/events.mjs:
+  c("EF-PERM-02", "A member cannot delete an FAQ entry"),
+
+Paste this on the test that proves it:
+  { tag: "@EF-PERM-02" }
+
+Similar tests already live in:
+  test-e2e/specs/all/events/event-faq/event-faq-permissions.spec.ts
+```
+
+- **You wrote a test for it:** paste the tag onto that test.
+- **You did not:** commit the row anyway. It shows as missing until someone writes the test. Recording a gap never fails a check.
+- **You removed a feature:** delete its rows from the catalog.
+
+If you already know the codes, skip the questions: `yarn test:e2e:coverage --new EF-PERM "A member cannot delete an FAQ entry"`.
+
+#### If you are writing tests
+
+1. Run `yarn test:e2e:coverage`. The **Missing** list shows each behavior with the exact tag to paste.
+2. Write the test and paste the tag onto it.
+3. Testing something that is not listed? Run `yarn test:e2e:coverage --new` first, then use the tag it prints.
+
+If a tag has a typo or no matching row, the report stops and tells you what to fix.
+
+#### If the coverage check fails
+
+`yarn test:e2e:coverage:gate` compares your branch with `origin/main`. It fails only when a behavior that has a test on `main` has no test on your branch, and it names that behavior and the test that used to claim it:
+
+```text
+Compared with origin/main, this scenario had a test there and has none now:
+
+  Event FAQ
+    @EF-CRUD-01 An admin can add, edit and delete FAQ entries
+                was claimed by "User can manage FAQ entries" (all/events/event-faq/event-faq-page.spec.ts)
+```
+
+This usually happens when a test was deleted, rewritten without its tag, or marked `skip`. To fix it, put the tag back on a test that proves the behavior. If the feature was removed on purpose, delete its row from the catalog instead.
+
+To compare with another branch, name it, for example `yarn test:e2e:coverage:gate upstream/main`. If the check says it cannot find the branch, run `git fetch origin main` first.
+
+On pull requests, the `ci_frontend_static_analysis` workflow runs the same check and adds the result and the full report to the job summary. For now it only warns: a lost behavior shows a warning but does not block the pull request.
+
+#### Behaviors that cannot be tested yet
+
+Some behaviors are known but not testable yet, for example because the feature is still in development. List them with a reason, and they appear in the report without counting toward the percentage:
+
+```js
+c("OA-PERM-01", "Only admins see the edit buttons on the organization About page", {
+  required: false,
+  reason: "Role-based UI on organization pages is still in development.",
+}),
+```
+
+The reason is required. When the feature lands, remove `required: false` and the reason.
+
+#### How to read an id
+
+`EF-PERM-01` means:
+
+| Part | Value | Meaning |
+|------|-------|---------|
+| Area | `EF` | Event FAQ |
+| Kind of test | `PERM` | Permissions: who can see or click what |
+| Number | `01` | The first permissions behavior for that area |
+
+You do not need to memorize the codes: `--new` asks in plain words, the report spells out each code, and `--help` lists them all. The most common kinds:
+
+| Code | In plain words |
+|------|----------------|
+| `DISP` | The page loads and shows its main content |
+| `NAV` | A tab or link takes you to the right place |
+| `CRUD` | Create, edit and delete work |
+| `VAL` | Bad form input shows an error |
+| `PERM` | Each role sees the right buttons |
+| `A11Y` | The page passes an accessibility scan |
+
+Gaps in the numbers, such as no `E-INT-03` between `E-INT-02` and `E-INT-04`, are normal. Removed rows leave them behind, and the other rows keep their ids so tags in tests stay valid.
+
+#### Where the results go
+
+- **Terminal:** a short summary with the missing behaviors grouped by area.
+- **`test-results/e2e-coverage-latest.md`** (not committed): the full report. It has missing behaviors by area, behaviors that cannot be tested yet with their reasons, totals by area and kind, and a collapsible section per area listing every behavior with links to its tests.
+- **Pull requests:** the same report in the job summary of `ci_frontend_static_analysis`.
+
+Tags are read by asking Playwright to list the tests, so they count exactly as Playwright sees them. If dependencies are not installed, the tool falls back to scanning the spec files as text, which misses tags set on `test.describe`. The report says which method it used.
+
+#### Known limitations
+
+> [!NOTE]
+> The catalog is written by hand and tags are claims. The check catches obvious gaps; it does not prove that tests are good.
+
+- **The percentage counts listed behaviors, not the whole app.** A behavior nobody added to the catalog does not count either way.
+- **A tag is a claim.** Nothing checks that a tagged test really proves the behavior. Use `--verbose` or the saved report to see which tests claim each behavior, and review tags like any other code.
+- **New behaviors need a row added by hand.** The tool cannot tell that new code arrived without one.
+- **Rows can go stale.** If a feature changes, its row stays as it is until someone updates or deletes it.
+- **The pull request check only warns for now.** Maintainers can make it required by deleting `continue-on-error` from the step in `ci_frontend_static_analysis.yaml`.
 
 <sub><a href="#top">Back to top.</a></sub>
 

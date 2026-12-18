@@ -14,125 +14,133 @@ test.describe(
   "Organization Group Events Page",
   { tag: ["@desktop", "@mobile"] },
   () => {
-    test("Organization Group Events Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organization Group Events Page has no detectable accessibility issues",
+      { tag: "@GE-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Wait for lang attribute to be set",
-        async () => {
-          await expect(page.locator("html")).toHaveAttribute(
-            "lang",
-            /^[a-z]{2}(-[A-Z]{2})?$/
-          );
-        }
-      );
-
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organization Group Events Page",
-          page,
-          testInfo
+        await withTestStep(
+          testInfo,
+          "Wait for lang attribute to be set",
+          async () => {
+            await expect(page.locator("html")).toHaveAttribute(
+              "lang",
+              /^[a-z]{2}(-[A-Z]{2})?$/
+            );
+          }
         );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organization Group Events Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
+
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
     // MARK: Create
 
-    test("New event button opens create event modal", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupEventsPage } = organizationPage;
+    test(
+      "New event button opens create event modal",
+      { tag: "@GE-INT-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupEventsPage } = organizationPage;
 
-      await expect(groupEventsPage.newEventButton).toBeVisible();
-      await groupEventsPage.newEventButton.click();
+        await expect(groupEventsPage.newEventButton).toBeVisible();
+        await groupEventsPage.newEventButton.click();
 
-      const modal = page.getByTestId("modal-ModalCreateEvent");
-      await expect(modal).toBeVisible({ timeout: 10000 });
+        const modal = page.getByTestId("modal-ModalCreateEvent");
+        await expect(modal).toBeVisible({ timeout: 10000 });
 
-      await modal.getByTestId("modal-close-button").click();
-      await expect(modal).not.toBeVisible({ timeout: 5000 });
-    });
+        await modal.getByTestId("modal-close-button").click();
+        await expect(modal).not.toBeVisible({ timeout: 5000 });
+      }
+    );
 
     // MARK: Display
 
-    test("User can view group events", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const organizationPage = newOrganizationPage(page);
-      const { groupEventsPage } = organizationPage;
+    test(
+      "User can view group events",
+      { tag: "@GE-DISP-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const organizationPage = newOrganizationPage(page);
+        const { groupEventsPage } = organizationPage;
 
-      // Wait for events to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for events to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait intelligently for page to render (no arbitrary delay).
-      // Check for any of: events list, empty state, or new event button.
-      await expect(async () => {
+        // Wait intelligently for page to render (no arbitrary delay).
+        // Check for any of: events list, empty state, or new event button.
+        await expect(async () => {
+          const eventsListVisible = await groupEventsPage.eventsList
+            .isVisible()
+            .catch(() => false);
+          const emptyStateVisible = await groupEventsPage.emptyState
+            .isVisible()
+            .catch(() => false);
+          const newButtonVisible = await groupEventsPage.newEventButton
+            .isVisible()
+            .catch(() => false);
+
+          // At least one should be visible when page is ready.
+          expect(
+            eventsListVisible || emptyStateVisible || newButtonVisible
+          ).toBe(true);
+        }).toPass({
+          intervals: [200, 500],
+        });
+
+        // Check if we have events, empty state, or just the basic page structure.
         const eventsListVisible = await groupEventsPage.eventsList
           .isVisible()
           .catch(() => false);
         const emptyStateVisible = await groupEventsPage.emptyState
           .isVisible()
           .catch(() => false);
-        const newButtonVisible = await groupEventsPage.newEventButton
-          .isVisible()
-          .catch(() => false);
 
-        // At least one should be visible when page is ready.
-        expect(eventsListVisible || emptyStateVisible || newButtonVisible).toBe(
-          true
-        );
-      }).toPass({
-        intervals: [200, 500],
-      });
+        // If neither events nor empty state is visible, that's also a valid state.
+        // (the page might be loading or have no events but not show empty state).
+        if (!eventsListVisible && !emptyStateVisible) {
+          // Just verify the page loaded with the expected header elements.
+          await expect(groupEventsPage.newEventButton).toBeVisible();
+          return; // exit early since this is a valid state
+        }
 
-      // Check if we have events, empty state, or just the basic page structure.
-      const eventsListVisible = await groupEventsPage.eventsList
-        .isVisible()
-        .catch(() => false);
-      const emptyStateVisible = await groupEventsPage.emptyState
-        .isVisible()
-        .catch(() => false);
+        // Check if events exist or empty state is shown.
+        const eventCount = await groupEventsPage.getEventCount();
 
-      // If neither events nor empty state is visible, that's also a valid state.
-      // (the page might be loading or have no events but not show empty state).
-      if (!eventsListVisible && !emptyStateVisible) {
-        // Just verify the page loaded with the expected header elements.
-        await expect(groupEventsPage.newEventButton).toBeVisible();
-        return; // exit early since this is a valid state
+        if (eventCount > 0) {
+          // Verify events list is visible.
+          await expect(groupEventsPage.eventsList).toBeVisible();
+          await expect(groupEventsPage.eventCards.first()).toBeVisible();
+
+          // Verify first event has required elements.
+          const firstEventCard = groupEventsPage.getEventCard(0);
+          await expect(firstEventCard).toBeVisible();
+
+          const firstEventLink = groupEventsPage.getEventLink(0);
+          await expect(firstEventLink).toBeVisible();
+          await expect(firstEventLink).toHaveAttribute("href", /.+/);
+        } else if (emptyStateVisible) {
+          // Verify empty state is shown when no events.
+          await expect(groupEventsPage.emptyState).toBeVisible();
+          await expect(groupEventsPage.emptyStateMessage).toBeVisible();
+        }
+        // If neither events nor empty state is visible, that's also valid (handled by early return above).
       }
-
-      // Check if events exist or empty state is shown.
-      const eventCount = await groupEventsPage.getEventCount();
-
-      if (eventCount > 0) {
-        // Verify events list is visible.
-        await expect(groupEventsPage.eventsList).toBeVisible();
-        await expect(groupEventsPage.eventCards.first()).toBeVisible();
-
-        // Verify first event has required elements.
-        const firstEventCard = groupEventsPage.getEventCard(0);
-        await expect(firstEventCard).toBeVisible();
-
-        const firstEventLink = groupEventsPage.getEventLink(0);
-        await expect(firstEventLink).toBeVisible();
-        await expect(firstEventLink).toHaveAttribute("href", /.+/);
-      } else if (emptyStateVisible) {
-        // Verify empty state is shown when no events.
-        await expect(groupEventsPage.emptyState).toBeVisible();
-        await expect(groupEventsPage.emptyStateMessage).toBeVisible();
-      }
-      // If neither events nor empty state is visible, that's also valid (handled by early return above).
-    });
+    );
   }
 );

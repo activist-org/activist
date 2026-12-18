@@ -22,71 +22,75 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("List API failure shows error toast and empty state", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "List API failure shows error toast and empty state",
+      { tag: "@E-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await page.route(EVENTS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 500,
-          contentType: "application/json",
-          body: JSON.stringify({
-            detail: "E2E: events list request failed.",
-          }),
+        await page.route(EVENTS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 500,
+            contentType: "application/json",
+            body: JSON.stringify({
+              detail: "E2E: events list request failed.",
+            }),
+          });
         });
-      });
 
-      await page.goto("/events?view=list");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        /events/i
-      );
+        await page.goto("/events?view=list");
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          /events/i
+        );
 
-      const toast = errorToasts(page).first();
-      await expect(toast).toBeVisible({ timeout: 15000 });
-      await expect(toast).toContainText(/E2E: events list request failed/i);
+        const toast = errorToasts(page).first();
+        await expect(toast).toBeVisible({ timeout: 15000 });
+        await expect(toast).toContainText(/E2E: events list request failed/i);
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
-    });
-
-    test("Successful empty list shows empty state without error toast", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-
-      await page.route(EVENTS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 0,
-            next: null,
-            previous: null,
-            results: [],
-          }),
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
         });
-      });
+      }
+    );
 
-      await page.goto("/events?view=list");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        /events/i
-      );
+    test(
+      "Successful empty list shows empty state without error toast",
+      { tag: "@E-EMPTY-03" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
+        await page.route(EVENTS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 0,
+              next: null,
+              previous: null,
+              results: [],
+            }),
+          });
+        });
 
-      await expect(errorToasts(page)).toHaveCount(0);
-    });
+        await page.goto("/events?view=list");
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          /events/i
+        );
+
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
+        });
+
+        await expect(errorToasts(page)).toHaveCount(0);
+      }
+    );
   }
 );

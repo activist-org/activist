@@ -154,170 +154,182 @@ test.describe(
 
     // MARK: Location search form - empty submission
 
-    test("submitting empty search form shows required errors for all fields", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
+    test(
+      "submitting empty search form shows required errors for all fields",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
 
-      await modal.locationSearchButton.click();
+        await modal.locationSearchButton.click();
 
-      await expect(modal.locationForm).toBeVisible();
+        await expect(modal.locationForm).toBeVisible();
 
-      // FormSearchLocation.vue uses hardcoded English strings, not i18n keys.
-      await expect(modal.countrySearchError).toBeVisible();
-      await expect(modal.citySearchError).toBeVisible();
-      await expect(modal.streetSearchError).toBeVisible();
+        // FormSearchLocation.vue uses hardcoded English strings, not i18n keys.
+        await expect(modal.countrySearchError).toBeVisible();
+        await expect(modal.citySearchError).toBeVisible();
+        await expect(modal.streetSearchError).toBeVisible();
 
-      await expect(modal.countrySearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-      await expect(modal.citySearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-      await expect(modal.streetSearchError).toContainText("required", {
-        ignoreCase: true,
-      });
-    });
+        await expect(modal.countrySearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+        await expect(modal.citySearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+        await expect(modal.streetSearchError).toContainText("required", {
+          ignoreCase: true,
+        });
+      }
+    );
 
     // MARK: Location search form - partial submission
 
-    test("filling only country leaves errors on city and street", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
+    test(
+      "filling only country leaves errors on city and street",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
 
-      const countryButton = modal.locationSearchForm.getByRole("button", {
-        name: new RegExp(getEnglishText("i18n._global.country"), "i"),
-      });
-      await countryButton.click();
-      const firstCountry = page.getByRole("option").first();
-      await expect(firstCountry).toBeVisible({ timeout: 10000 });
-      await firstCountry.click();
-      await expect(page.getByRole("option").first()).toBeHidden({
-        timeout: 5000,
-      });
+        const countryButton = modal.locationSearchForm.getByRole("button", {
+          name: new RegExp(getEnglishText("i18n._global.country"), "i"),
+        });
+        await countryButton.click();
+        const firstCountry = page.getByRole("option").first();
+        await expect(firstCountry).toBeVisible({ timeout: 10000 });
+        await firstCountry.click();
+        await expect(page.getByRole("option").first()).toBeHidden({
+          timeout: 5000,
+        });
 
-      await modal.locationSearchButton.click();
+        await modal.locationSearchButton.click();
 
-      await expect(modal.countrySearchError).not.toBeVisible();
-      await expect(modal.citySearchError).toBeVisible();
-      await expect(modal.streetSearchError).toBeVisible();
-    });
+        await expect(modal.countrySearchError).not.toBeVisible();
+        await expect(modal.citySearchError).toBeVisible();
+        await expect(modal.streetSearchError).toBeVisible();
+      }
+    );
 
     // MARK: Location results - mocked results appear
 
-    test("valid search returns results as selectable radio options", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
-      await mockNominatim(page);
+    test(
+      "valid search returns results as selectable radio options",
+      { tag: "@EC-INT-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
+        await mockNominatim(page);
 
-      await fillAndSearch(modal, page, {
-        city: "Berlin",
-        street: "Unter den Linden 1",
-      });
+        await fillAndSearch(modal, page, {
+          city: "Berlin",
+          street: "Unter den Linden 1",
+        });
 
-      // FormRadioBtn renders a hidden <input type="radio"> and a <label> with
-      // the result text. The labels are technically zero-height due to the
-      // component's h-9/py-7 CSS conflict, so use toContainText on the
-      // parent container rather than toBeVisible on the individual label.
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
+        // FormRadioBtn renders a hidden <input type="radio"> and a <label> with
+        // the result text. The labels are technically zero-height due to the
+        // component's h-9/py-7 CSS conflict, so use toContainText on the
+        // parent container rather than toBeVisible on the individual label.
+        await expect(modal.locationResultsGroup).toContainText("Berlin", {
+          timeout: 10000,
+        });
 
-      await page.unrouteAll();
-    });
+        await page.unrouteAll();
+      }
+    );
 
     // MARK: Location results - submit without selecting shows Required
 
-    test("submitting without selecting a result shows Required error", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
-      await mockNominatim(page);
+    test(
+      "submitting without selecting a result shows Required error",
+      { tag: "@EC-VAL-02" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
+        await mockNominatim(page);
 
-      await fillAndSearch(modal, page, {
-        city: "Berlin",
-        street: "Unter den Linden 1",
-      });
+        await fillAndSearch(modal, page, {
+          city: "Berlin",
+          street: "Unter den Linden 1",
+        });
 
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
+        await expect(modal.locationResultsGroup).toContainText("Berlin", {
+          timeout: 10000,
+        });
 
-      // Use locationNextButton to avoid strict mode violation: the location
-      // step renders two Form submit buttons (search + picker).
-      await modal.locationNextButton.click();
+        // Use locationNextButton to avoid strict mode violation: the location
+        // step renders two Form submit buttons (search + picker).
+        await modal.locationNextButton.click();
 
-      // Still on location step - Zod rejects undefined with "Required".
-      // z.object({...}).nullable() allows null but not undefined; an unselected
-      // vee-validate radio group remains undefined, not null.
-      await expect(modal.locationForm).toBeVisible();
-      await expect(modal.locationError).toBeVisible();
-      const requiredText = getEnglishText("i18n._global.required");
-      await expect(modal.locationError).toContainText(requiredText);
+        // Still on location step - Zod rejects undefined with "Required".
+        // z.object({...}).nullable() allows null but not undefined; an unselected
+        // vee-validate radio group remains undefined, not null.
+        await expect(modal.locationForm).toBeVisible();
+        await expect(modal.locationError).toBeVisible();
+        const requiredText = getEnglishText("i18n._global.required");
+        await expect(modal.locationError).toContainText(requiredText);
 
-      await page.unrouteAll();
-    });
+        await page.unrouteAll();
+      }
+    );
 
     // MARK: Location results - selecting a result advances to time step
 
-    test("selecting a result allows advancing to the time step", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
-      await mockNominatim(page);
+    test(
+      "selecting a result allows advancing to the time step",
+      { tag: "@EC-INT-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
+        await mockNominatim(page);
 
-      await fillAndSearch(modal, page, {
-        city: "Berlin",
-        street: "Unter den Linden 1",
-      });
+        await fillAndSearch(modal, page, {
+          city: "Berlin",
+          street: "Unter den Linden 1",
+        });
 
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
-      // The radio <input> has class="hidden" and the label may be outside
-      // the modal's overflow:hidden area. Dispatching "change" directly on
-      // the input fires the Vue @change handler without viewport constraints.
-      await modal.locationResultsGroup
-        .locator("input[type=radio]")
-        .first()
-        .dispatchEvent("change");
+        await expect(modal.locationResultsGroup).toContainText("Berlin", {
+          timeout: 10000,
+        });
+        // The radio <input> has class="hidden" and the label may be outside
+        // the modal's overflow:hidden area. Dispatching "change" directly on
+        // the input fires the Vue @change handler without viewport constraints.
+        await modal.locationResultsGroup
+          .locator("input[type=radio]")
+          .first()
+          .dispatchEvent("change");
 
-      // Use locationNextButton to avoid strict mode violation (two submit
-      // buttons on this step: search form + location picker form).
-      await modal.locationNextButton.click();
+        // Use locationNextButton to avoid strict mode violation (two submit
+        // buttons on this step: search form + location picker form).
+        await modal.locationNextButton.click();
 
-      await expect(modal.timeForm).toBeVisible();
+        await expect(modal.timeForm).toBeVisible();
 
-      await page.unrouteAll();
-    });
+        await page.unrouteAll();
+      }
+    );
 
     // MARK: Location results - no results shows inline message
 
-    test("search returning no results shows the empty state message", async ({
-      page,
-    }) => {
-      const modal = newCreateEventModal(page);
-      await navigateToLocationStep(modal, page);
-      await mockNominatim(page, []);
+    test(
+      "search returning no results shows the empty state message",
+      { tag: "@EC-INT-01" },
+      async ({ page }) => {
+        const modal = newCreateEventModal(page);
+        await navigateToLocationStep(modal, page);
+        await mockNominatim(page, []);
 
-      await fillAndSearch(modal, page, {
-        city: "Nonexistent City",
-        street: "Fake Street 1",
-      });
+        await fillAndSearch(modal, page, {
+          city: "Nonexistent City",
+          street: "Fake Street 1",
+        });
 
-      await expect(modal.locationForm).toContainText(
-        /verify.*inputs.*correct|try different search/i,
-        { timeout: 10000 }
-      );
+        await expect(modal.locationForm).toContainText(
+          /verify.*inputs.*correct|try different search/i,
+          { timeout: 10000 }
+        );
 
-      await page.unrouteAll();
-    });
+        await page.unrouteAll();
+      }
+    );
   }
 );

@@ -18,17 +18,53 @@ test.beforeEach(async ({ page }) => {
 test.describe("Organizations Filter Component", { tag: "@desktop" }, () => {
   // MARK: City Filter
 
-  test("should filter organizations by city search", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "should filter organizations by city search",
+    { tag: "@O-INT-05" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    const organizationsFilter = newOrganizationsFilter(page);
+      const organizationsFilter = newOrganizationsFilter(page);
 
-    await withTestStep(
-      testInfo,
-      "Search for organizations by city",
-      async () => {
+      await withTestStep(
+        testInfo,
+        "Search for organizations by city",
+        async () => {
+          const cityInput = organizationsFilter.getCityInput();
+          await expect(cityInput).toBeVisible();
+
+          await cityInput.fill("Berlin");
+          await cityInput.blur();
+
+          await page.waitForURL(/city=Berlin/, { timeout: 5000 });
+          await expect(page).toHaveURL(/city=Berlin/);
+        }
+      );
+
+      await withTestStep(testInfo, "Clear city search", async () => {
+        const cityInput = organizationsFilter.getCityInput();
+        await cityInput.clear();
+        await cityInput.press("Enter");
+
+        await page.waitForURL((url) => !url.toString().includes("city="), {
+          timeout: 5000,
+        });
+        expect(page.url()).not.toMatch(/city=/);
+      });
+    }
+  );
+
+  // MARK: State Persistence
+
+  test(
+    "should maintain city filter state on page refresh",
+    { tag: "@O-INT-05" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
+
+      const organizationsFilter = newOrganizationsFilter(page);
+
+      await withTestStep(testInfo, "Apply city filter", async () => {
         const cityInput = organizationsFilter.getCityInput();
         await expect(cityInput).toBeVisible();
 
@@ -36,55 +72,23 @@ test.describe("Organizations Filter Component", { tag: "@desktop" }, () => {
         await cityInput.blur();
 
         await page.waitForURL(/city=Berlin/, { timeout: 5000 });
-        await expect(page).toHaveURL(/city=Berlin/);
-      }
-    );
-
-    await withTestStep(testInfo, "Clear city search", async () => {
-      const cityInput = organizationsFilter.getCityInput();
-      await cityInput.clear();
-      await cityInput.press("Enter");
-
-      await page.waitForURL((url) => !url.toString().includes("city="), {
-        timeout: 5000,
       });
-      expect(page.url()).not.toMatch(/city=/);
-    });
-  });
 
-  // MARK: State Persistence
+      await withTestStep(
+        testInfo,
+        "Refresh page and verify city filter persists",
+        async () => {
+          await page.reload();
 
-  test("should maintain city filter state on page refresh", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+          await expect(page).toHaveURL(/city=Berlin/);
 
-    const organizationsFilter = newOrganizationsFilter(page);
+          const sidebarLeft = newSidebarLeft(page);
+          await sidebarLeft.open();
 
-    await withTestStep(testInfo, "Apply city filter", async () => {
-      const cityInput = organizationsFilter.getCityInput();
-      await expect(cityInput).toBeVisible();
-
-      await cityInput.fill("Berlin");
-      await cityInput.blur();
-
-      await page.waitForURL(/city=Berlin/, { timeout: 5000 });
-    });
-
-    await withTestStep(
-      testInfo,
-      "Refresh page and verify city filter persists",
-      async () => {
-        await page.reload();
-
-        await expect(page).toHaveURL(/city=Berlin/);
-
-        const sidebarLeft = newSidebarLeft(page);
-        await sidebarLeft.open();
-
-        const cityInput = organizationsFilter.getCityInput();
-        await expect(cityInput).toHaveValue("Berlin");
-      }
-    );
-  });
+          const cityInput = organizationsFilter.getCityInput();
+          await expect(cityInput).toHaveValue("Berlin");
+        }
+      );
+    }
+  );
 });

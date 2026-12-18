@@ -39,85 +39,105 @@ test.describe(
 
     // MARK: Hero Navigation
 
-    test("User can go to Learn More page from Get Active learn more link", async ({
-      page,
-    }) => {
-      await page
-        .getByRole("link", { name: GET_ACTIVE_LEARN_MORE_LINK_NAME })
-        .click();
-      await page.waitForURL("**/activist");
+    test(
+      "User can go to Learn More page from Get Active learn more link",
+      { tag: "@L-NAV-04" },
+      async ({ page }) => {
+        await page
+          .getByRole("link", { name: GET_ACTIVE_LEARN_MORE_LINK_NAME })
+          .click();
+        await page.waitForURL("**/activist");
 
-      expect(page.url()).toContain("/activist");
-    });
+        expect(page.url()).toContain("/activist");
+      }
+    );
 
-    test("User can go to Learn More page from Get Organized learn more link", async ({
-      page,
-    }) => {
-      await page
-        .getByRole("link", { name: GET_ORGANIZED_LEARN_MORE_LINK_NAME })
-        .click();
-      await page.waitForURL("**/activist");
+    test(
+      "User can go to Learn More page from Get Organized learn more link",
+      { tag: "@L-NAV-04" },
+      async ({ page }) => {
+        await page
+          .getByRole("link", { name: GET_ORGANIZED_LEARN_MORE_LINK_NAME })
+          .click();
+        await page.waitForURL("**/activist");
 
-      expect(page.url()).toContain("/activist");
-    });
+        expect(page.url()).toContain("/activist");
+      }
+    );
 
-    test("User can go to Learn More page from Grow Organization learn more link", async ({
-      page,
-    }) => {
-      await page
-        .getByRole("link", { name: GROW_ORGANIZATION_LEARN_MORE_LINK_NAME })
-        .click();
-      await page.waitForURL("**/activist");
+    test(
+      "User can go to Learn More page from Grow Organization learn more link",
+      { tag: "@L-NAV-04" },
+      async ({ page }) => {
+        await page
+          .getByRole("link", { name: GROW_ORGANIZATION_LEARN_MORE_LINK_NAME })
+          .click();
+        await page.waitForURL("**/activist");
 
-      expect(page.url()).toContain("/activist");
-    });
+        expect(page.url()).toContain("/activist");
+      }
+    );
 
-    test("User can go to Learn More page from activist section learn more link", async ({
-      page,
-    }) => {
-      await page
-        .getByRole("link", { name: ACTIVIST_SECTION_LEARN_MORE_LINK_NAME })
-        .click();
-      await page.waitForURL("**/activist");
+    test(
+      "User can go to Learn More page from activist section learn more link",
+      { tag: "@L-NAV-04" },
+      async ({ page }) => {
+        await page
+          .getByRole("link", { name: ACTIVIST_SECTION_LEARN_MORE_LINK_NAME })
+          .click();
+        await page.waitForURL("**/activist");
 
-      expect(page.url()).toContain("/activist");
-    });
+        expect(page.url()).toContain("/activist");
+      }
+    );
 
-    test("Roadmap link is not in mobile layout", async ({ page }) => {
-      expect(
-        page.getByRole("link", { name: ROADMAP_LINK_NAME })
-      ).not.toBeAttached();
-    });
+    test(
+      "Roadmap link is not in mobile layout",
+      { tag: "@L-NAV-06" },
+      async ({ page }) => {
+        expect(
+          page.getByRole("link", { name: ROADMAP_LINK_NAME })
+        ).not.toBeAttached();
+      }
+    );
 
     // MARK: Authentication
 
-    test("User can go to Sign In page", async ({ page }) => {
-      const sidebar = newSidebarRight(page);
-      await sidebar.openButton.click();
+    test(
+      "User can go to Sign In page",
+      { tag: "@L-NAV-03" },
+      async ({ page }) => {
+        const sidebar = newSidebarRight(page);
+        await sidebar.openButton.click();
 
-      const signInMenu = newSignInMenu(page);
-      await signInMenu.toggleOpenButton.click();
-      await signInMenu.signInOption.click();
+        const signInMenu = newSignInMenu(page);
+        await signInMenu.toggleOpenButton.click();
+        await signInMenu.signInOption.click();
 
-      await page.waitForURL("**/auth/sign-in");
-      expect(page.url()).toContain("/auth/sign-in");
-    });
+        await page.waitForURL("**/auth/sign-in");
+        expect(page.url()).toContain("/auth/sign-in");
+      }
+    );
 
-    test("User can go to Sign Up page", async ({ page }) => {
-      const sidebar = newSidebarRight(page);
-      await sidebar.openButton.click();
+    test(
+      "User can go to Sign Up page",
+      { tag: "@L-NAV-03" },
+      async ({ page }) => {
+        const sidebar = newSidebarRight(page);
+        await sidebar.openButton.click();
 
-      const signInMenu = newSignInMenu(page);
-      await signInMenu.toggleOpenButton.click();
-      await signInMenu.signUpOption.click();
+        const signInMenu = newSignInMenu(page);
+        await signInMenu.toggleOpenButton.click();
+        await signInMenu.signUpOption.click();
 
-      await page.waitForURL("**/auth/sign-up");
-      expect(page.url()).toContain("/auth/sign-up");
-    });
+        await page.waitForURL("**/auth/sign-up");
+        expect(page.url()).toContain("/auth/sign-up");
+      }
+    );
 
     // MARK: Theme & Language
 
-    test("User can change theme", async ({ page }) => {
+    test("User can change theme", { tag: "@L-INT-03" }, async ({ page }) => {
       const sidebar = newSidebarRight(page);
       const themeMenu = newThemeMenu(page);
       const themes = [
@@ -152,7 +172,7 @@ test.describe(
       }
     });
 
-    test("User can change language", async ({ page }) => {
+    test("User can change language", { tag: "@L-INT-04" }, async ({ page }) => {
       const languages = [
         {
           code: LOCALE_CODE.SPANISH,

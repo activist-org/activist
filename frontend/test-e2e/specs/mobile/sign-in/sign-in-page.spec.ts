@@ -16,15 +16,19 @@ test.describe("Sign In Page", { tag: ["@mobile", "@unauth"] }, () => {
     await context.clearCookies();
   });
 
-  test("User can go to Sign Up page", async ({ page }) => {
-    const sidebarRight = newSidebarRight(page);
-    const signInMenu = newSignInMenu(page);
+  test(
+    "User can go to Sign Up page",
+    { tag: "@A-NAV-02" },
+    async ({ page }) => {
+      const sidebarRight = newSidebarRight(page);
+      const signInMenu = newSignInMenu(page);
 
-    await sidebarRight.openButton.click();
-    await signInMenu.toggleOpenButton.click();
-    await signInMenu.signUpOption.click();
-    await page.waitForURL("**/auth/sign-up");
+      await sidebarRight.openButton.click();
+      await signInMenu.toggleOpenButton.click();
+      await signInMenu.signUpOption.click();
+      await page.waitForURL("**/auth/sign-up");
 
-    expect(page.url()).toContain("/auth/sign-up");
-  });
+      expect(page.url()).toContain("/auth/sign-up");
+    }
+  );
 });

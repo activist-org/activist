@@ -21,92 +21,108 @@ test.describe(
 
     // MARK: Pass Visibility
 
-    test("User can show and hide password", async ({ page }) => {
-      const signInPage = newSignInPage(page);
-      const { passwordInput } = signInPage;
+    test(
+      "User can show and hide password",
+      { tag: "@A-UI-01" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
+        const { passwordInput } = signInPage;
 
-      // Wait for the page to load completely.
-      await page.waitForLoadState("domcontentloaded");
+        // Wait for the page to load completely.
+        await page.waitForLoadState("domcontentloaded");
 
-      // Wait for the password input to be visible.
-      await expect(passwordInput).toBeVisible();
+        // Wait for the password input to be visible.
+        await expect(passwordInput).toBeVisible();
 
-      await passwordInput.fill("testpassword");
-      await expect(passwordInput).toHaveAttribute("type", "password");
+        await passwordInput.fill("testpassword");
+        await expect(passwordInput).toHaveAttribute("type", "password");
 
-      // Wait for the show password toggle to be visible.
-      await expect(signInPage.showPasswordToggle).toBeVisible();
+        // Wait for the show password toggle to be visible.
+        await expect(signInPage.showPasswordToggle).toBeVisible();
 
-      await signInPage.showPasswordToggle.click();
-      await expect(passwordInput).toHaveAttribute("type", "text");
+        await signInPage.showPasswordToggle.click();
+        await expect(passwordInput).toHaveAttribute("type", "text");
 
-      await signInPage.showPasswordToggle.click();
-      await expect(passwordInput).toHaveAttribute("type", "password");
-    });
+        await signInPage.showPasswordToggle.click();
+        await expect(passwordInput).toHaveAttribute("type", "password");
+      }
+    );
 
     // MARK: Navigation
 
-    test("User can go to Reset Password page", async ({ page }) => {
-      const signInPage = newSignInPage(page);
+    test(
+      "User can go to Reset Password page",
+      { tag: "@A-NAV-02" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
 
-      await signInPage.forgotPasswordLink.click();
-      await page.waitForURL("**/auth/pwreset/email");
+        await signInPage.forgotPasswordLink.click();
+        await page.waitForURL("**/auth/pwreset/email");
 
-      expect(page.url()).toContain("/auth/pwreset/email");
-    });
+        expect(page.url()).toContain("/auth/pwreset/email");
+      }
+    );
 
     // MARK: Sign In Flow
 
-    test("User can sign in and go to home page", async ({ page }) => {
-      const signInPage = newSignInPage(page);
+    test(
+      "User can sign in and go to home page",
+      { tag: "@A-HAPPY-01" },
+      async ({ page }) => {
+        const signInPage = newSignInPage(page);
 
-      await signInPage.usernameInput.fill("admin");
-      await signInPage.passwordInput.fill("admin");
-
-      // Click CAPTCHA if present.
-      const { captcha } = signInPage;
-      if (await captcha.isVisible()) {
-        await captcha.click();
-      }
-
-      await signInPage.signInButton.click();
-
-      await page.waitForURL("**/home");
-      expect(page.url()).toContain("/home");
-      // Should be redirected to the home page AND sidebar left should have create button.
-    });
-
-    test("User will have token saved in cookie", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const signInPage = newSignInPage(page);
-
-      await withTestStep(testInfo, "Fill in credentials", async () => {
         await signInPage.usernameInput.fill("admin");
         await signInPage.passwordInput.fill("admin");
-      });
 
-      await withTestStep(testInfo, "Handle CAPTCHA if present", async () => {
+        // Click CAPTCHA if present.
         const { captcha } = signInPage;
         if (await captcha.isVisible()) {
           await captcha.click();
         }
-      });
 
-      await withTestStep(testInfo, "Submit sign-in form", async () => {
         await signInPage.signInButton.click();
-      });
-      await withTestStep(
-        testInfo,
-        "Verify successful authentication",
-        async () => {
-          await page.waitForURL("**/home");
-          const cookies = await page.context().cookies();
-          const sessionCookie = cookies.find(
-            (c) => c.name === "nuxt-auth-session"
-          );
-          expect(sessionCookie).toBeDefined();
-        }
-      );
-    });
+
+        await page.waitForURL("**/home");
+        expect(page.url()).toContain("/home");
+        // Should be redirected to the home page AND sidebar left should have create button.
+      }
+    );
+
+    test(
+      "User will have token saved in cookie",
+      { tag: "@A-HAPPY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const signInPage = newSignInPage(page);
+
+        await withTestStep(testInfo, "Fill in credentials", async () => {
+          await signInPage.usernameInput.fill("admin");
+          await signInPage.passwordInput.fill("admin");
+        });
+
+        await withTestStep(testInfo, "Handle CAPTCHA if present", async () => {
+          const { captcha } = signInPage;
+          if (await captcha.isVisible()) {
+            await captcha.click();
+          }
+        });
+
+        await withTestStep(testInfo, "Submit sign-in form", async () => {
+          await signInPage.signInButton.click();
+        });
+        await withTestStep(
+          testInfo,
+          "Verify successful authentication",
+          async () => {
+            await page.waitForURL("**/home");
+            const cookies = await page.context().cookies();
+            const sessionCookie = cookies.find(
+              (c) => c.name === "nuxt-auth-session"
+            );
+            expect(sessionCookie).toBeDefined();
+          }
+        );
+      }
+    );
   }
 );

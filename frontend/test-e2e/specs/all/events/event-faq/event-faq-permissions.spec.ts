@@ -22,56 +22,64 @@ test.describe(
   () => {
     test.use({ storageState: { cookies: [], origins: [] } });
 
-    test("New FAQ button is not visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify new FAQ button is hidden",
-        async () => {
-          await expect(faqPage.newFAQButton).not.toBeVisible();
-        }
-      );
-    });
-
-    test("FAQ edit button is not visible on any card", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify FAQ edit button is hidden on first card",
-        async () => {
-          const cardCount = await faqPage.faqCards.count();
-          if (cardCount > 0) {
-            await expect(faqPage.getFAQEditButton(0)).not.toBeVisible();
-          } else {
-            // No FAQ cards present; new FAQ button absence is sufficient signal.
+    test(
+      "New FAQ button is not visible",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify new FAQ button is hidden",
+          async () => {
             await expect(faqPage.newFAQButton).not.toBeVisible();
           }
-        }
-      );
-    });
+        );
+      }
+    );
 
-    test("FAQ delete button is not visible on any card", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify FAQ delete button is hidden on first card",
-        async () => {
-          const cardCount = await faqPage.faqCards.count();
-          if (cardCount > 0) {
-            await expect(faqPage.getFAQDeleteButton(0)).not.toBeVisible();
-          } else {
-            await expect(faqPage.newFAQButton).not.toBeVisible();
+    test(
+      "FAQ edit button is not visible on any card",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify FAQ edit button is hidden on first card",
+          async () => {
+            const cardCount = await faqPage.faqCards.count();
+            if (cardCount > 0) {
+              await expect(faqPage.getFAQEditButton(0)).not.toBeVisible();
+            } else {
+              // No FAQ cards present; new FAQ button absence is sufficient signal.
+              await expect(faqPage.newFAQButton).not.toBeVisible();
+            }
           }
-        }
-      );
-    });
+        );
+      }
+    );
+
+    test(
+      "FAQ delete button is not visible on any card",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify FAQ delete button is hidden on first card",
+          async () => {
+            const cardCount = await faqPage.faqCards.count();
+            if (cardCount > 0) {
+              await expect(faqPage.getFAQDeleteButton(0)).not.toBeVisible();
+            } else {
+              await expect(faqPage.newFAQButton).not.toBeVisible();
+            }
+          }
+        );
+      }
+    );
   }
 );
 
@@ -83,53 +91,65 @@ test.describe("Admin can manage event FAQs", { tag: ["@desktop"] }, () => {
     await ensureMinimumFAQs(page, faqPage, 1);
   });
 
-  test("New FAQ button is visible", async ({ page }, testInfo) => {
-    logTestPath(testInfo);
-    const { faqPage } = newEventPage(page);
-    await withTestStep(
-      testInfo,
-      "Verify new FAQ button is visible for admin",
-      async () => {
-        await expect(faqPage.newFAQButton).toBeVisible();
-      }
-    );
-  });
+  test(
+    "New FAQ button is visible",
+    { tag: "@EF-PERM-01" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
+      const { faqPage } = newEventPage(page);
+      await withTestStep(
+        testInfo,
+        "Verify new FAQ button is visible for admin",
+        async () => {
+          await expect(faqPage.newFAQButton).toBeVisible();
+        }
+      );
+    }
+  );
 
-  test("FAQ edit button is visible on first FAQ card", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
-    const { faqPage } = newEventPage(page);
-    await withTestStep(
-      testInfo,
-      "Wait for FAQ cards and verify edit button is visible",
-      async () => {
-        await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
-        await expect(faqPage.faqCards.first()).toBeVisible({ timeout: 15000 });
-        await expect(faqPage.getFAQEditButton(0)).toBeVisible({
-          timeout: 10000,
-        });
-      }
-    );
-  });
+  test(
+    "FAQ edit button is visible on first FAQ card",
+    { tag: "@EF-PERM-01" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
+      const { faqPage } = newEventPage(page);
+      await withTestStep(
+        testInfo,
+        "Wait for FAQ cards and verify edit button is visible",
+        async () => {
+          await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
+          await expect(faqPage.faqCards.first()).toBeVisible({
+            timeout: 15000,
+          });
+          await expect(faqPage.getFAQEditButton(0)).toBeVisible({
+            timeout: 10000,
+          });
+        }
+      );
+    }
+  );
 
-  test("FAQ delete button is visible on first FAQ card", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
-    const { faqPage } = newEventPage(page);
-    await withTestStep(
-      testInfo,
-      "Wait for FAQ cards and verify delete button is visible",
-      async () => {
-        await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
-        await expect(faqPage.faqCards.first()).toBeVisible({ timeout: 15000 });
-        await expect(faqPage.getFAQDeleteButton(0)).toBeVisible({
-          timeout: 10000,
-        });
-      }
-    );
-  });
+  test(
+    "FAQ delete button is visible on first FAQ card",
+    { tag: "@EF-PERM-01" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
+      const { faqPage } = newEventPage(page);
+      await withTestStep(
+        testInfo,
+        "Wait for FAQ cards and verify delete button is visible",
+        async () => {
+          await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
+          await expect(faqPage.faqCards.first()).toBeVisible({
+            timeout: 15000,
+          });
+          await expect(faqPage.getFAQDeleteButton(0)).toBeVisible({
+            timeout: 10000,
+          });
+        }
+      );
+    }
+  );
 });
 
 // MARK: Non-admin member
@@ -140,55 +160,63 @@ test.describe(
   () => {
     test.use({ storageState: MEMBER_AUTH_STATE_PATH });
 
-    test("New FAQ button is not visible", async ({ page }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify new FAQ button is hidden for non-admin member",
-        async () => {
-          await expect(faqPage.newFAQButton).not.toBeVisible();
-        }
-      );
-    });
-
-    test("FAQ edit button is not visible on any card", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify FAQ edit button is hidden for non-admin member",
-        async () => {
-          const cardCount = await faqPage.faqCards.count();
-          if (cardCount > 0) {
-            await expect(faqPage.getFAQEditButton(0)).not.toBeVisible();
-          } else {
+    test(
+      "New FAQ button is not visible",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify new FAQ button is hidden for non-admin member",
+          async () => {
             await expect(faqPage.newFAQButton).not.toBeVisible();
           }
-        }
-      );
-    });
+        );
+      }
+    );
 
-    test("FAQ delete button is not visible on any card", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const { faqPage } = newEventPage(page);
-      await withTestStep(
-        testInfo,
-        "Verify FAQ delete button is hidden for non-admin member",
-        async () => {
-          const cardCount = await faqPage.faqCards.count();
-          if (cardCount > 0) {
-            await expect(faqPage.getFAQDeleteButton(0)).not.toBeVisible();
-          } else {
-            await expect(faqPage.newFAQButton).not.toBeVisible();
+    test(
+      "FAQ edit button is not visible on any card",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify FAQ edit button is hidden for non-admin member",
+          async () => {
+            const cardCount = await faqPage.faqCards.count();
+            if (cardCount > 0) {
+              await expect(faqPage.getFAQEditButton(0)).not.toBeVisible();
+            } else {
+              await expect(faqPage.newFAQButton).not.toBeVisible();
+            }
           }
-        }
-      );
-    });
+        );
+      }
+    );
+
+    test(
+      "FAQ delete button is not visible on any card",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const { faqPage } = newEventPage(page);
+        await withTestStep(
+          testInfo,
+          "Verify FAQ delete button is hidden for non-admin member",
+          async () => {
+            const cardCount = await faqPage.faqCards.count();
+            if (cardCount > 0) {
+              await expect(faqPage.getFAQDeleteButton(0)).not.toBeVisible();
+            } else {
+              await expect(faqPage.newFAQButton).not.toBeVisible();
+            }
+          }
+        );
+      }
+    );
   }
 );
 
@@ -200,46 +228,50 @@ test.describe(
   () => {
     test.use({ storageState: MEMBER_AUTH_STATE_PATH });
 
-    test("New FAQ button is visible on own event", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await navigateToLastEventSubpage(page, "faq");
-      await page.waitForLoadState("domcontentloaded");
+    test(
+      "New FAQ button is visible on own event",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await navigateToLastEventSubpage(page, "faq");
+        await page.waitForLoadState("domcontentloaded");
 
-      const { faqPage } = newEventPage(page);
-      // Wait for FAQ content (list or empty state) so event is loaded and BtnActionAdd's v-if="canAdd" has resolved.
-      await expect(faqPage.faqCards.first().or(faqPage.emptyState)).toBeVisible(
-        { timeout: 15000 }
-      );
-      await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
-    });
+        const { faqPage } = newEventPage(page);
+        // Wait for FAQ content (list or empty state) so event is loaded and BtnActionAdd's v-if="canAdd" has resolved.
+        await expect(
+          faqPage.faqCards.first().or(faqPage.emptyState)
+        ).toBeVisible({ timeout: 15000 });
+        await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
+      }
+    );
 
-    test("FAQ edit button is visible on first FAQ card when present", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await navigateToLastEventSubpage(page, "faq");
-      await page.waitForLoadState("domcontentloaded");
+    test(
+      "FAQ edit button is visible on first FAQ card when present",
+      { tag: "@EF-PERM-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await navigateToLastEventSubpage(page, "faq");
+        await page.waitForLoadState("domcontentloaded");
 
-      const eventPage = newEventPage(page);
-      const { faqPage } = eventPage;
-      await expect(faqPage.faqCards.first().or(faqPage.emptyState)).toBeVisible(
-        { timeout: 15000 }
-      );
-      await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
+        const eventPage = newEventPage(page);
+        const { faqPage } = eventPage;
+        await expect(
+          faqPage.faqCards.first().or(faqPage.emptyState)
+        ).toBeVisible({ timeout: 15000 });
+        await expect(faqPage.newFAQButton).toBeVisible({ timeout: 15000 });
 
-      await ensureMinimumFAQs(page, faqPage, 1);
+        await ensureMinimumFAQs(page, faqPage, 1);
 
-      await withTestStep(
-        testInfo,
-        "Verify FAQ edit button is visible for member on own event",
-        async () => {
-          await expect(faqPage.getFAQEditButton(0)).toBeVisible({
-            timeout: 10000,
-          });
-        }
-      );
-    });
+        await withTestStep(
+          testInfo,
+          "Verify FAQ edit button is visible for member on own event",
+          async () => {
+            await expect(faqPage.getFAQEditButton(0)).toBeVisible({
+              timeout: 10000,
+            });
+          }
+        );
+      }
+    );
   }
 );

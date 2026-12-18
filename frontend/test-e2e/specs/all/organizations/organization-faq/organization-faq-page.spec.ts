@@ -13,283 +13,295 @@ test.beforeEach(async ({ page }) => {
 test.describe("Organization FAQ Page", { tag: ["@desktop", "@mobile"] }, () => {
   // MARK: Accessibility
 
-  test("Organization FAQ Page has no detectable accessibility issues", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "Organization FAQ Page has no detectable accessibility issues",
+    { tag: "@OF-A11Y-01" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    await withTestStep(
-      testInfo,
-      "Wait for lang attribute to be set",
-      async () => {
-        await expect(page.locator("html")).toHaveAttribute(
-          "lang",
-          /^[a-z]{2}(-[A-Z]{2})?$/
-        );
-      }
-    );
-
-    await withTestStep(testInfo, "Run accessibility scan", async () => {
-      const violations = await runAccessibilityTest(
-        "Organization FAQ Page",
-        page,
-        testInfo
+      await withTestStep(
+        testInfo,
+        "Wait for lang attribute to be set",
+        async () => {
+          await expect(page.locator("html")).toHaveAttribute(
+            "lang",
+            /^[a-z]{2}(-[A-Z]{2})?$/
+          );
+        }
       );
-      expect
-        .soft(violations, "Accessibility violations found:")
-        .toHaveLength(0);
 
-      if (violations.length > 0) {
-        // Note: For future implementation.
-      }
-    });
-  });
+      await withTestStep(testInfo, "Run accessibility scan", async () => {
+        const violations = await runAccessibilityTest(
+          "Organization FAQ Page",
+          page,
+          testInfo
+        );
+        expect
+          .soft(violations, "Accessibility violations found:")
+          .toHaveLength(0);
+
+        if (violations.length > 0) {
+          // Note: For future implementation.
+        }
+      });
+    }
+  );
 
   // MARK: CRUD Operations
 
-  test("User can manage FAQ entries (CREATE, UPDATE, DELETE)", async ({
-    page,
-  }) => {
-    const organizationPage = newOrganizationPage(page);
-    const { faqPage } = organizationPage;
+  test(
+    "User can manage FAQ entries (CREATE, UPDATE, DELETE)",
+    { tag: "@OF-CRUD-01" },
+    async ({ page }) => {
+      const organizationPage = newOrganizationPage(page);
+      const { faqPage } = organizationPage;
 
-    await page.waitForLoadState("domcontentloaded");
+      await page.waitForLoadState("domcontentloaded");
 
-    // Generate unique content for this test run.
-    const timestamp = Date.now();
-    const newQuestion = `Test FAQ Question ${timestamp}`;
-    const newAnswer = `This is a test FAQ answer created at ${timestamp}.`;
-    const updatedQuestion = `Updated FAQ Question ${timestamp}`;
-    const updatedAnswer = `This is an updated FAQ answer at ${timestamp}.`;
+      // Generate unique content for this test run.
+      const timestamp = Date.now();
+      const newQuestion = `Test FAQ Question ${timestamp}`;
+      const newAnswer = `This is a test FAQ answer created at ${timestamp}.`;
+      const updatedQuestion = `Updated FAQ Question ${timestamp}`;
+      const updatedAnswer = `This is an updated FAQ answer at ${timestamp}.`;
 
-    // MARK: Create
+      // MARK: Create
 
-    const initialFaqCount = await faqPage.getFAQCount();
+      const initialFaqCount = await faqPage.getFAQCount();
 
-    // Verify new FAQ button is visible and functional.
-    await expect(faqPage.newFAQButton).toBeVisible();
-    await expect(faqPage.newFAQButton).toBeEnabled();
+      // Verify new FAQ button is visible and functional.
+      await expect(faqPage.newFAQButton).toBeVisible();
+      await expect(faqPage.newFAQButton).toBeEnabled();
 
-    // Click the new FAQ button.
-    await faqPage.newFAQButton.click();
+      // Click the new FAQ button.
+      await faqPage.newFAQButton.click();
 
-    // Verify modal opens.
-    await expect(faqPage.faqModal).toBeVisible();
+      // Verify modal opens.
+      await expect(faqPage.faqModal).toBeVisible();
 
-    // Verify form elements are present.
-    const questionInput = faqPage.faqQuestionInput(faqPage.faqModal);
-    const answerInput = faqPage.faqAnswerInput(faqPage.faqModal);
-    const submitButton = faqPage.faqSubmitButton(faqPage.faqModal);
+      // Verify form elements are present.
+      const questionInput = faqPage.faqQuestionInput(faqPage.faqModal);
+      const answerInput = faqPage.faqAnswerInput(faqPage.faqModal);
+      const submitButton = faqPage.faqSubmitButton(faqPage.faqModal);
 
-    await expect(questionInput).toBeVisible();
-    await expect(answerInput).toBeVisible();
-    await expect(submitButton).toBeVisible();
+      await expect(questionInput).toBeVisible();
+      await expect(answerInput).toBeVisible();
+      await expect(submitButton).toBeVisible();
 
-    // Fill in the form.
-    await questionInput.fill(newQuestion);
-    await answerInput.fill(newAnswer);
+      // Fill in the form.
+      await questionInput.fill(newQuestion);
+      await answerInput.fill(newAnswer);
 
-    // Verify form fields contain the entered text.
-    await expect(questionInput).toHaveValue(newQuestion);
-    await expect(answerInput).toHaveValue(newAnswer);
+      // Verify form fields contain the entered text.
+      await expect(questionInput).toHaveValue(newQuestion);
+      await expect(answerInput).toHaveValue(newAnswer);
 
-    // Wait on the create request and assert it succeeded.
-    const createResponse = page.waitForResponse(
-      (res) =>
-        res.request().method() === "POST" &&
-        /\/communities\/organization_faqs\b/.test(new URL(res.url()).pathname)
-    );
-    await submitButton.click();
-    const createRes = await createResponse;
-    expect(
-      [200, 201, 204].includes(createRes.status()),
-      `FAQ create failed: HTTP ${createRes.status()}`
-    ).toBe(true);
+      // Wait on the create request and assert it succeeded.
+      const createResponse = page.waitForResponse(
+        (res) =>
+          res.request().method() === "POST" &&
+          /\/communities\/organization_faqs\b/.test(new URL(res.url()).pathname)
+      );
+      await submitButton.click();
+      const createRes = await createResponse;
+      expect(
+        [200, 201, 204].includes(createRes.status()),
+        `FAQ create failed: HTTP ${createRes.status()}`
+      ).toBe(true);
 
-    // Wait for the modal to close.
-    await expect(faqPage.faqModal).not.toBeVisible();
+      // Wait for the modal to close.
+      await expect(faqPage.faqModal).not.toBeVisible();
 
-    // Verify the new FAQ appears on the page (don't check exact count as there may be existing FAQs).
-    const newFaqCard = faqPage.faqCards.filter({ hasText: newQuestion });
-    await expect(newFaqCard).toBeVisible();
+      // Verify the new FAQ appears on the page (don't check exact count as there may be existing FAQs).
+      const newFaqCard = faqPage.faqCards.filter({ hasText: newQuestion });
+      await expect(newFaqCard).toBeVisible();
 
-    // Verify FAQ count increased by checking that our FAQ exists.
-    const afterCreateCount = await faqPage.getFAQCount();
-    expect(afterCreateCount).toBeGreaterThanOrEqual(initialFaqCount + 1);
+      // Verify FAQ count increased by checking that our FAQ exists.
+      const afterCreateCount = await faqPage.getFAQCount();
+      expect(afterCreateCount).toBeGreaterThanOrEqual(initialFaqCount + 1);
 
-    // Expand and verify the answer.
-    const disclosureButton = newFaqCard.getByTestId("faq-disclosure-button");
-    await disclosureButton.click();
+      // Expand and verify the answer.
+      const disclosureButton = newFaqCard.getByTestId("faq-disclosure-button");
+      await disclosureButton.click();
 
-    const answerElement = newFaqCard.getByTestId("faq-answer");
-    await expect(answerElement).toBeVisible();
-    await expect(answerElement).toContainText(newAnswer);
+      const answerElement = newFaqCard.getByTestId("faq-answer");
+      await expect(answerElement).toBeVisible();
+      await expect(answerElement).toContainText(newAnswer);
 
-    // MARK: Update
+      // MARK: Update
 
-    // Edit the FAQ we just created.
-    const editButton = newFaqCard.getByTestId("faq-edit-button");
-    await editButton.click();
+      // Edit the FAQ we just created.
+      const editButton = newFaqCard.getByTestId("faq-edit-button");
+      await editButton.click();
 
-    // Verify edit modal opens.
-    await expect(faqPage.editFAQModal).toBeVisible();
+      // Verify edit modal opens.
+      await expect(faqPage.editFAQModal).toBeVisible();
 
-    // Get form elements for editing.
-    const editQuestionInput = faqPage.faqQuestionInput(faqPage.editFAQModal);
-    const editAnswerInput = faqPage.faqAnswerInput(faqPage.editFAQModal);
-    const editSubmitButton = faqPage.faqSubmitButton(faqPage.editFAQModal);
+      // Get form elements for editing.
+      const editQuestionInput = faqPage.faqQuestionInput(faqPage.editFAQModal);
+      const editAnswerInput = faqPage.faqAnswerInput(faqPage.editFAQModal);
+      const editSubmitButton = faqPage.faqSubmitButton(faqPage.editFAQModal);
 
-    // Clear and fill with updated content.
-    await editQuestionInput.clear();
-    await editQuestionInput.fill(updatedQuestion);
-    await editAnswerInput.clear();
-    await editAnswerInput.fill(updatedAnswer);
+      // Clear and fill with updated content.
+      await editQuestionInput.clear();
+      await editQuestionInput.fill(updatedQuestion);
+      await editAnswerInput.clear();
+      await editAnswerInput.fill(updatedAnswer);
 
-    // Verify updated content.
-    await expect(editQuestionInput).toHaveValue(updatedQuestion);
-    await expect(editAnswerInput).toHaveValue(updatedAnswer);
+      // Verify updated content.
+      await expect(editQuestionInput).toHaveValue(updatedQuestion);
+      await expect(editAnswerInput).toHaveValue(updatedAnswer);
 
-    // Wait on the update request and assert it succeeded.
-    const updateFaqResponse = page.waitForResponse(
-      (res) =>
-        (res.request().method() === "PATCH" ||
-          res.request().method() === "PUT") &&
-        /\/communities\/organization_faqs\//i.test(new URL(res.url()).pathname)
-    );
-    await editSubmitButton.click();
-    const updateRes = await updateFaqResponse;
-    expect(
-      [200, 201, 204].includes(updateRes.status()),
-      `FAQ update failed: HTTP ${updateRes.status()}`
-    ).toBe(true);
+      // Wait on the update request and assert it succeeded.
+      const updateFaqResponse = page.waitForResponse(
+        (res) =>
+          (res.request().method() === "PATCH" ||
+            res.request().method() === "PUT") &&
+          /\/communities\/organization_faqs\//i.test(
+            new URL(res.url()).pathname
+          )
+      );
+      await editSubmitButton.click();
+      const updateRes = await updateFaqResponse;
+      expect(
+        [200, 201, 204].includes(updateRes.status()),
+        `FAQ update failed: HTTP ${updateRes.status()}`
+      ).toBe(true);
 
-    // Wait for the modal to close.
-    await expect(faqPage.editFAQModal).not.toBeVisible();
+      // Wait for the modal to close.
+      await expect(faqPage.editFAQModal).not.toBeVisible();
 
-    // Verify the updated FAQ appears on the page.
-    const updatedFaqCard = faqPage.faqCards.filter({
-      hasText: updatedQuestion,
-    });
-    await expect(updatedFaqCard).toBeVisible();
+      // Verify the updated FAQ appears on the page.
+      const updatedFaqCard = faqPage.faqCards.filter({
+        hasText: updatedQuestion,
+      });
+      await expect(updatedFaqCard).toBeVisible();
 
-    // Verify old question is gone.
-    await expect(
-      faqPage.faqCards.filter({ hasText: newQuestion })
-    ).not.toBeVisible();
+      // Verify old question is gone.
+      await expect(
+        faqPage.faqCards.filter({ hasText: newQuestion })
+      ).not.toBeVisible();
 
-    // Expand and verify the updated answer.
-    const updatedDisclosureButton = updatedFaqCard.getByTestId(
-      "faq-disclosure-button"
-    );
-    const isExpanded = await updatedFaqCard
-      .getByTestId("faq-answer")
-      .isVisible();
-    if (!isExpanded) {
-      await updatedDisclosureButton.click();
+      // Expand and verify the updated answer.
+      const updatedDisclosureButton = updatedFaqCard.getByTestId(
+        "faq-disclosure-button"
+      );
+      const isExpanded = await updatedFaqCard
+        .getByTestId("faq-answer")
+        .isVisible();
+      if (!isExpanded) {
+        await updatedDisclosureButton.click();
+      }
+
+      const updatedAnswerElement = updatedFaqCard.getByTestId("faq-answer");
+      await expect(updatedAnswerElement).toBeVisible();
+      await expect(updatedAnswerElement).toContainText(updatedAnswer);
+
+      // MARK: Delete
+
+      // Delete the FAQ we created and edited.
+      const deleteButton = updatedFaqCard.getByTestId("faq-delete-button");
+      await deleteButton.click();
+
+      // Verify confirmation modal opens.
+      const confirmationModal = page.locator("#modal").first();
+      await expect(confirmationModal).toBeVisible();
+
+      // Confirm deletion.
+      const confirmButton = confirmationModal.getByRole("button", {
+        name: /confirm|yes|delete/i,
+      });
+
+      // Wait on the delete request and assert it succeeded.
+      const deleteResponse = page.waitForResponse(
+        (res) =>
+          res.request().method() === "DELETE" &&
+          /\/communities\/organization_faqs\//i.test(
+            new URL(res.url()).pathname
+          )
+      );
+      await confirmButton.click();
+      const deleteRes = await deleteResponse;
+      expect(
+        [200, 204].includes(deleteRes.status()),
+        `FAQ delete failed: HTTP ${deleteRes.status()}`
+      ).toBe(true);
+
+      // Wait for the confirmation modal to close.
+      await expect(confirmationModal).not.toBeVisible();
+
+      // Verify the FAQ is no longer visible.
+      await expect(
+        faqPage.faqCards.filter({ hasText: updatedQuestion })
+      ).not.toBeVisible();
+
+      // Verify FAQ count decreased (should be back to initial or less if we successfully deleted).
+      const finalFaqCount = await faqPage.getFAQCount();
+      expect(finalFaqCount).toBeLessThanOrEqual(afterCreateCount - 1);
     }
-
-    const updatedAnswerElement = updatedFaqCard.getByTestId("faq-answer");
-    await expect(updatedAnswerElement).toBeVisible();
-    await expect(updatedAnswerElement).toContainText(updatedAnswer);
-
-    // MARK: Delete
-
-    // Delete the FAQ we created and edited.
-    const deleteButton = updatedFaqCard.getByTestId("faq-delete-button");
-    await deleteButton.click();
-
-    // Verify confirmation modal opens.
-    const confirmationModal = page.locator("#modal").first();
-    await expect(confirmationModal).toBeVisible();
-
-    // Confirm deletion.
-    const confirmButton = confirmationModal.getByRole("button", {
-      name: /confirm|yes|delete/i,
-    });
-
-    // Wait on the delete request and assert it succeeded.
-    const deleteResponse = page.waitForResponse(
-      (res) =>
-        res.request().method() === "DELETE" &&
-        /\/communities\/organization_faqs\//i.test(new URL(res.url()).pathname)
-    );
-    await confirmButton.click();
-    const deleteRes = await deleteResponse;
-    expect(
-      [200, 204].includes(deleteRes.status()),
-      `FAQ delete failed: HTTP ${deleteRes.status()}`
-    ).toBe(true);
-
-    // Wait for the confirmation modal to close.
-    await expect(confirmationModal).not.toBeVisible();
-
-    // Verify the FAQ is no longer visible.
-    await expect(
-      faqPage.faqCards.filter({ hasText: updatedQuestion })
-    ).not.toBeVisible();
-
-    // Verify FAQ count decreased (should be back to initial or less if we successfully deleted).
-    const finalFaqCount = await faqPage.getFAQCount();
-    expect(finalFaqCount).toBeLessThanOrEqual(afterCreateCount - 1);
-  });
+  );
 
   // MARK: View and Interact
 
-  test("User can view and interact with FAQ entries", async ({ page }) => {
-    const organizationPage = newOrganizationPage(page);
-    const { faqPage } = organizationPage;
+  test(
+    "User can view and interact with FAQ entries",
+    { tag: "@OF-DISP-01" },
+    async ({ page }) => {
+      const organizationPage = newOrganizationPage(page);
+      const { faqPage } = organizationPage;
 
-    // Wait for page to load completely.
-    await page.waitForLoadState("domcontentloaded");
+      // Wait for page to load completely.
+      await page.waitForLoadState("domcontentloaded");
 
-    // Wait for FAQ cards to be visible (since the page should have FAQ entries).
-    await expect(faqPage.faqCards.first()).toBeVisible();
-
-    // Wait for the page to be stable.
-    await page.waitForLoadState("domcontentloaded");
-
-    const faqCount = await faqPage.getFAQCount();
-
-    if (faqCount > 0) {
-      // Verify FAQ list and elements are visible.
-      await expect(faqPage.faqList).toBeVisible();
+      // Wait for FAQ cards to be visible (since the page should have FAQ entries).
       await expect(faqPage.faqCards.first()).toBeVisible();
 
-      const firstFAQCard = faqPage.getFAQCard(0);
-      const firstFAQQuestion = faqPage.getFAQQuestion(0);
-      const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
-      const firstFAQEditButton = faqPage.getFAQEditButton(0);
+      // Wait for the page to be stable.
+      await page.waitForLoadState("domcontentloaded");
 
-      await expect(firstFAQCard).toBeVisible();
-      await expect(firstFAQQuestion).toBeVisible();
-      await expect(firstFAQQuestion).toContainText(/.+/);
-      await expect(firstFAQDragHandle).toBeVisible();
-      await expect(firstFAQEditButton).toBeVisible();
+      const faqCount = await faqPage.getFAQCount();
 
-      // Test expand/collapse functionality.
-      const isInitiallyExpanded = await faqPage.isFAQExpanded(0);
-      expect(isInitiallyExpanded).toBe(false);
+      if (faqCount > 0) {
+        // Verify FAQ list and elements are visible.
+        await expect(faqPage.faqList).toBeVisible();
+        await expect(faqPage.faqCards.first()).toBeVisible();
 
-      // Expand FAQ.
-      await faqPage.expandFAQ(0);
+        const firstFAQCard = faqPage.getFAQCard(0);
+        const firstFAQQuestion = faqPage.getFAQQuestion(0);
+        const firstFAQDragHandle = faqPage.getFAQDragHandle(0);
+        const firstFAQEditButton = faqPage.getFAQEditButton(0);
 
-      // Wait for FAQ to be expanded.
-      await expect(faqPage.getFAQAnswer(0)).toBeVisible();
+        await expect(firstFAQCard).toBeVisible();
+        await expect(firstFAQQuestion).toBeVisible();
+        await expect(firstFAQQuestion).toContainText(/.+/);
+        await expect(firstFAQDragHandle).toBeVisible();
+        await expect(firstFAQEditButton).toBeVisible();
 
-      const answer = faqPage.getFAQAnswer(0);
-      await expect(answer).toBeVisible();
-      await expect(answer).toContainText(/.+/);
+        // Test expand/collapse functionality.
+        const isInitiallyExpanded = await faqPage.isFAQExpanded(0);
+        expect(isInitiallyExpanded).toBe(false);
 
-      // Collapse FAQ.
-      await faqPage.expandFAQ(0);
+        // Expand FAQ.
+        await faqPage.expandFAQ(0);
 
-      // Wait for FAQ to be collapsed.
-      await expect(faqPage.getFAQAnswer(0)).not.toBeVisible();
-    } else {
-      // This should not happen since we expect FAQ entries to be present.
-      throw new Error(
-        "Expected FAQ entries to be present, but none were found"
-      );
+        // Wait for FAQ to be expanded.
+        await expect(faqPage.getFAQAnswer(0)).toBeVisible();
+
+        const answer = faqPage.getFAQAnswer(0);
+        await expect(answer).toBeVisible();
+        await expect(answer).toContainText(/.+/);
+
+        // Collapse FAQ.
+        await faqPage.expandFAQ(0);
+
+        // Wait for FAQ to be collapsed.
+        await expect(faqPage.getFAQAnswer(0)).not.toBeVisible();
+      } else {
+        // This should not happen since we expect FAQ entries to be present.
+        throw new Error(
+          "Expected FAQ entries to be present, but none were found"
+        );
+      }
     }
-  });
+  );
 });
