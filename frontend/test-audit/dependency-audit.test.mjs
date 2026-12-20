@@ -250,6 +250,10 @@ function resolveDependencyVersions(parentPkg, targetDep) {
 describe("frontend dependency audit (#2556)", () => {
   it("resolves minimatch for readdir-glob outside vulnerable ranges (>=7.0.0 <=11.0.7)", () => {
     const resolved = resolveDependencyVersions("readdir-glob", "minimatch");
+    assert.ok(
+      resolved.length > 0,
+      "Expected at least one resolved minimatch entry for readdir-glob in frontend/yarn.lock"
+    );
     for (const { parentVersion, dependencyVersion } of resolved) {
       const isVulnerable =
         compareSemver(dependencyVersion, "7.0.0") >= 0 &&
@@ -264,6 +268,10 @@ describe("frontend dependency audit (#2556)", () => {
 
   it("resolves tar for @mapbox/node-pre-gyp outside vulnerable range (<8.0.2)", () => {
     const resolved = resolveDependencyVersions("@mapbox/node-pre-gyp", "tar");
+    assert.ok(
+      resolved.length > 0,
+      "Expected at least one resolved tar entry for @mapbox/node-pre-gyp in frontend/yarn.lock"
+    );
     for (const { parentVersion, dependencyVersion } of resolved) {
       const isVulnerable = compareSemver(dependencyVersion, "8.0.2") < 0;
       assert.equal(
