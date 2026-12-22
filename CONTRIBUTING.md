@@ -468,9 +468,11 @@ yarn playwright install --with-deps
 See the [frontend testing guide](FRONTEND_TESTING.md) for *writing* E2E tests.
 
 
-#### A note on the Command Palette
-When manually testing the command palette (accessed by `Ctrl`+`K`, and used to quickly navigate to various pages, events, organizations, and commands), you may run into an issue where Nuxt dev tools overrides that shortcut, disabling the ability to access the palette. To bypass this, you can temporarily disable dev tools in `frontend/nuxt.config.ts`. Look for this line, and change `true` to `false`.
-```json
+#### A Note on the Command Palette
+
+When manually testing the command palette (accessed by `Ctrl`+`K`, and used to quickly navigate to various pages, events, organizations, and commands), you may run into an issue where Nuxt devtools overrides that shortcut, disabling the ability to access the palette. To bypass this, you can temporarily disable dev tools in `frontend/nuxt.config.ts`. Look for the following line, and change `enabled` from `true` to `false`.
+
+```ts
 devtools: {
     enabled: true,
 },

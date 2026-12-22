@@ -38,6 +38,7 @@ const { meta_k, ctrl_k } = useMagicKeys({
 const colorMode = useColorMode();
 const isDark = computed(() => colorMode.value === "dark");
 const { data: user } = useGetUser();
+
 const supportedOrgs = computed(() => [
   ...(user.value?.userSupportedOrgs ?? []).map((org) => ({
     id: `org-${org.id}`,
@@ -62,7 +63,9 @@ const combinedPaletteData = computed(() => [
 
 const paletteData = computed(() => [
   ...commandPaletteData.filter(
-    (command) => command.path != "home" || isUserSignedIn.value
+    (command) =>
+      (command.path != "home" && command.category != "create_modals") ||
+      isUserSignedIn.value
   ),
   ...combinedPaletteData.value,
 ]);

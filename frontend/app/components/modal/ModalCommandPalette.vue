@@ -33,7 +33,7 @@
         <!-- MARK: Search results output. -->
         <ComboboxOptions
           v-if="filteredCommands.length > 0"
-          class="max-h-40 overflow-y-auto pt-2"
+          class="overflow-y-auto pt-2"
           static
         >
           <!-- MARK: Individual search result/s. -->

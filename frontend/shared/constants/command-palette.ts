@@ -17,13 +17,6 @@ export const commandPaletteData = [
   },
   {
     id: 3,
-    category: "organizations",
-    path: "organizations",
-    iconName: "ORGANIZATION",
-    displayName: "i18n._global.organizations",
-  },
-  {
-    id: 4,
     category: "create_modals",
     iconName: "EVENT",
     displayName: "i18n._global.create_event",
@@ -31,6 +24,13 @@ export const commandPaletteData = [
       type: "openModal",
       target: "ModalCreateEvent",
     },
+  },
+  {
+    id: 4,
+    category: "organizations",
+    path: "organizations",
+    iconName: "ORGANIZATION",
+    displayName: "i18n._global.organizations",
   },
   {
     id: 5,
