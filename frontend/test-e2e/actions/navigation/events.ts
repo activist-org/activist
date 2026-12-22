@@ -125,7 +125,7 @@ export async function navigateToEventSubpage(page: Page, subpage: string) {
       resources: "i18n._global.resources",
       faq: "i18n._global.faq",
       tasks: "i18n.composables.use_menu_entries_state.tasks",
-      discussion: "i18n._global.discussion",
+      discussion: "i18n.composables.use_menu_entries_state.discussion",
       settings: "i18n._global.settings",
     };
 
