@@ -38,13 +38,13 @@ function optimisticStrategy<TVariables, TData, TContext>({
     },
 
     async onError(error: Error, _variables: TVariables, context: unknown) {
+      handleError(error);
       const { rollbackContext } = context as {
         rollbackContext: TContext;
       };
 
       await rollback(rollbackContext);
       await invalidate();
-      handleError(error);
     },
   };
 }
