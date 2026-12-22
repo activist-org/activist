@@ -467,6 +467,9 @@ yarn playwright install --with-deps
 
 See the [frontend testing guide](FRONTEND_TESTING.md) for *writing* E2E tests.
 
+> [!NOTE]
+> Adding or changing a user-facing feature? Please record what it should do in the E2E scenario checklist, even if you do not write the tests yourself. Within `./frontend`, run `yarn test:e2e:coverage --new` once per behavior and answer three questions. See [If you added or changed a feature](FRONTEND_TESTING.md#if-you-added-or-changed-a-feature).
+
 #### Recommended: Run with the VS Code Playwright extension
 
 > [!TIP]

@@ -40,167 +40,197 @@ test.describe(
     // of navigating there: a real click would make the test depend on that
     // site being up and fast, not on anything this app controls.
 
-    test("Become a Supporter button links to the support-us page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: OUR_SUPPORTERS_BECOME_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Become a Supporter button links to the support-us page",
+      { tag: "@L-NAV-05" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: OUR_SUPPORTERS_BECOME_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/welcome/support-us"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/welcome/support-us"
+        );
+      }
+    );
 
-    test("View all Supporters button links to the supporters page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: OUR_SUPPORTERS_VIEW_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "View all Supporters button links to the supporters page",
+      { tag: "@L-NAV-05" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: OUR_SUPPORTERS_VIEW_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/community/supporters"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/community/supporters"
+        );
+      }
+    );
 
     // MARK: Footer Links
 
-    test("Roadmap footer link points to the roadmap page", async ({ page }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_ROADMAP_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Roadmap footer link points to the roadmap page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_ROADMAP_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/product/about/roadmap"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/product/about/roadmap"
+        );
+      }
+    );
 
-    test("Trademark footer link points to the trademark page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_TRADEMARK_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Trademark footer link points to the trademark page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_TRADEMARK_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/legal/trademark"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/legal/trademark"
+        );
+      }
+    );
 
-    test("Privacy Policy footer link points to the privacy policy page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_PRIVACY_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Privacy Policy footer link points to the privacy policy page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_PRIVACY_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/product/data-and-security/privacy-policy"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/product/data-and-security/privacy-policy"
+        );
+      }
+    );
 
-    test("Imprint footer link points to the imprint page", async ({ page }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_IMPRINT_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Imprint footer link points to the imprint page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_IMPRINT_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/legal/imprint"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/legal/imprint"
+        );
+      }
+    );
 
-    test("Documentation footer link points to the docs site", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_DOCUMENTATION_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Documentation footer link points to the docs site",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_DOCUMENTATION_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe("https://docs.activist.org/activist");
-    });
+        expect(href).toBe("https://docs.activist.org/activist");
+      }
+    );
 
-    test("About footer link points to the community page", async ({ page }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_ABOUT_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "About footer link points to the community page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_ABOUT_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/community"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/community"
+        );
+      }
+    );
 
-    test("Supporters footer link points to the supporters page", async ({
-      page,
-    }) => {
-      const href = await page
-        .getByRole("link", { name: FOOTER_SUPPORTERS_LINK_NAME })
-        .getAttribute("href");
+    test(
+      "Supporters footer link points to the supporters page",
+      { tag: "@L-INT-01" },
+      async ({ page }) => {
+        const href = await page
+          .getByRole("link", { name: FOOTER_SUPPORTERS_LINK_NAME })
+          .getAttribute("href");
 
-      expect(href).toBe(
-        "https://docs.activist.org/activist/organization/community/supporters"
-      );
-    });
+        expect(href).toBe(
+          "https://docs.activist.org/activist/organization/community/supporters"
+        );
+      }
+    );
 
     // MARK: Social Links
 
     // Socials banner, open-source section and footer twice in source code and community section.
-    test("There are four links to the activist GitHub on the landing page", async ({
-      page,
-    }) => {
-      const landingPageLinks = page
-        .getByRole("link", { name: /.*/ })
-        .filter({ hasText: /.*/ });
+    test(
+      "There are four links to the activist GitHub on the landing page",
+      { tag: "@L-INT-02" },
+      async ({ page }) => {
+        const landingPageLinks = page
+          .getByRole("link", { name: /.*/ })
+          .filter({ hasText: /.*/ });
 
-      const GitHubLinkCount = await landingPageLinks.evaluateAll(
-        (links) =>
-          links.filter(
-            (link) =>
-              (link as HTMLAnchorElement).href ===
-              "https://github.com/activist-org/activist"
-          ).length
-      );
+        const GitHubLinkCount = await landingPageLinks.evaluateAll(
+          (links) =>
+            links.filter(
+              (link) =>
+                (link as HTMLAnchorElement).href ===
+                "https://github.com/activist-org/activist"
+            ).length
+        );
 
-      expect(GitHubLinkCount).toBe(4);
-    });
-
-    // Socials banner and footer.
-    test("There are two links to the activist public Matrix community on the landing page", async ({
-      page,
-    }) => {
-      const landingPageLinks = page
-        .getByRole("link", { name: /.*/ })
-        .filter({ hasText: /.*/ });
-
-      const MatrixLinkCount = await landingPageLinks.evaluateAll(
-        (links) =>
-          links.filter((link) =>
-            (link as HTMLAnchorElement).href.includes(
-              "https://matrix.to/#/#activist_community:matrix.org"
-            )
-          ).length
-      );
-
-      expect(MatrixLinkCount).toBe(2);
-    });
+        expect(GitHubLinkCount).toBe(4);
+      }
+    );
 
     // Socials banner and footer.
-    test("There are two links to the activist Instagram on the landing page", async ({
-      page,
-    }) => {
-      const landingPageLinks = page
-        .getByRole("link", { name: /.*/ })
-        .filter({ hasText: /.*/ });
+    test(
+      "There are two links to the activist public Matrix community on the landing page",
+      { tag: "@L-INT-02" },
+      async ({ page }) => {
+        const landingPageLinks = page
+          .getByRole("link", { name: /.*/ })
+          .filter({ hasText: /.*/ });
 
-      const InstagramLinkCount = await landingPageLinks.evaluateAll(
-        (links) =>
-          links.filter((link) =>
-            (link as HTMLAnchorElement).href.includes(
-              "https://instagram.com/activist_org"
-            )
-          ).length
-      );
-      expect(InstagramLinkCount).toBe(2);
-    });
+        const MatrixLinkCount = await landingPageLinks.evaluateAll(
+          (links) =>
+            links.filter((link) =>
+              (link as HTMLAnchorElement).href.includes(
+                "https://matrix.to/#/#activist_community:matrix.org"
+              )
+            ).length
+        );
+
+        expect(MatrixLinkCount).toBe(2);
+      }
+    );
+
+    // Socials banner and footer.
+    test(
+      "There are two links to the activist Instagram on the landing page",
+      { tag: "@L-INT-02" },
+      async ({ page }) => {
+        const landingPageLinks = page
+          .getByRole("link", { name: /.*/ })
+          .filter({ hasText: /.*/ });
+
+        const InstagramLinkCount = await landingPageLinks.evaluateAll(
+          (links) =>
+            links.filter((link) =>
+              (link as HTMLAnchorElement).href.includes(
+                "https://instagram.com/activist_org"
+              )
+            ).length
+        );
+        expect(InstagramLinkCount).toBe(2);
+      }
+    );
   }
 );

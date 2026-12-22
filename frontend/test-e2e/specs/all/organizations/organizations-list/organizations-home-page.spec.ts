@@ -19,62 +19,70 @@ test.describe(
   { tag: ["@desktop", "@mobile"] },
   () => {
     // Note: Check to make sure that this is eventually done for light and dark modes.
-    test("Organizations Home Page has no detectable accessibility issues", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Organizations Home Page has no detectable accessibility issues",
+      { tag: "@O-A11Y-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Wait for lang attribute to be set",
-        async () => {
-          await expect(page.locator("html")).toHaveAttribute(
-            "lang",
-            /^[a-z]{2}(-[A-Z]{2})?$/
-          );
-        }
-      );
-
-      await withTestStep(testInfo, "Run accessibility scan", async () => {
-        const violations = await runAccessibilityTest(
-          "Organizations Home Page",
-          page,
-          testInfo
+        await withTestStep(
+          testInfo,
+          "Wait for lang attribute to be set",
+          async () => {
+            await expect(page.locator("html")).toHaveAttribute(
+              "lang",
+              /^[a-z]{2}(-[A-Z]{2})?$/
+            );
+          }
         );
-        expect
-          .soft(violations, "Accessibility violations found:")
-          .toHaveLength(0);
 
-        if (violations.length > 0) {
-          // Note: For future implementation.
-        }
-      });
-    });
+        await withTestStep(testInfo, "Run accessibility scan", async () => {
+          const violations = await runAccessibilityTest(
+            "Organizations Home Page",
+            page,
+            testInfo
+          );
+          expect
+            .soft(violations, "Accessibility violations found:")
+            .toHaveLength(0);
 
-    test("User can navigate to an organization about page", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+          if (violations.length > 0) {
+            // Note: For future implementation.
+          }
+        });
+      }
+    );
 
-      await withTestStep(testInfo, "Click on first organization", async () => {
-        const orgLink = page
-          .getByRole("link", {
-            name: getEnglishText(
-              "i18n.components._global.navigate_to_organization_aria_label"
-            ),
-          })
-          .first();
-        await orgLink.click();
-      });
+    test(
+      "User can navigate to an organization about page",
+      { tag: "@O-DISP-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await withTestStep(
-        testInfo,
-        "Verify navigation to organization about page",
-        async () => {
-          await expect(page).toHaveURL(/.*\/organizations\/.*\/about/);
-          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-        }
-      );
-    });
+        await withTestStep(
+          testInfo,
+          "Click on first organization",
+          async () => {
+            const orgLink = page
+              .getByRole("link", {
+                name: getEnglishText(
+                  "i18n.components._global.navigate_to_organization_aria_label"
+                ),
+              })
+              .first();
+            await orgLink.click();
+          }
+        );
+
+        await withTestStep(
+          testInfo,
+          "Verify navigation to organization about page",
+          async () => {
+            await expect(page).toHaveURL(/.*\/organizations\/.*\/about/);
+            await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          }
+        );
+      }
+    );
   }
 );

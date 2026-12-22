@@ -23,72 +23,76 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Shows empty state with editable copy when event has no resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { resources: [] })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
+    test(
+      "Shows empty state with editable copy when event has no resources",
+      { tag: "@ER-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { resources: [] })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
 
-      const { resourcesPage } = newEventPage(page);
-      await expect(resourcesPage.emptyState).toBeVisible({ timeout: 15000 });
-      await expect(resourcesPage.resourcesList).not.toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.resources_header"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.message_with_permission"
+        const { resourcesPage } = newEventPage(page);
+        await expect(resourcesPage.emptyState).toBeVisible({ timeout: 15000 });
+        await expect(resourcesPage.resourcesList).not.toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            name: new RegExp(
+              getEnglishText("i18n.components.empty_state.resources_header"),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", {
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.create_resource_aria_label"
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_with_permission"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(resourcesPage.newResourceButton).toBeVisible();
-    });
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("link", {
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.create_resource_aria_label"
+              ),
+              "i"
+            ),
+          })
+        ).toBeVisible();
+        await expect(resourcesPage.newResourceButton).toBeVisible();
+      }
+    );
 
-    test("Does not show empty state when event has resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, {
-          resources: [sampleResourceForMock],
-        })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
+    test(
+      "Does not show empty state when event has resources",
+      { tag: "@ER-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, {
+            resources: [sampleResourceForMock],
+          })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
 
-      const { resourcesPage } = newEventPage(page);
-      await expect(resourcesPage.resourcesList).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(resourcesPage.resourceCards).toHaveCount(1);
-      await expect(resourcesPage.emptyState).not.toBeVisible();
-    });
+        const { resourcesPage } = newEventPage(page);
+        await expect(resourcesPage.resourcesList).toBeVisible({
+          timeout: 15000,
+        });
+        await expect(resourcesPage.resourceCards).toHaveCount(1);
+        await expect(resourcesPage.emptyState).not.toBeVisible();
+      }
+    );
   }
 );
 
@@ -102,39 +106,43 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Shows read-only empty state when event has no resources", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { resources: [] })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
+    test(
+      "Shows read-only empty state when event has no resources",
+      { tag: "@ER-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { resources: [] })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/resources`);
 
-      const { resourcesPage } = newEventPage(page);
-      await expect(resourcesPage.emptyState).toBeVisible({ timeout: 15000 });
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.message_no_permission"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", {
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.create_resource_aria_label"
+        const { resourcesPage } = newEventPage(page);
+        await expect(resourcesPage.emptyState).toBeVisible({ timeout: 15000 });
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_no_permission"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).not.toBeVisible();
-      await expect(resourcesPage.newResourceButton).not.toBeVisible();
-    });
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("link", {
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.create_resource_aria_label"
+              ),
+              "i"
+            ),
+          })
+        ).not.toBeVisible();
+        await expect(resourcesPage.newResourceButton).not.toBeVisible();
+      }
+    );
   }
 );

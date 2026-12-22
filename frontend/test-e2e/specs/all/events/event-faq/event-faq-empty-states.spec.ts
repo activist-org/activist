@@ -23,60 +23,64 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Shows empty state with editable copy when event has no FAQ entries", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { faqEntries: [] })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
+    test(
+      "Shows empty state with editable copy when event has no FAQ entries",
+      { tag: "@EF-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { faqEntries: [] })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
 
-      const { faqPage } = newEventPage(page);
-      await expect(faqPage.emptyState).toBeVisible({ timeout: 15000 });
-      await expect(faqPage.faqList).not.toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.faq_header"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.empty_state.message_with_permission"
+        const { faqPage } = newEventPage(page);
+        await expect(faqPage.emptyState).toBeVisible({ timeout: 15000 });
+        await expect(faqPage.faqList).not.toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            name: new RegExp(
+              getEnglishText("i18n.components.empty_state.faq_header"),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(faqPage.newFAQButton).toBeVisible();
-    });
+          })
+        ).toBeVisible();
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_with_permission"
+              ),
+              "i"
+            ),
+          })
+        ).toBeVisible();
+        await expect(faqPage.newFAQButton).toBeVisible();
+      }
+    );
 
-    test("Does not show empty state when event has FAQ entries", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, {
-          faqEntries: [sampleFaqEntryForMock],
-        })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
+    test(
+      "Does not show empty state when event has FAQ entries",
+      { tag: "@EF-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, {
+            faqEntries: [sampleFaqEntryForMock],
+          })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
 
-      const { faqPage } = newEventPage(page);
-      await expect(faqPage.faqList).toBeVisible({ timeout: 15000 });
-      await expect(faqPage.faqCards).toHaveCount(1);
-      await expect(faqPage.emptyState).not.toBeVisible();
-    });
+        const { faqPage } = newEventPage(page);
+        await expect(faqPage.faqList).toBeVisible({ timeout: 15000 });
+        await expect(faqPage.faqCards).toHaveCount(1);
+        await expect(faqPage.emptyState).not.toBeVisible();
+      }
+    );
   }
 );
 
@@ -90,29 +94,33 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Shows read-only empty state when event has no FAQ entries", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await routeMockPublicEventDetail(
-        page,
-        MOCK_EVENT_EMPTY_STATE_ID,
-        mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { faqEntries: [] })
-      );
-      await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
+    test(
+      "Shows read-only empty state when event has no FAQ entries",
+      { tag: "@EF-EMPTY-01" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await routeMockPublicEventDetail(
+          page,
+          MOCK_EVENT_EMPTY_STATE_ID,
+          mockEventDetailPayload(MOCK_EVENT_EMPTY_STATE_ID, { faqEntries: [] })
+        );
+        await page.goto(`/events/${MOCK_EVENT_EMPTY_STATE_ID}/faq`);
 
-      const { faqPage } = newEventPage(page);
-      await expect(faqPage.emptyState).toBeVisible({ timeout: 15000 });
-      await expect(
-        page.getByRole("heading", {
-          level: 4,
-          name: new RegExp(
-            getEnglishText("i18n.components.empty_state.message_no_permission"),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-      await expect(faqPage.newFAQButton).not.toBeVisible();
-    });
+        const { faqPage } = newEventPage(page);
+        await expect(faqPage.emptyState).toBeVisible({ timeout: 15000 });
+        await expect(
+          page.getByRole("heading", {
+            level: 4,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.empty_state.message_no_permission"
+              ),
+              "i"
+            ),
+          })
+        ).toBeVisible();
+        await expect(faqPage.newFAQButton).not.toBeVisible();
+      }
+    );
   }
 );

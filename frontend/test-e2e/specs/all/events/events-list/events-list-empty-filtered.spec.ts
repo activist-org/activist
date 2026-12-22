@@ -49,82 +49,86 @@ test.describe(
       await page.unrouteAll();
     });
 
-    test("Empty 200 list for active name filter shows empty state without error toast", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
+    test(
+      "Empty 200 list for active name filter shows empty state without error toast",
+      { tag: "@E-EMPTY-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await page.route(EVENTS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        if (!listRequestHasNameMarker(route.request().url())) {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 0,
-            next: null,
-            previous: null,
-            results: [],
-          }),
+        await page.route(EVENTS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          if (!listRequestHasNameMarker(route.request().url())) {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 0,
+              next: null,
+              previous: null,
+              results: [],
+            }),
+          });
         });
-      });
 
-      await page.goto(
-        `/events?view=list&name=${encodeURIComponent(FILTER_NAME_MARKER)}`
-      );
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        /events/i
-      );
+        await page.goto(
+          `/events?view=list&name=${encodeURIComponent(FILTER_NAME_MARKER)}`
+        );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          /events/i
+        );
 
-      await expect(page.getByTestId("empty-state")).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(errorToasts(page)).toHaveCount(0);
-    });
-
-    test("Non-empty 200 list for active name filter does not show empty state", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-
-      await page.route(EVENTS_LIST_ROUTE, async (route) => {
-        if (route.request().method() !== "GET") {
-          await route.continue();
-          return;
-        }
-        if (!listRequestHasNameMarker(route.request().url())) {
-          await route.continue();
-          return;
-        }
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            count: 1,
-            next: null,
-            previous: null,
-            results: [MINIMAL_EVENT_RESULT],
-          }),
+        await expect(page.getByTestId("empty-state")).toBeVisible({
+          timeout: 15000,
         });
-      });
+        await expect(errorToasts(page)).toHaveCount(0);
+      }
+    );
 
-      await page.goto(
-        `/events?view=list&name=${encodeURIComponent(FILTER_NAME_MARKER)}`
-      );
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        /events/i
-      );
+    test(
+      "Non-empty 200 list for active name filter does not show empty state",
+      { tag: "@E-EMPTY-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
 
-      await expect(page.getByTestId("event-card").first()).toBeVisible({
-        timeout: 15000,
-      });
-      await expect(page.getByTestId("empty-state")).not.toBeVisible();
-    });
+        await page.route(EVENTS_LIST_ROUTE, async (route) => {
+          if (route.request().method() !== "GET") {
+            await route.continue();
+            return;
+          }
+          if (!listRequestHasNameMarker(route.request().url())) {
+            await route.continue();
+            return;
+          }
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              count: 1,
+              next: null,
+              previous: null,
+              results: [MINIMAL_EVENT_RESULT],
+            }),
+          });
+        });
+
+        await page.goto(
+          `/events?view=list&name=${encodeURIComponent(FILTER_NAME_MARKER)}`
+        );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          /events/i
+        );
+
+        await expect(page.getByTestId("event-card").first()).toBeVisible({
+          timeout: 15000,
+        });
+        await expect(page.getByTestId("empty-state")).not.toBeVisible();
+      }
+    );
   }
 );

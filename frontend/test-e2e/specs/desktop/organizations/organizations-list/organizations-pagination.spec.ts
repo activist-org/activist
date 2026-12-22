@@ -38,86 +38,90 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Organizations Pagination", { tag: "@desktop" }, () => {
-  test("should automatically paginate when all results are in viewport", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "should automatically paginate when all results are in viewport",
+    { tag: "@O-INT-04" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    const orgCards = page.getByTestId("organization-card");
+      const orgCards = page.getByTestId("organization-card");
 
-    await withTestStep(
-      testInfo,
-      "Scroll the layout container to trigger loading more organizations",
-      async () => {
-        await loadSecondPage(page, orgCards);
-      }
-    );
+      await withTestStep(
+        testInfo,
+        "Scroll the layout container to trigger loading more organizations",
+        async () => {
+          await loadSecondPage(page, orgCards);
+        }
+      );
 
-    await withTestStep(
-      testInfo,
-      "Ensure no duplicate organizations appear after pagination",
-      async () => {
-        const titles = await orgCards.evaluateAll((nodes) =>
-          nodes.map((item) => item.textContent?.trim())
-        );
-        const uniqueTitles = new Set(titles);
-        expect(uniqueTitles.size).toEqual(titles.length);
-      }
-    );
-  });
+      await withTestStep(
+        testInfo,
+        "Ensure no duplicate organizations appear after pagination",
+        async () => {
+          const titles = await orgCards.evaluateAll((nodes) =>
+            nodes.map((item) => item.textContent?.trim())
+          );
+          const uniqueTitles = new Set(titles);
+          expect(uniqueTitles.size).toEqual(titles.length);
+        }
+      );
+    }
+  );
 
-  test("should reset pagination and reload on filter change", async ({
-    page,
-  }, testInfo) => {
-    logTestPath(testInfo);
+  test(
+    "should reset pagination and reload on filter change",
+    { tag: "@O-INT-04" },
+    async ({ page }, testInfo) => {
+      logTestPath(testInfo);
 
-    const orgCards = page.getByTestId("organization-card");
+      const orgCards = page.getByTestId("organization-card");
 
-    await withTestStep(
-      testInfo,
-      "Scroll container to trigger all organizations to load via pagination",
-      async () => {
-        await loadSecondPage(page, orgCards);
-      }
-    );
+      await withTestStep(
+        testInfo,
+        "Scroll container to trigger all organizations to load via pagination",
+        async () => {
+          await loadSecondPage(page, orgCards);
+        }
+      );
 
-    await withTestStep(
-      testInfo,
-      "Apply city filter and verify results reset to first page",
-      async () => {
-        const sidebarLeft = newSidebarLeft(page);
-        await sidebarLeft.open();
+      await withTestStep(
+        testInfo,
+        "Apply city filter and verify results reset to first page",
+        async () => {
+          const sidebarLeft = newSidebarLeft(page);
+          await sidebarLeft.open();
 
-        const organizationsFilter = newOrganizationsFilter(page);
-        const cityInput = organizationsFilter.getCityInput();
-        await expect(cityInput).toBeVisible();
+          const organizationsFilter = newOrganizationsFilter(page);
+          const cityInput = organizationsFilter.getCityInput();
+          await expect(cityInput).toBeVisible();
 
-        await cityInput.fill("Berlin");
-        await cityInput.blur();
+          await cityInput.fill("Berlin");
+          await cityInput.blur();
 
-        await page.waitForURL(/city=Berlin/, { timeout: 5000 });
-        await page.waitForLoadState("networkidle");
+          await page.waitForURL(/city=Berlin/, { timeout: 5000 });
+          await page.waitForLoadState("networkidle");
 
-        const filteredCount = await orgCards.count();
-        expect(filteredCount).toBeLessThanOrEqual(10);
-      }
-    );
+          const filteredCount = await orgCards.count();
+          expect(filteredCount).toBeLessThanOrEqual(10);
+        }
+      );
 
-    await withTestStep(
-      testInfo,
-      "Navigate to unfiltered list and verify pagination resumes",
-      async () => {
-        await page.goto("/organizations");
-        await page.waitForLoadState("networkidle");
+      await withTestStep(
+        testInfo,
+        "Navigate to unfiltered list and verify pagination resumes",
+        async () => {
+          await page.goto("/organizations");
+          await page.waitForLoadState("networkidle");
 
-        await loadSecondPage(page, orgCards);
+          await loadSecondPage(page, orgCards);
 
-        const titles = await orgCards.evaluateAll((nodes) =>
-          nodes.map((item) => item.textContent?.trim())
-        );
-        const uniqueTitles = new Set(titles);
-        expect(uniqueTitles.size).toEqual(titles.length);
-      }
-    );
-  });
+          const titles = await orgCards.evaluateAll((nodes) =>
+            nodes.map((item) => item.textContent?.trim())
+          );
+          const uniqueTitles = new Set(titles);
+          expect(uniqueTitles.size).toEqual(titles.length);
+        }
+      );
+    }
+  );
 });

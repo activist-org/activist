@@ -19,7 +19,7 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
   // Override to run without authentication (tests sign-in menu).
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("User can open searchbar", async ({ page }) => {
+  test("User can open searchbar", { tag: "@H-INT-02" }, async ({ page }) => {
     const sidebarLeft = newSidebarLeft(page);
     const searchbar = newSearchbar(page);
 
@@ -30,121 +30,137 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
     await expect(searchbar.input).not.toBeVisible();
   });
 
-  test("User can open searchbar with CTRL+'/'", async ({ page }) => {
-    const sidebarLeft = newSidebarLeft(page);
-    const searchbar = newSearchbar(page);
+  test(
+    "User can open searchbar with CTRL+'/'",
+    { tag: "@H-INT-02" },
+    async ({ page }) => {
+      const sidebarLeft = newSidebarLeft(page);
+      const searchbar = newSearchbar(page);
 
-    await sidebarLeft.close();
-    await sidebarLeft.expectIsCollapsed();
+      await sidebarLeft.close();
+      await sidebarLeft.expectIsCollapsed();
 
-    await pressControlKey(page, "/");
-    await sidebarLeft.expectIsExpanded("CTRL+'/' should expand left sidebar");
-    await sidebarLeft.expectIsLockedOpen(
-      "CTRL+'/' should lock left sidebar open"
-    );
-    await expect(searchbar.input).toBeFocused();
+      await pressControlKey(page, "/");
+      await sidebarLeft.expectIsExpanded("CTRL+'/' should expand left sidebar");
+      await sidebarLeft.expectIsLockedOpen(
+        "CTRL+'/' should lock left sidebar open"
+      );
+      await expect(searchbar.input).toBeFocused();
 
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.mouseLeave();
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.mouseLeave();
 
-    // Verify searchbar is no longer visible/focused when sidebar is closed.
-    await expect(searchbar.input).not.toBeVisible();
-  });
-
-  test("Navigation main options: Events and Organizations", async ({
-    page,
-  }) => {
-    const { eventsLink, organizationsLink } = newMainNavOptions(page);
-
-    const links = [
-      { link: organizationsLink, path: "/organizations" },
-      { link: eventsLink, path: "/events" },
-    ];
-
-    for (const { link, path } of links) {
-      await link.click();
-
-      await page.waitForURL(`**${path}`);
-      expect(page.url()).toContain(path);
+      // Verify searchbar is no longer visible/focused when sidebar is closed.
+      await expect(searchbar.input).not.toBeVisible();
     }
-  });
+  );
 
-  test("Navigation submenus: Info and Join activist", async ({ page }) => {
-    const infoMenu = newInfoMenu(page);
-    const signInMenu = newSignInMenu(page);
-    const submenus = [
-      {
-        submenu: infoMenu,
-        options: [
-          { link: infoMenu.helpOption, path: "/help" },
-          { link: infoMenu.documentationOption, path: "/docs" },
-          { link: infoMenu.legalOption, path: "/legal" },
-        ],
-      },
-      {
-        submenu: signInMenu,
-        options: [
-          { link: signInMenu.signInOption, path: "/auth/sign-in" },
-          { link: signInMenu.signUpOption, path: "/auth/sign-up" },
-        ],
-      },
-    ];
+  test(
+    "Navigation main options: Events and Organizations",
+    { tag: "@H-NAV-01" },
+    async ({ page }) => {
+      const { eventsLink, organizationsLink } = newMainNavOptions(page);
 
-    for (const { submenu, options } of submenus) {
-      for (const { link, path } of options) {
-        await submenu.toggleOpenButton.click();
+      const links = [
+        { link: organizationsLink, path: "/organizations" },
+        { link: eventsLink, path: "/events" },
+      ];
+
+      for (const { link, path } of links) {
         await link.click();
 
         await page.waitForURL(`**${path}`);
         expect(page.url()).toContain(path);
-
-        await page.goto("/events");
       }
     }
-  });
+  );
 
-  test("Left Menu should expand, collapse, and lock open", async ({ page }) => {
-    const sidebarLeft = newSidebarLeft(page);
+  test(
+    "Navigation submenus: Info and Join activist",
+    { tag: "@H-NAV-02" },
+    async ({ page }) => {
+      const infoMenu = newInfoMenu(page);
+      const signInMenu = newSignInMenu(page);
+      const submenus = [
+        {
+          submenu: infoMenu,
+          options: [
+            { link: infoMenu.helpOption, path: "/help" },
+            { link: infoMenu.documentationOption, path: "/docs" },
+            { link: infoMenu.legalOption, path: "/legal" },
+          ],
+        },
+        {
+          submenu: signInMenu,
+          options: [
+            { link: signInMenu.signInOption, path: "/auth/sign-in" },
+            { link: signInMenu.signUpOption, path: "/auth/sign-up" },
+          ],
+        },
+      ];
 
-    await sidebarLeft.close();
+      for (const { submenu, options } of submenus) {
+        for (const { link, path } of options) {
+          await submenu.toggleOpenButton.click();
+          await link.click();
 
-    await sidebarLeft.expectIsCollapsed("should be collapsed");
+          await page.waitForURL(`**${path}`);
+          expect(page.url()).toContain(path);
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.expectIsExpanded("should expand on mouse enter");
-    await sidebarLeft.expectIsUnlocked("should be unlocked");
+          await page.goto("/events");
+        }
+      }
+    }
+  );
 
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsCollapsed("should collapse on mouse leave");
+  test(
+    "Left Menu should expand, collapse, and lock open",
+    { tag: "@H-UI-01" },
+    async ({ page }) => {
+      const sidebarLeft = newSidebarLeft(page);
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.expectIsExpanded("should expand on mouse enter");
+      await sidebarLeft.close();
 
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsLockedOpen(
-      "lock toggle button should point left when locked"
-    );
-    await sidebarLeft.expectIsExpanded(
-      "should stay expanded on mouse leave when locked"
-    );
+      await sidebarLeft.expectIsCollapsed("should be collapsed");
 
-    await sidebarLeft.mouseEnter();
-    await sidebarLeft.lockToggle.click();
-    await sidebarLeft.expectIsUnlocked(
-      "lock toggle button should point right when unlocked"
-    );
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.expectIsExpanded("should expand on mouse enter");
+      await sidebarLeft.expectIsUnlocked("should be unlocked");
 
-    await sidebarLeft.mouseLeave();
-    await sidebarLeft.expectIsCollapsed(
-      "should collapse on mouse leave when unlocked"
-    );
-  });
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsCollapsed("should collapse on mouse leave");
 
-  test("Signed-out users are redirected to sign in from Home", async ({
-    page,
-  }) => {
-    await page.goto("/home");
-    await expect(page).toHaveURL(/\/auth\/sign-in/);
-  });
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.expectIsExpanded("should expand on mouse enter");
+
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsLockedOpen(
+        "lock toggle button should point left when locked"
+      );
+      await sidebarLeft.expectIsExpanded(
+        "should stay expanded on mouse leave when locked"
+      );
+
+      await sidebarLeft.mouseEnter();
+      await sidebarLeft.lockToggle.click();
+      await sidebarLeft.expectIsUnlocked(
+        "lock toggle button should point right when unlocked"
+      );
+
+      await sidebarLeft.mouseLeave();
+      await sidebarLeft.expectIsCollapsed(
+        "should collapse on mouse leave when unlocked"
+      );
+    }
+  );
+
+  test(
+    "Signed-out users are redirected to sign in from Home",
+    { tag: "@A-AUTH-01" },
+    async ({ page }) => {
+      await page.goto("/home");
+      await expect(page).toHaveURL(/\/auth\/sign-in/);
+    }
+  );
 });

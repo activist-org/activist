@@ -51,3 +51,33 @@ jobs:
         if: always()
         working-directory: ./frontend
         run: yarn lint
+
+      # Report only for now: a lost scenario shows a warning but does not fail
+      # the job. Delete `continue-on-error` to make the check required.
+      - name: Check E2E Scenario Coverage
+        if: always()
+        continue-on-error: true
+        working-directory: ./frontend
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          node test-e2e/scripts/e2e-coverage.mjs > /dev/null
+          status=0
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_REF"
+            node test-e2e/scripts/e2e-coverage.mjs --check "origin/$BASE_REF" > test-results/e2e-coverage-gate.txt 2>&1 || status=$?
+            cat test-results/e2e-coverage-gate.txt
+            {
+              echo "## Compared with $BASE_REF"
+              echo '```text'
+              cat test-results/e2e-coverage-gate.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat test-results/e2e-coverage-latest.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -eq 1 ]; then
+            echo "::warning title=E2E scenario coverage::A scenario lost its test. See the job summary for which one and how to fix it."
+          elif [ "$status" -ne 0 ]; then
+            echo "::warning title=E2E scenario coverage::The coverage check could not run. See this step's log."
+          fi
+          exit "$status"

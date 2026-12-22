@@ -68,21 +68,25 @@ test.describe(
 
     // MARK: Modal opens
 
-    test("modal opens with correct heading", async ({ page }) => {
-      const modal = newCreateGroupModal(page);
-      await expect(modal.root).toBeVisible();
-      await expect(
-        modal.root.getByRole("heading", {
-          level: 2,
-          name: new RegExp(
-            getEnglishText(
-              "i18n.components.modal_create_group.create_new_group"
+    test(
+      "modal opens with correct heading",
+      { tag: "@GC-UI-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        await expect(modal.root).toBeVisible();
+        await expect(
+          modal.root.getByRole("heading", {
+            level: 2,
+            name: new RegExp(
+              getEnglishText(
+                "i18n.components.modal_create_group.create_new_group"
+              ),
+              "i"
             ),
-            "i"
-          ),
-        })
-      ).toBeVisible();
-    });
+          })
+        ).toBeVisible();
+      }
+    );
 
     // MARK: Accessibility
 
@@ -91,7 +95,7 @@ test.describe(
 
       test(
         "step 1 group details has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@GC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateGroupModal(page);
@@ -113,7 +117,7 @@ test.describe(
 
       test(
         "step 2 location has no detectable accessibility issues in modal",
-        { tag: "@accessibility" },
+        { tag: ["@accessibility", "@GC-A11Y-01"] },
         async ({ page }, testInfo) => {
           logTestPath(testInfo);
           const modal = newCreateGroupModal(page);
@@ -140,107 +144,121 @@ test.describe(
 
     // MARK: Validation
 
-    test("step 1 shows validation when required fields are empty", async ({
-      page,
-    }) => {
-      const modal = newCreateGroupModal(page);
-      await expect(modal.root).toBeVisible();
-      await expect(modal.detailsForm).toBeVisible();
+    test(
+      "step 1 shows validation when required fields are empty",
+      { tag: "@GC-VAL-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        await expect(modal.root).toBeVisible();
+        await expect(modal.detailsForm).toBeVisible();
 
-      await modal.getNextStepButton().click();
+        await modal.getNextStepButton().click();
 
-      await expect(modal.detailsForm).toBeVisible();
-      await expect(modal.root).toBeVisible();
-    });
+        await expect(modal.detailsForm).toBeVisible();
+        await expect(modal.root).toBeVisible();
+      }
+    );
 
     // MARK: Details and Location
 
-    test("step 1 to 2: filled details advance to location step", async ({
-      page,
-    }) => {
-      const modal = newCreateGroupModal(page);
-      await expect(modal.detailsForm).toBeVisible();
+    test(
+      "step 1 to 2: filled details advance to location step",
+      { tag: "@GC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        await expect(modal.detailsForm).toBeVisible();
 
-      await modal.nameField.fill("E2E Group");
-      await modal.descriptionField.fill("Description for group E2E.");
-      await selectFirstOrganization(modal);
+        await modal.nameField.fill("E2E Group");
+        await modal.descriptionField.fill("Description for group E2E.");
+        await selectFirstOrganization(modal);
 
-      await modal.getNextStepButton().click({ force: true });
+        await modal.getNextStepButton().click({ force: true });
 
-      await expect(modal.locationForm).toBeVisible();
-    });
+        await expect(modal.locationForm).toBeVisible();
+      }
+    );
 
     // MARK: Step indicator + previous
 
-    test("step indicator shows current step; back returns without losing detail data", async ({
-      page,
-    }) => {
-      const modal = newCreateGroupModal(page);
-      await expect(modal.root).toContainText(machineStepLabel(1, 2));
+    test(
+      "step indicator shows current step; back returns without losing detail data",
+      { tag: "@GC-NAV-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        await expect(modal.root).toContainText(machineStepLabel(1, 2));
 
-      const groupName = "Step indicator group";
-      const description = "Data must survive Prev.";
-      await modal.nameField.fill(groupName);
-      await modal.descriptionField.fill(description);
-      await selectFirstOrganization(modal);
+        const groupName = "Step indicator group";
+        const description = "Data must survive Prev.";
+        await modal.nameField.fill(groupName);
+        await modal.descriptionField.fill(description);
+        await selectFirstOrganization(modal);
 
-      await modal.getNextStepButton().click({ force: true });
-      await expect(modal.locationForm).toBeVisible();
-      await expect(modal.root).toContainText(machineStepLabel(2, 2));
+        await modal.getNextStepButton().click({ force: true });
+        await expect(modal.locationForm).toBeVisible();
+        await expect(modal.root).toContainText(machineStepLabel(2, 2));
 
-      await modal.getPreviousStepButton().click();
-      await expect(modal.detailsForm).toBeVisible();
-      await expect(modal.root).toContainText(machineStepLabel(1, 2));
+        await modal.getPreviousStepButton().click();
+        await expect(modal.detailsForm).toBeVisible();
+        await expect(modal.root).toContainText(machineStepLabel(1, 2));
 
-      await expect(modal.nameField).toHaveValue(groupName);
-      await expect(modal.descriptionField).toHaveValue(description);
-    });
+        await expect(modal.nameField).toHaveValue(groupName);
+        await expect(modal.descriptionField).toHaveValue(description);
+      }
+    );
 
     // MARK: Modal close
 
-    test("modal close button hides modal", async ({ page }) => {
-      const modal = newCreateGroupModal(page);
-      await expect(modal.root).toBeVisible();
+    test(
+      "modal close button hides modal",
+      { tag: "@GC-UI-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        await expect(modal.root).toBeVisible();
 
-      await modal.closeButton.click();
+        await modal.closeButton.click();
 
-      await expect(modal.root).not.toBeVisible();
-    });
+        await expect(modal.root).not.toBeVisible();
+      }
+    );
 
     // MARK: Full flow
 
-    test("full flow closes modal and navigates to new group about page", async ({
-      page,
-    }) => {
-      const modal = newCreateGroupModal(page);
-      const timestamp = Date.now();
-      const groupName = `E2E New Group ${timestamp}`;
+    test(
+      "full flow closes modal and navigates to new group about page",
+      { tag: "@GC-HAPPY-01" },
+      async ({ page }) => {
+        const modal = newCreateGroupModal(page);
+        const timestamp = Date.now();
+        const groupName = `E2E New Group ${timestamp}`;
 
-      await modal.nameField.fill(groupName);
-      await modal.taglineField.fill("Created by Playwright.");
-      await modal.descriptionField.fill("Full flow group create test.");
-      await selectFirstOrganization(modal);
+        await modal.nameField.fill(groupName);
+        await modal.taglineField.fill("Created by Playwright.");
+        await modal.descriptionField.fill("Full flow group create test.");
+        await selectFirstOrganization(modal);
 
-      await modal.getNextStepButton().click({ force: true });
-      await expect(modal.locationForm).toBeVisible();
-      // Country is pre-filled from the selected org's location data via a deferred
-      // resetForm (setTimeout 0) in Form.vue. Waiting for the country field to show
-      // a value ensures that resetForm has already fired – filling city before this
-      // would be cleared by the pending resetForm call.
-      await expect(modal.countryField).not.toHaveValue("", { timeout: 15000 });
+        await modal.getNextStepButton().click({ force: true });
+        await expect(modal.locationForm).toBeVisible();
+        // Country is pre-filled from the selected org's location data via a deferred
+        // resetForm (setTimeout 0) in Form.vue. Waiting for the country field to show
+        // a value ensures that resetForm has already fired – filling city before this
+        // would be cleared by the pending resetForm call.
+        await expect(modal.countryField).not.toHaveValue("", {
+          timeout: 15000,
+        });
 
-      await modal.cityField.fill("Berlin");
+        await modal.cityField.fill("Berlin");
 
-      await modal.submitLocationButton.click();
+        await modal.submitLocationButton.click();
 
-      // waitForURL is used instead of waitForResponse because on mobile the
-      // page navigates away fast enough that the response context is destroyed
-      // before waitForResponse can resolve, causing "Target page context closed".
-      await expect(page).toHaveURL(
-        /\/organizations\/[^/]+\/groups\/[^/]+\/about/,
-        { timeout: 30000 }
-      );
-    });
+        // waitForURL is used instead of waitForResponse because on mobile the
+        // page navigates away fast enough that the response context is destroyed
+        // before waitForResponse can resolve, causing "Target page context closed".
+        await expect(page).toHaveURL(
+          /\/organizations\/[^/]+\/groups\/[^/]+\/about/,
+          { timeout: 30000 }
+        );
+      }
+    );
 
     // MARK: Create API errors
 
@@ -249,62 +267,67 @@ test.describe(
         await page.unrouteAll();
       });
 
-      test("shows error toast when create group returns 500", async ({
-        page,
-      }, testInfo) => {
-        logTestPath(testInfo);
+      test(
+        "shows error toast when create group returns 500",
+        { tag: "@GC-ERR-01" },
+        async ({ page }, testInfo) => {
+          logTestPath(testInfo);
 
-        await page.route("**/api/auth/communities/groups", async (route) => {
-          if (route.request().method() !== "POST") {
-            await route.continue();
-            return;
-          }
-          await route.fulfill({
-            status: 500,
-            contentType: "application/json",
-            body: JSON.stringify({ detail: "E2E: group create failed." }),
+          await page.route("**/api/auth/communities/groups", async (route) => {
+            if (route.request().method() !== "POST") {
+              await route.continue();
+              return;
+            }
+            await route.fulfill({
+              status: 500,
+              contentType: "application/json",
+              body: JSON.stringify({ detail: "E2E: group create failed." }),
+            });
           });
-        });
 
-        const modal = newCreateGroupModal(page);
+          const modal = newCreateGroupModal(page);
 
-        await modal.nameField.fill("E2E Group Error Path");
-        await modal.descriptionField.fill(
-          "Should not persist after failed create."
-        );
-        await selectFirstOrganization(modal);
+          await modal.nameField.fill("E2E Group Error Path");
+          await modal.descriptionField.fill(
+            "Should not persist after failed create."
+          );
+          await selectFirstOrganization(modal);
 
-        await modal.getNextStepButton().click({ force: true });
-        await expect(modal.locationForm).toBeVisible();
-        // Same deferred resetForm race as the full flow test: wait for country
-        // to be pre-filled before filling city.
-        await expect(modal.countryField).not.toHaveValue("", {
-          timeout: 15000,
-        });
+          await modal.getNextStepButton().click({ force: true });
+          await expect(modal.locationForm).toBeVisible();
+          // Same deferred resetForm race as the full flow test: wait for country
+          // to be pre-filled before filling city.
+          await expect(modal.countryField).not.toHaveValue("", {
+            timeout: 15000,
+          });
 
-        await modal.cityField.fill("Berlin");
+          await modal.cityField.fill("Berlin");
 
-        const createResponse = page.waitForResponse(isPostCreateGroupResponse, {
-          timeout: 30000,
-        });
-        await modal.submitLocationButton.click();
+          const createResponse = page.waitForResponse(
+            isPostCreateGroupResponse,
+            {
+              timeout: 30000,
+            }
+          );
+          await modal.submitLocationButton.click();
 
-        const createRes = await createResponse;
-        expect(
-          createRes.status(),
-          `POST group expected 500 error path, got ${createRes.status()}`
-        ).toBe(500);
+          const createRes = await createResponse;
+          expect(
+            createRes.status(),
+            `POST group expected 500 error path, got ${createRes.status()}`
+          ).toBe(500);
 
-        await expect(errorToast(page)).toBeVisible({ timeout: 15000 });
-        await expect(errorToast(page)).toContainText(
-          /E2E: group create failed/i
-        );
+          await expect(errorToast(page)).toBeVisible({ timeout: 15000 });
+          await expect(errorToast(page)).toContainText(
+            /E2E: group create failed/i
+          );
 
-        await expect(modal.root).toBeVisible({ timeout: 15000 });
-        await expect(page).not.toHaveURL(
-          /\/organizations\/[^/]+\/groups\/[^/]+\/about/
-        );
-      });
+          await expect(modal.root).toBeVisible({ timeout: 15000 });
+          await expect(page).not.toHaveURL(
+            /\/organizations\/[^/]+\/groups\/[^/]+\/about/
+          );
+        }
+      );
     });
   }
 );
@@ -320,17 +343,19 @@ test.describe(
       await page.waitForURL("**/events**");
     });
 
-    test("Create control is not shown in left sidebar footer", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      await expect(page.locator("#sidebar-left")).toBeVisible({
-        timeout: 15000,
-      });
-      const sidebarLeft = newSidebarLeft(page);
-      await sidebarLeft.open();
-      await expect(page.locator("#sidebar-left #create")).toHaveCount(0);
-    });
+    test(
+      "Create control is not shown in left sidebar footer",
+      { tag: "@A-AUTH-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        await expect(page.locator("#sidebar-left")).toBeVisible({
+          timeout: 15000,
+        });
+        const sidebarLeft = newSidebarLeft(page);
+        await sidebarLeft.open();
+        await expect(page.locator("#sidebar-left #create")).toHaveCount(0);
+      }
+    );
   }
 );
 
@@ -345,14 +370,16 @@ test.describe(
       await page.waitForURL("**/events**");
     });
 
-    test("Create control is not shown in header drawer menu", async ({
-      page,
-    }, testInfo) => {
-      logTestPath(testInfo);
-      const sidebarRight = newSidebarRight(page);
-      await sidebarRight.openButton.click();
-      await expect(sidebarRight.closeButton).toBeVisible();
-      await expect(page.locator("#drawer-navigation #create")).toHaveCount(0);
-    });
+    test(
+      "Create control is not shown in header drawer menu",
+      { tag: "@A-AUTH-02" },
+      async ({ page }, testInfo) => {
+        logTestPath(testInfo);
+        const sidebarRight = newSidebarRight(page);
+        await sidebarRight.openButton.click();
+        await expect(sidebarRight.closeButton).toBeVisible();
+        await expect(page.locator("#drawer-navigation #create")).toHaveCount(0);
+      }
+    );
   }
 );
