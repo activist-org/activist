@@ -108,15 +108,12 @@ describe("useCustomMutation", () => {
     const invalidate = vi.fn();
 
     const { mutate } = scope.run(() =>
-      useCustomMutation(
-        vi.fn().mockResolvedValue(result),
-        {
-          cacheStrategy: "optimistic",
-          optimisticUpdate,
-          rollback,
-          invalidate,
-        }
-      )
+      useCustomMutation(vi.fn().mockResolvedValue(result), {
+        cacheStrategy: "optimistic",
+        optimisticUpdate,
+        rollback,
+        invalidate,
+      })
     )!;
 
     await mutate("variables");
@@ -133,15 +130,12 @@ describe("useCustomMutation", () => {
     const invalidate = vi.fn();
 
     const { mutate } = scope.run(() =>
-      useCustomMutation(
-        vi.fn().mockRejectedValue(error),
-        {
-          cacheStrategy: "optimistic",
-          optimisticUpdate,
-          rollback,
-          invalidate,
-        }
-      )
+      useCustomMutation(vi.fn().mockRejectedValue(error), {
+        cacheStrategy: "optimistic",
+        optimisticUpdate,
+        rollback,
+        invalidate,
+      })
     )!;
 
     await expect(mutate(["second", "first"])).rejects.toBe(error);
@@ -157,15 +151,12 @@ describe("useCustomMutation", () => {
     const invalidate = vi.fn();
 
     const { mutate } = scope.run(() =>
-      useCustomMutation(
-        vi.fn().mockRejectedValue(error),
-        {
-          cacheStrategy: "optimistic",
-          optimisticUpdate,
-          rollback,
-          invalidate,
-        }
-      )
+      useCustomMutation(vi.fn().mockRejectedValue(error), {
+        cacheStrategy: "optimistic",
+        optimisticUpdate,
+        rollback,
+        invalidate,
+      })
     )!;
 
     await expect(mutate("variables")).rejects.toBe(error);
@@ -179,13 +170,10 @@ describe("useCustomMutation", () => {
     const invalidate = vi.fn();
 
     const { mutate } = scope.run(() =>
-      useCustomMutation(
-        vi.fn().mockResolvedValue("saved"),
-        {
-          cacheStrategy: "invalidate",
-          invalidate,
-        }
-      )
+      useCustomMutation(vi.fn().mockResolvedValue("saved"), {
+        cacheStrategy: "invalidate",
+        invalidate,
+      })
     )!;
 
     await mutate("variables");
