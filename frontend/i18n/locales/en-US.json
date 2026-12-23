@@ -351,6 +351,7 @@
   "i18n.components.modal_details_event.invalid_time_range": "The end time must be after the start time.",
   "i18n.components.modal_details_event.location": "Event location",
   "i18n.components.modal_details_event.location_no_results": "No matching locations found. Check the city or address and try again.",
+  "i18n.components.modal_details_event.location_required": "Search for a location, then select one from the results",
   "i18n.components.modal_details_event.online_link": "Online link",
   "i18n.components.modal_details_event.online_link_url": "Enter a valid online link",
   "i18n.components.modal_details_event.overlapping_times": "Event times cannot overlap.",

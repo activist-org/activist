@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { VueWrapper } from "@vue/test-utils";
+import type { ZodType } from "zod";
 
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { getEnglishText } from "#shared/utils/i18n";
 
 import ModalDetailsEvent from "../../../app/components/modal/details/ModalDetailsEvent.vue";
 import {
@@ -188,6 +191,47 @@ describe("ModalDetailsEvent", () => {
       all_day: true,
       date: "2030-01-01",
     });
+  });
+
+  it("tells the user to pick a location when a physical event has none", () => {
+    eventData.value = createMockEvent({
+      id: "event-1",
+      locationType: "physical",
+      orgs: [],
+      physicalLocation: undefined,
+      times: [],
+    });
+
+    const wrapper = createWrapper();
+    const schema = wrapper
+      .findComponent({ name: "Form" })
+      .props("schema") as ZodType;
+    const result = schema.safeParse({
+      times: [
+        {
+          allDay: false,
+          start: new Date("2030-01-01T10:00:00Z"),
+          end: new Date("2030-01-01T12:00:00Z"),
+        },
+      ],
+    });
+
+    expect(result.error?.issues).toEqual([
+      expect.objectContaining({
+        path: ["location"],
+        message: getEnglishText(
+          "i18n.components.modal_details_event.location_required"
+        ),
+      }),
+    ]);
+  });
+
+  it("shows the location error only once", () => {
+    const wrapper = createWrapper();
+
+    expect(
+      wrapper.find('[data-name="location"] form-error-message-stub').exists()
+    ).toBe(false);
   });
 
   it("submits a physical payload using the selected location suggestion's label", () => {

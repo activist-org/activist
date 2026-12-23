@@ -62,7 +62,7 @@
 
           <FormItem
             v-if="locationType === 'physical'"
-            v-slot="{ id, handleChange, value, errorMessage }"
+            v-slot="{ id, handleChange, value }"
             :label="t('i18n.components.modal_details_event.location')"
             name="location"
           >
@@ -81,7 +81,6 @@
             <span v-if="showNoLocationResults" class="error-text text-sm">
               {{ t("i18n.components.modal_details_event.location_no_results") }}
             </span>
-            <FormErrorMessage :message="errorMessage.value" />
           </FormItem>
 
           <FormListItem
@@ -288,7 +287,7 @@ const schema = z
     } else if (!hasSavedLocation.value && !values.location) {
       ctx.addIssue({
         code: "custom",
-        message: t("i18n._global.required"),
+        message: t("i18n.components.modal_details_event.location_required"),
         path: ["location"],
       });
     }
