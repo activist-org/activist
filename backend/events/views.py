@@ -135,11 +135,13 @@ class EventAPIView(GenericAPIView[Event]):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
 
+        # Use get_serializer so the request is passed in the serializer context,
+        # which is needed for request dependent fields like is_supported_by_user.
         if page is not None:
-            serializer = self.serializer_class(page, many=True)
+            serializer = self.get_serializer(page, many=True)
             return self.get_paginated_response(serializer.data)
 
-        serializer = self.serializer_class(queryset, many=True)
+        serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
     @extend_schema(

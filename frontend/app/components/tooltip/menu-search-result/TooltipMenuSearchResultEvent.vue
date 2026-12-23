@@ -2,15 +2,25 @@
 <template>
   <TooltipBase class="rounded-md" data-testid="menu-tooltip">
     <div class="flex-col space-y-2">
-      <!-- <BtnAction
+      <BtnAction
+        v-if="isUserSignedIn"
+        @click="handleSupport"
         @keydown="handleTabPress(false, $event)"
-        class="flex max-h-10 w-full"
+        :ariaLabel="
+          isSupportedByUser
+            ? 'i18n.components.tooltip_menu_search_result_event.remove_support_aria_label'
+            : 'i18n._global.support_event_aria_label'
+        "
+        class="flex max-h-10 w-full items-center"
         :cta="true"
-        label="i18n._global.support"
-        leftIcon="IconSupport"
         fontSize="lg"
-        ariaLabel="i18n._global.support_event_aria_label"
-      /> -->
+        :label="
+          isSupportedByUser
+            ? 'i18n.components.tooltip.menu_search_result._global.remove_support'
+            : 'i18n._global.support'
+        "
+        leftIcon="IconSupport"
+      />
       <!-- <BtnAction
         class="flex max-h-10 w-full items-center"
         :cta="true"
@@ -56,4 +66,20 @@ const { downloadEventCalendar } = useDownloadEventCalendar();
 const downloadCalendarEntry = () => downloadEventCalendar(props.event.id);
 
 const { openModal: openModalSharePage } = useModalHandlers("ModalSharePage");
+
+// MARK: Support Functions
+
+const { isUserSignedIn } = useUser();
+
+const eventId = computed(() => props.event.id);
+const { createSupport, deleteSupport } = useEventSupportMutations(eventId);
+
+const isSupportedByUser = computed(
+  () => props.event.isSupportedByUser ?? false
+);
+
+const handleSupport = () => {
+  if (isSupportedByUser.value) return deleteSupport();
+  createSupport();
+};
 </script>
