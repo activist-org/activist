@@ -3,21 +3,29 @@
 export const commandPaletteData = [
   {
     id: 1,
-    category: "home",
+    category: "Jump To",
     path: "home",
     iconName: "HOME",
     displayName: "i18n._global.home",
   },
+
   {
     id: 2,
-    category: "events",
+    category: "Jump To",
     path: "events",
     iconName: "EVENT",
     displayName: "i18n._global.events",
   },
   {
     id: 3,
-    category: "create_modals",
+    category: "Jump To",
+    path: "organizations",
+    iconName: "ORGANIZATION",
+    displayName: "i18n._global.organizations",
+  },
+  {
+    id: 4,
+    category: "Actions",
     iconName: "EVENT",
     displayName: "i18n._global.create_event",
     action: {
@@ -34,7 +42,7 @@ export const commandPaletteData = [
   },
   {
     id: 5,
-    category: "create_modals",
+    category: "Actions",
     iconName: "ORGANIZATION",
     displayName: "i18n._global.create_organization",
     action: {

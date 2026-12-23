@@ -33,16 +33,21 @@
         <!-- MARK: Search results output. -->
         <ComboboxOptions
           v-if="filteredCommands.length > 0"
-          class="overflow-y-auto pt-2"
+          class="max-h-80 overflow-y-auto pt-2"
           static
         >
           <!-- MARK: Individual search result/s. -->
-          <ComboboxOption
-            v-for="command in filteredCommands"
-            :key="command.id"
-            v-slot="{ active }"
-            :value="command"
+          <template
+            v-for="group in commandGroups"
+            :key="group.category || 'ungrouped'"
           >
+            <li class="text-lg pb-3 pt-4 first-of-type:pt-2" v-if="group.category" role="presentation">{{group.category}}</li>
+            <ComboboxOption
+              v-for="command in group.visibleItems"
+              :key="command.id"
+              v-slot="{active}"
+              :value="command"
+            >
             <div
               :class="[
                 'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
@@ -64,7 +69,8 @@
                 </span>
               </div>
             </div>
-          </ComboboxOption>
+            </ComboboxOption>
+          </template>
         </ComboboxOptions>
         <div v-else-if="searchTerm.length > 0 && filteredCommands.length == 0">
           No results for: {{ searchTerm }}
@@ -91,6 +97,7 @@ const { t } = useI18n();
 
 interface Command {
   id: number | string;
+  category?: string;
   path?: string;
   iconName: string;
   displayName: string;
@@ -102,7 +109,52 @@ const modalName = "ModalCommandPalette";
 const paletteInput = ref<typeof ComboboxInput | null>(null);
 const searchTerm = ref("");
 const selectedCommand = ref<Command | null>(null);
-const filteredCommands = ref<Command[]>(props.paletteData);
+const maxExpandedItems = 3;
+const expandedTopics = ref(new Set<string>());
+const filteredCommands = computed(() => {
+  const search = searchTerm.value.toLowerCase();
+  if (search) {
+    return props.paletteData.filter((cmd) =>
+      cmd.displayName.toLowerCase().includes(search)
+    );
+  }
+  return props.paletteData;
+});
+
+
+const groupCanExpand = function(category: string) {
+  return category !== "" && !expandedTopics.value.has(category);
+}
+
+const groupVisibleItems = function(category: string, items: Command[]) {
+  if (!groupCanExpand(category)) {
+    return items;
+  }
+  return items.slice(0, maxExpandedItems);
+}
+
+const commandGroups = computed(() => {
+  const groups = new Map<string, Command[]>();
+  for (const cmd of filteredCommands.value) {
+    console.log(cmd);
+    const category = cmd.category ?? "";
+    if (!groups.has(category)) {
+      groups.set(category, [cmd]);
+    }
+    else {
+      groups.get(category)!.push(cmd);
+    }
+  }
+
+  const cGroups = [...groups].map(([category, items]) => {
+    return {
+      category,
+      visibleItems: groupVisibleItems(category, items)
+    }
+  });
+  console.log(cGroups);
+  return cGroups;
+});
 
 const router = useRouter();
 
@@ -119,7 +171,6 @@ const handleEscape = () => {
 const closeCommandPalette = () => {
   // Watch for closeModal emit and do cleanup when it happens.
   searchTerm.value = "";
-  filteredCommands.value = props.paletteData;
 };
 
 watch(selectedCommand, (val) => {
@@ -127,16 +178,6 @@ watch(selectedCommand, (val) => {
     modals.openModal(val.action.target);
   } else if (val?.path) {
     router.push(`/${val.path}`);
-  }
-});
-
-watch(searchTerm, (newVal) => {
-  if (newVal.length > 0) {
-    filteredCommands.value = props.paletteData.filter((dataItem) =>
-      dataItem.displayName.toLowerCase().includes(newVal.toLowerCase())
-    );
-  } else {
-    filteredCommands.value = props.paletteData;
   }
 });
 
