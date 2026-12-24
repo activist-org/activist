@@ -48,7 +48,7 @@
             :key="group.category || 'ungrouped'"
           >
             <li
-              class="capitalize not-first:pt-4 pb-1 text-lg font-bold"
+              class="not-first:pt-4 pb-1 text-lg font-bold capitalize"
               v-if="group.category"
               role="presentation"
             >
@@ -89,14 +89,17 @@
             >
               <div
                 :class="[
-                  'group text-sm text-gray-400 relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
+                  'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2 text-sm text-gray-400',
                   active ? 'bg-highlight' : '',
                 ]"
               >
                 {{
                   expandedTopics.has(group.category)
                     ? "Show less"
-                    : "Show " + group.hiddenItems + " more result" + (group.hiddenItems > 1 ? "s" : "")
+                    : "Show " +
+                      group.hiddenItems +
+                      " more result" +
+                      (group.hiddenItems > 1 ? "s" : "")
                 }}
               </div>
             </ComboboxOption>
@@ -152,7 +155,7 @@ const filteredCommands = computed(() => {
 });
 
 // Because we should reset the expansions if something new is typed
-watch((searchTerm), (val) => {
+watch(searchTerm, (val) => {
   if (val !== "") {
     expandedTopics.value = new Set<string>();
   }
@@ -174,10 +177,10 @@ const commandGroups = computed(() => {
   for (const cmd of filteredCommands.value) {
     let category = cmd.category ?? "";
     category = category !== "" ? t(category) : "";
-    !groups.has(category) ?
-      groups.set(category, [cmd]) :
-      groups.get(category)!.push(cmd);
-    }
+    !groups.has(category)
+      ? groups.set(category, [cmd])
+      : groups.get(category)!.push(cmd);
+  }
 
   const cGroups = [...groups].map(([category, items]) => {
     const visibleItems = groupVisibleItems(category, items);
