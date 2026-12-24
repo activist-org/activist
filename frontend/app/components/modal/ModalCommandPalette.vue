@@ -8,7 +8,12 @@
   >
     <!-- MARK: Main element -->
     <div>
-      <Combobox v-model="selectedCommand" as="div" class="flex flex-col">
+      <Combobox
+        v-model="selectedCommand"
+        by="id"
+        as="div"
+        class="flex flex-col"
+      >
         <div
           class="my-2.5 flex select-none items-center justify-between rounded-md bg-layer-2 px-2 py-1 text-left text-distinct-text transition duration-200 elem-shadow-sm focus-inside"
         >
@@ -41,34 +46,58 @@
             v-for="group in commandGroups"
             :key="group.category || 'ungrouped'"
           >
-            <li class="text-lg pb-3 pt-4 first-of-type:pt-2" v-if="group.category" role="presentation">{{group.category}}</li>
+            <li
+              class="not-first:pt-4 pb-3 text-lg font-bold"
+              v-if="group.category"
+              role="presentation"
+            >
+              {{ group.category }}
+            </li>
             <ComboboxOption
               v-for="command in group.visibleItems"
               :key="command.id"
-              v-slot="{active}"
+              v-slot="{ active }"
               :value="command"
             >
-            <div
-              :class="[
-                'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
-                active ? 'bg-highlight' : '',
-              ]"
-            >
-              <Icon
-                :alt="t(`${command.displayName}`)"
-                :name="IconMap[command.iconName as keyof typeof IconMap]"
-                size="1em"
-              />
-              <div class="relative flex grow justify-between pl-1">
-                {{ t(`${command.displayName}`) }}
-                <span
-                  class="link-text invisible w-16"
-                  :class="{ visible: active }"
-                >
-                  {{ t("i18n.components.modal_command_palette.jump_to") }}
-                </span>
+              <div
+                :class="[
+                  'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
+                  active ? 'bg-highlight' : '',
+                ]"
+              >
+                <Icon
+                  :alt="t(`${command.displayName}`)"
+                  :name="IconMap[command.iconName as keyof typeof IconMap]"
+                  size="1em"
+                />
+                <div class="relative flex grow justify-between pl-1">
+                  {{ t(`${command.displayName}`) }}
+                  <span
+                    class="link-text invisible w-16"
+                    :class="{ visible: active }"
+                  >
+                    {{ t("i18n.components.modal_command_palette.jump_to") }}
+                  </span>
+                </div>
               </div>
-            </div>
+            </ComboboxOption>
+            <ComboboxOption
+              v-if="group.shouldHaveExpand || group.shouldHaveCollapse"
+              v-slot="{ active }"
+              :value="group.toggleExpand"
+            >
+              <div
+                :class="[
+                  'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
+                  active ? 'bg-highlight' : '',
+                ]"
+              >
+                {{
+                  expandedTopics.has(group.category)
+                    ? "Show less"
+                    : "Show " + group.hiddenItems + " more result" + (group.hiddenItems > 1 ? "s" : "")
+                }}
+              </div>
             </ComboboxOption>
           </template>
         </ComboboxOptions>
@@ -121,38 +150,44 @@ const filteredCommands = computed(() => {
   return props.paletteData;
 });
 
-
-const groupCanExpand = function(category: string) {
+const groupCanExpand = function (category: string) {
   return category !== "" && !expandedTopics.value.has(category);
-}
+};
 
-const groupVisibleItems = function(category: string, items: Command[]) {
+const groupVisibleItems = function (category: string, items: Command[]) {
   if (!groupCanExpand(category)) {
     return items;
   }
   return items.slice(0, maxExpandedItems);
-}
+};
 
 const commandGroups = computed(() => {
   const groups = new Map<string, Command[]>();
   for (const cmd of filteredCommands.value) {
-    console.log(cmd);
     const category = cmd.category ?? "";
     if (!groups.has(category)) {
       groups.set(category, [cmd]);
-    }
-    else {
+    } else {
       groups.get(category)!.push(cmd);
     }
   }
 
   const cGroups = [...groups].map(([category, items]) => {
+    const visibleItems = groupVisibleItems(category, items);
+    const hiddenItems = items.length - visibleItems.length;
     return {
       category,
-      visibleItems: groupVisibleItems(category, items)
-    }
+      visibleItems,
+      hiddenItems,
+      shouldHaveExpand: hiddenItems > 0,
+      shouldHaveCollapse:
+        hiddenItems == 0 && expandedTopics.value.has(category),
+      toggleExpand: {
+        id: `expand-${category}`,
+        action: { type: "toggleExpandGroup", target: category },
+      },
+    };
   });
-  console.log(cGroups);
   return cGroups;
 });
 
@@ -174,7 +209,17 @@ const closeCommandPalette = () => {
 };
 
 watch(selectedCommand, (val) => {
-  if (val?.action && val?.action.type == "openModal") {
+  if (val?.action && val?.action.type == "toggleExpandGroup") {
+    if (!expandedTopics.value.has(val.action.target)) {
+      expandedTopics.value.add(val.action.target);
+      selectedCommand.value = null;
+      return;
+    } else {
+      expandedTopics.value.delete(val.action.target);
+      selectedCommand.value = null;
+      return;
+    }
+  } else if (val?.action && val?.action.type == "openModal") {
     modals.openModal(val.action.target);
   } else if (val?.path) {
     router.push(`/${val.path}`);
