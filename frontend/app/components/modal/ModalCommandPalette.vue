@@ -25,6 +25,7 @@
           <!-- MARK: Search text input. -->
           <ComboboxInput
             ref="paletteInput"
+            :displayValue="() => searchTerm"
             @change="searchTerm = $event.target.value"
             @keydown.escape="handleEscape"
             class="ml-1 h-5 w-full bg-transparent pl-1 focus:outline-none focus:ring-0"
@@ -47,7 +48,7 @@
             :key="group.category || 'ungrouped'"
           >
             <li
-              class="not-first:pt-4 pb-3 text-lg font-bold"
+              class="not-first:pt-4 pb-1 text-lg font-bold"
               v-if="group.category"
               role="presentation"
             >
@@ -88,7 +89,7 @@
             >
               <div
                 :class="[
-                  'group relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
+                  'group text-sm text-gray-400 relative flex cursor-pointer items-center space-x-2 rounded-md p-2',
                   active ? 'bg-highlight' : '',
                 ]"
               >
@@ -148,6 +149,13 @@ const filteredCommands = computed(() => {
     );
   }
   return props.paletteData;
+});
+
+// Because we should reset the expansions if something new is typed
+watch((searchTerm), (val) => {
+  if (val !== "") {
+    expandedTopics.value = new Set<string>();
+  }
 });
 
 const groupCanExpand = function (category: string) {
@@ -212,11 +220,9 @@ watch(selectedCommand, (val) => {
   if (val?.action && val?.action.type == "toggleExpandGroup") {
     if (!expandedTopics.value.has(val.action.target)) {
       expandedTopics.value.add(val.action.target);
-      selectedCommand.value = null;
       return;
     } else {
       expandedTopics.value.delete(val.action.target);
-      selectedCommand.value = null;
       return;
     }
   } else if (val?.action && val?.action.type == "openModal") {
