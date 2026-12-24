@@ -42,7 +42,7 @@ const { data: user } = useGetUser();
 const supportedOrgs = computed(() => [
   ...(user.value?.userSupportedOrgs ?? []).map((org) => ({
     id: `org-${org.id}`,
-    category: "Supported Organizations",
+    category: "i18n.components.modal_command_palette.supported_organizations",
     path: `organizations/${org.id}`,
     iconName: "ORGANIZATION",
     displayName: org.name,
@@ -51,7 +51,7 @@ const supportedOrgs = computed(() => [
 const supportedEvents = computed(() => [
   ...(user.value?.userSupportedEvents ?? []).map((evt) => ({
     id: `event-${evt.id}`,
-    category: "Supported Events",
+    category: "i18n.components.modal_command_palette.supported_events",
     path: `events/${evt.id}`,
     iconName: "EVENT",
     displayName: evt.name,

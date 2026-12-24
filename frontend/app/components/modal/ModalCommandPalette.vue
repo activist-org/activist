@@ -48,7 +48,7 @@
             :key="group.category || 'ungrouped'"
           >
             <li
-              class="not-first:pt-4 pb-1 text-lg font-bold"
+              class="capitalize not-first:pt-4 pb-1 text-lg font-bold"
               v-if="group.category"
               role="presentation"
             >
@@ -172,13 +172,12 @@ const groupVisibleItems = function (category: string, items: Command[]) {
 const commandGroups = computed(() => {
   const groups = new Map<string, Command[]>();
   for (const cmd of filteredCommands.value) {
-    const category = cmd.category ?? "";
-    if (!groups.has(category)) {
-      groups.set(category, [cmd]);
-    } else {
+    let category = cmd.category ?? "";
+    category = category !== "" ? t(category) : "";
+    !groups.has(category) ?
+      groups.set(category, [cmd]) :
       groups.get(category)!.push(cmd);
     }
-  }
 
   const cGroups = [...groups].map(([category, items]) => {
     const visibleItems = groupVisibleItems(category, items);
