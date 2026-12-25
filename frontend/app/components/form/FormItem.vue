@@ -30,6 +30,6 @@ const props = defineProps<{
   classItem?: string;
 }>();
 
-const id = props.id ?? `form-item-${props.name}`;
-const field = useField(props.name);
+const id = computed(() => props.id ?? `form-item-${props.name}`);
+const field = useField(() => props.name);
 </script>

@@ -3,19 +3,18 @@ import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { fireEvent, screen } from "@testing-library/vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getEnglishText } from "#shared/utils/i18n";
+
 import CardDetails from "../../../app/components/card/CardDetails.vue";
 import { createMockEvent, createMockOrganization } from "../../mocks/factories";
 import render from "../../render";
 
-const { openModalSpy, modalNames } = vi.hoisted(() => ({
-  openModalSpy: vi.fn(),
-  modalNames: [] as string[],
-}));
+const { openModalSpy } = vi.hoisted(() => ({ openModalSpy: vi.fn() }));
 
-mockNuxtImport("useModalHandlers", () => (name: string) => {
-  modalNames.push(name);
-  return { openModal: openModalSpy, handleCloseModal: vi.fn() };
-});
+mockNuxtImport("useModalHandlers", () => (name: string) => ({
+  openModal: (props: unknown) => openModalSpy(name, props),
+  handleCloseModal: vi.fn(),
+}));
 mockNuxtImport("useLinkURL", async () => {
   const { ref } = await import("vue");
   return () => ({ linkUrl: ref("/events/event-1/about") });
@@ -23,7 +22,7 @@ mockNuxtImport("useLinkURL", async () => {
 
 const stubs = {
   IconEdit: {
-    template: '<button data-testid="icon-edit" @click="$emit(\'click\')" />',
+    template: "<button />",
   },
   ModalQRCodeBtn: { template: "<div />" },
   MetaTagOrganization: { template: "<div />" },
@@ -40,19 +39,39 @@ const event = createMockEvent({
 
 beforeEach(() => {
   vi.clearAllMocks();
-  modalNames.length = 0;
 });
 
 describe("CardDetails", () => {
-  it("opens the details modal with the event id when the edit icon is clicked", async () => {
+  it.each([
+    ["Edit the event location", "ModalLocationEvent"],
+    ["Edit the event schedule", "ModalScheduleEvent"],
+  ])("%s opens %s for the event", async (iconName, modalName) => {
     await render(CardDetails, { props: { event }, global: { stubs } });
 
-    expect(modalNames).toContain("ModalDetailsEvent");
-    expect(modalNames).not.toContain("ModalTextEvent");
+    await fireEvent.click(screen.getByRole("button", { name: iconName }));
 
-    await fireEvent.click(screen.getByTestId("icon-edit"));
+    expect(openModalSpy).toHaveBeenCalledExactlyOnceWith(modalName, {
+      entityId: "event-1",
+    });
+  });
 
-    expect(openModalSpy).toHaveBeenCalledWith({ entityId: "event-1" });
+  it("says when no location is set", async () => {
+    await render(CardDetails, {
+      props: {
+        event: {
+          ...event,
+          onlineLocationLink: undefined,
+          physicalLocation: undefined,
+        },
+      },
+      global: { stubs },
+    });
+
+    expect(
+      screen.getByText(
+        getEnglishText("i18n.components.card_details.no_location")
+      )
+    ).toBeTruthy();
   });
 
   it("exposes a card-details test id on the root", async () => {

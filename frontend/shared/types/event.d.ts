@@ -161,5 +161,5 @@ export interface UpdateEventDetailsInput {
   location_type?: "physical" | "online";
   online_location_link?: string;
   location?: CreateEventInput["location"];
-  times: EventTimeInput[];
+  times?: EventTimeInput[];
 }

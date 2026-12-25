@@ -349,6 +349,78 @@ def test_event_update_address_in_place(authenticated_client) -> None:
     assert Location.objects.filter(id=location.id).count() == 1
 
 
+def test_event_update_address_too_long_bad_request_400(authenticated_client) -> None:
+    """
+    An address longer than the database column is rejected.
+
+    Parameters
+    ----------
+    authenticated_client : tuple[APIClient, UserModel]
+        An authenticated client with a test user.
+    """
+    client, user = authenticated_client
+
+    event, location, _ = _create_physical_event(user)
+
+    response = client.put(
+        path=f"/v1/events/events/{event.id}",
+        data={
+            "location": {
+                "address_or_name": "A" * 300,
+                "city": "Milan",
+                "country_code": "it",
+                "lat": "45.4",
+                "lon": "9.2",
+            }
+        },
+        content_type="application/json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+    location.refresh_from_db()
+    assert location.address_or_name == "Old Address"
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"location_type": "online", "online_location_link": "javascript:alert(1)"},
+        {"location_type": "online", "online_location_link": ""},
+        {"online_location_link": ""},
+        {"online_location_link": None},
+    ],
+)
+def test_event_update_invalid_online_link_bad_request_400(
+    authenticated_client, data
+) -> None:
+    """
+    An unsafe or empty link is rejected and the saved link is kept.
+
+    Parameters
+    ----------
+    authenticated_client : tuple[APIClient, UserModel]
+        An authenticated client with a test user.
+
+    data : dict[str, str | None]
+        The invalid update to send.
+    """
+    client, user = authenticated_client
+
+    event, _ = _create_online_event(user)
+
+    response = client.put(
+        path=f"/v1/events/events/{event.id}",
+        data=data,
+        content_type="application/json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+    event.refresh_from_db()
+    assert event.online_location_link == "https://example.com/live"
+
+
 def test_event_update_physical_to_online(authenticated_client) -> None:
     """
     Switching a physical event to online deletes the Location and sets the link.

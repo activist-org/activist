@@ -14,7 +14,11 @@
 </template>
 
 <script setup lang="ts">
+const props = defineProps<{
+  entity?: Entity | null;
+}>();
+
 const { t } = useI18n();
 const { canDelete } = useUser();
-const canDeleteEntity = computed(() => canDelete());
+const canDeleteEntity = computed(() => canDelete(props.entity ?? undefined));
 </script>

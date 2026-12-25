@@ -37,10 +37,16 @@ export const newEventAboutPage = (page: Page) => ({
   // MARK: Details Card
 
   detailsCard: page.getByTestId("card-details"),
-  detailsCardEditIcon: page
-    .getByTestId("card-details")
-    .getByTestId("icon-edit")
-    .first(),
+  locationEditIcon: page.getByRole("button", {
+    name: getEnglishText(
+      "i18n.components.card_details.edit_location_aria_label"
+    ),
+  }),
+  scheduleEditIcon: page.getByRole("button", {
+    name: getEnglishText(
+      "i18n.components.card_details.edit_schedule_aria_label"
+    ),
+  }),
 
   // MARK: Connect Card
 

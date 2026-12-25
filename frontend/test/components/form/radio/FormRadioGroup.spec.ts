@@ -79,6 +79,19 @@ describe("FormRadioGroup", () => {
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual(["opt2"]);
   });
 
+  it("groups its options under one name, separate from other groups", () => {
+    const mountGroup = () =>
+      mount(FormRadioGroup, { props: { options: defaultOptions } });
+    const namesIn = (wrapper: ReturnType<typeof mountGroup>) =>
+      new Set(wrapper.findAll("input").map((input) => input.element.name));
+
+    const [first, second] = [namesIn(mountGroup()), namesIn(mountGroup())];
+
+    expect(first.size).toBe(1);
+    expect(first).not.toContain("");
+    expect(second).not.toEqual(first);
+  });
+
   it("applies vertical styling classes when 'vertical' prop is true", () => {
     const wrapper = mount(FormRadioGroup, {
       props: {

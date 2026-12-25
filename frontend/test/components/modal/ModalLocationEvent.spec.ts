@@ -8,14 +8,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getEnglishText } from "#shared/utils/i18n";
 
-import ModalDetailsEvent from "../../../app/components/modal/details/ModalDetailsEvent.vue";
+import ModalLocationEvent from "../../../app/components/modal/location/ModalLocationEvent.vue";
 import {
   FormItemStub,
   FormSelectorRadioStub,
 } from "../../mocks/componentStubs";
 import {
   createMockEvent,
-  createMockOrganization,
   createMockPhysicalLocation,
 } from "../../mocks/factories";
 
@@ -55,27 +54,38 @@ const stubs = {
       '<form data-testid="form"><slot v-bind="{ values: {} }" /></form>',
   },
   FormItem: FormItemStub,
-  FormListItem: {
-    name: "FormListItem",
-    props: ["name", "label"],
-    template:
-      '<div :data-name="name"><slot v-bind="{ fields: { value: [] }, push: () => {}, remove: () => {}, error: \'\' }" /></div>',
-  },
   FormSelectorRadio: FormSelectorRadioStub,
   FormRadioGroup: true,
-  FormCheckbox: true,
   FormTextInput: true,
-  FormDateTime: true,
   FormErrorMessage: true,
-  IconDelete: true,
-  BtnAction: true,
 };
 
 const createWrapper = (): VueWrapper =>
-  mount(ModalDetailsEvent, {
+  mount(ModalLocationEvent, {
     props: { entityId: "event-1" },
     global: { stubs },
   });
+
+const getErrors = (values: Record<string, unknown>) => {
+  const schema = createWrapper()
+    .findComponent({ name: "Form" })
+    .props("schema") as ZodType;
+  return schema.safeParse(values).error?.issues ?? [];
+};
+
+const kremlinResult = {
+  place_id: 42,
+  display_name: "Kremlin, Moscow, Russia",
+  lat: "55.75",
+  lon: "37.61",
+  boundingbox: ["55.74", "55.76", "37.60", "37.62"],
+};
+const kremlinPick = {
+  id: 42,
+  lat: 55.75,
+  lon: 37.61,
+  bbox: ["55.74", "55.76", "37.60", "37.62"],
+};
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -84,7 +94,6 @@ beforeEach(() => {
     id: "event-1",
     locationType: "physical",
     onlineLocationLink: "",
-    orgs: [createMockOrganization({ name: "Greenpeace" })],
     physicalLocation: createMockPhysicalLocation({
       addressOrName: "Town Hall",
       countryCode: "it",
@@ -93,13 +102,7 @@ beforeEach(() => {
   });
 });
 
-describe("ModalDetailsEvent", () => {
-  it("renders the event's organization names as read-only text", () => {
-    const wrapper = createWrapper();
-
-    expect(wrapper.text()).toContain("Greenpeace");
-  });
-
+describe("ModalLocationEvent", () => {
   it("shows the location search form when the event is physical", () => {
     const wrapper = createWrapper();
 
@@ -114,7 +117,6 @@ describe("ModalDetailsEvent", () => {
       id: "event-1",
       locationType: "online",
       onlineLocationLink: "https://example.com/live",
-      orgs: [createMockOrganization({ name: "Greenpeace" })],
       physicalLocation: undefined,
       times: [],
     });
@@ -129,12 +131,27 @@ describe("ModalDetailsEvent", () => {
     );
   });
 
-  it("submits an online payload with the link and no location", () => {
+  it("opens on the online link when an event with a link has no location type", () => {
+    eventData.value = createMockEvent({
+      id: "event-1",
+      locationType: undefined,
+      onlineLocationLink: "https://example.com/live",
+      physicalLocation: undefined,
+      times: [],
+    });
+
+    const wrapper = createWrapper();
+
+    expect(wrapper.find('[data-name="onlineLocationLink"]').exists()).toBe(
+      true
+    );
+  });
+
+  it("submits an online payload with only the link and type", () => {
     eventData.value = createMockEvent({
       id: "event-1",
       locationType: "online",
       onlineLocationLink: "https://example.com/live",
-      orgs: [createMockOrganization({ name: "Greenpeace" })],
       physicalLocation: undefined,
       times: [],
     });
@@ -146,24 +163,15 @@ describe("ModalDetailsEvent", () => {
 
     vm.handleSubmit({
       onlineLocationLink: "https://example.com/stream",
-      times: [
-        {
-          allDay: false,
-          start: new Date("2030-01-01T10:00:00Z"),
-          end: new Date("2030-01-01T12:00:00Z"),
-        },
-      ],
     });
 
     expect(updateSpy).toHaveBeenCalledTimes(1);
     const payload = updateSpy.mock.calls[0][0];
     expect(payload.eventId).toBe("event-1");
-    expect(payload.data.location_type).toBe("online");
-    expect(payload.data.online_location_link).toBe(
-      "https://example.com/stream"
-    );
-    expect(payload.data).not.toHaveProperty("location");
-    expect(payload.data.times).toHaveLength(1);
+    expect(payload.data).toEqual({
+      location_type: "online",
+      online_location_link: "https://example.com/stream",
+    });
   });
 
   it("omits location when a physical event keeps its saved address", () => {
@@ -174,56 +182,61 @@ describe("ModalDetailsEvent", () => {
 
     vm.handleSubmit({
       location: "__saved__",
-      times: [
-        {
-          allDay: true,
-          start: new Date("2030-01-01T00:00:00Z"),
-          end: new Date("2030-01-01T23:59:59Z"),
-        },
-      ],
     });
 
     expect(updateSpy).toHaveBeenCalledTimes(1);
     const payload = updateSpy.mock.calls[0][0];
-    expect(payload.data.location_type).toBe("physical");
-    expect(payload.data).not.toHaveProperty("location");
-    expect(payload.data.times[0]).toEqual({
-      all_day: true,
-      date: "2030-01-01",
-    });
+    expect(payload.data).toEqual({ location_type: "physical" });
   });
 
   it("tells the user to pick a location when a physical event has none", () => {
     eventData.value = createMockEvent({
       id: "event-1",
       locationType: "physical",
-      orgs: [],
       physicalLocation: undefined,
       times: [],
     });
 
-    const wrapper = createWrapper();
-    const schema = wrapper
-      .findComponent({ name: "Form" })
-      .props("schema") as ZodType;
-    const result = schema.safeParse({
-      times: [
-        {
-          allDay: false,
-          start: new Date("2030-01-01T10:00:00Z"),
-          end: new Date("2030-01-01T12:00:00Z"),
-        },
-      ],
-    });
-
-    expect(result.error?.issues).toEqual([
+    expect(getErrors({})).toEqual([
       expect.objectContaining({
         path: ["location"],
         message: getEnglishText(
-          "i18n.components.modal_details_event.location_required"
+          "i18n.components.modal_location_event.location_required"
         ),
       }),
     ]);
+  });
+
+  it("accepts the saved address and a pick from the current results", () => {
+    expect(getErrors({ location: "__saved__" })).toEqual([]);
+
+    locationData.value = [kremlinResult];
+    expect(getErrors({ location: kremlinPick })).toEqual([]);
+  });
+
+  it("rejects a pick that is not in the current results", () => {
+    locationData.value = [kremlinResult];
+
+    expect(getErrors({ location: { ...kremlinPick, id: 7 } })).toEqual([
+      expect.objectContaining({ path: ["location"] }),
+    ]);
+  });
+
+  it.each([
+    ["javascript:alert(1)", 1],
+    ["data:text/html,hi", 1],
+    ["not a link", 1],
+    ["https://example.com/live", 0],
+    ["http://example.com/live", 0],
+  ])("checks the online link %s", (onlineLocationLink, errorCount) => {
+    eventData.value = createMockEvent({
+      id: "event-1",
+      locationType: "online",
+      physicalLocation: undefined,
+      times: [],
+    });
+
+    expect(getErrors({ onlineLocationLink })).toHaveLength(errorCount);
   });
 
   it("shows the location error only once", () => {
@@ -234,21 +247,12 @@ describe("ModalDetailsEvent", () => {
     ).toBe(false);
   });
 
-  it("submits a physical payload using the selected location suggestion's label", () => {
-    locationData.value = [
-      {
-        place_id: 42,
-        display_name: "Kremlin, Moscow, Russia",
-        lat: "55.75",
-        lon: "37.61",
-        boundingbox: ["55.74", "55.76", "37.60", "37.62"],
-      },
-    ];
+  it("submits the picked result's address, not the typed street", () => {
+    locationData.value = [kremlinResult];
     eventData.value = createMockEvent({
       id: "event-1",
       locationType: "physical",
       onlineLocationLink: "",
-      orgs: [createMockOrganization({ name: "Greenpeace" })],
       physicalLocation: undefined,
       times: [],
     });
@@ -265,19 +269,7 @@ describe("ModalDetailsEvent", () => {
       city: "Moscow",
     });
     vm.handleSubmit({
-      location: {
-        id: 42,
-        lat: 55.75,
-        lon: 37.61,
-        bbox: ["55.74", "55.76", "37.60", "37.62"],
-      },
-      times: [
-        {
-          allDay: false,
-          start: new Date("2030-01-01T10:00:00Z"),
-          end: new Date("2030-01-01T12:00:00Z"),
-        },
-      ],
+      location: kremlinPick,
     });
 
     expect(updateSpy).toHaveBeenCalledTimes(1);

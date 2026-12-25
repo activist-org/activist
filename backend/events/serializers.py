@@ -293,8 +293,8 @@ class EventPOSTLocationSerializer(serializers.Serializer[Any]):
     Serializer for event location during creation.
     """
 
-    address_or_name = serializers.CharField(required=True)
-    city = serializers.CharField(required=True)
+    address_or_name = serializers.CharField(required=True, max_length=255)
+    city = serializers.CharField(required=True, max_length=255)
     country_code = serializers.CharField(required=True)
     lat = serializers.CharField(required=True)
     lon = serializers.CharField(required=True)
@@ -758,6 +758,9 @@ class EventPUTSerializer(EventSerializer):
 
     times = EventPOSTTimesSerializer(many=True, required=False, write_only=True)  # type: ignore[assignment]
     location = EventPOSTLocationSerializer(required=False, write_only=True)
+    online_location_link = serializers.URLField(
+        required=False, allow_blank=True, allow_null=True, max_length=255
+    )
     physical_location = LocationSerializer(read_only=True)
 
     class Meta(EventSerializer.Meta):
@@ -809,10 +812,13 @@ class EventPUTSerializer(EventSerializer):
         data = super().validate(data)
 
         location_type = data.get("location_type")
+        if "online_location_link" in data and not location_type:
+            location_type = getattr(self.instance, "location_type", None)
 
         if location_type == "online":
-            link = data.get("online_location_link") or getattr(
-                self.instance, "online_location_link", None
+            link = data.get(
+                "online_location_link",
+                getattr(self.instance, "online_location_link", None),
             )
             if not link:
                 raise serializers.ValidationError(
