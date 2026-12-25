@@ -8,6 +8,7 @@
       class="space-y-4"
       :initial-values="(props.initialValues as Record<string, unknown>)"
       :schema="locationSchema"
+      submit-aria-label="i18n.components.form_search_location.search_location"
       :submit-label="t('i18n.components.form_search_location.search_location')"
     >
       <FormItem

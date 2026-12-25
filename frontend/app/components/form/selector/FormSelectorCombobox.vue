@@ -20,6 +20,7 @@
           :id="inputId ?? id"
           ref="formInputRef"
           @update:modelValue="handleInput"
+          :aria-label="label"
           :disabled="disabled"
           :label="label"
           :modelValue="query"

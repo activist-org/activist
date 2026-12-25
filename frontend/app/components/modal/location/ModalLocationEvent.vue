@@ -30,6 +30,7 @@
           :initial-values="(initialValues as Record<string, unknown>)"
           :isLoading="updateLoading"
           :schema="schema"
+          submit-aria-label="i18n.components.modal_location_event.update_location"
           :submit-label="
             t('i18n.components.modal_location_event.update_location')
           "

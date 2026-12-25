@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 
+import Form from "../../../app/components/form/Form.vue";
 import FormTemplate from "../../../app/components/form/FormTemplate.vue";
 import { getEnglishText } from "../../../shared/utils/i18n";
 import render from "../../render";
@@ -22,6 +24,18 @@ describe("Form component", () => {
     expect(
       screen.queryByTestId("form-item-familyMembers.0.name-error")
     ).toBeNull();
+  });
+
+  it("names the submit button with submitAriaLabel when it is given", async () => {
+    const searchLocationKey =
+      "i18n.components.form_search_location.search_location";
+    await render(Form, {
+      props: { schema: z.object({}), submitAriaLabel: searchLocationKey },
+    });
+
+    expect(
+      screen.getByRole("button", { name: getEnglishText(searchLocationKey) })
+    ).toBeTruthy();
   });
 
   it("submits when fields are valid", async () => {

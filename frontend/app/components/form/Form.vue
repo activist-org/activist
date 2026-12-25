@@ -26,7 +26,7 @@
           <BtnAction
             :id="submitId"
             v-if="props.isThereSubmitButton"
-            ariaLabel="i18n.components.submit_aria_label"
+            :ariaLabel="props.submitAriaLabel"
             class="flex items-center justify-center"
             :class="props.classButton"
             :cta="true"
@@ -55,6 +55,7 @@ const props = withDefaults(
     id?: string;
     classButton?: string;
     submitLabel?: string;
+    submitAriaLabel?: string;
     initialValues?: Record<string, unknown>;
     sendOnChange?: boolean;
     isThereSubmitButton?: boolean;
@@ -63,6 +64,7 @@ const props = withDefaults(
   }>(),
   {
     isThereSubmitButton: true,
+    submitAriaLabel: "i18n.components.submit_aria_label",
   }
 );
 
