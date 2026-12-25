@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
-  <div class="card-style p-5">
+  <div class="card-style p-5" data-testid="card-details">
     <div class="relative w-full flex-col">
       <ModalQRCodeBtn
         v-if="event"
@@ -20,12 +20,12 @@
           </h3>
           <IconEdit
             @click="
-              openModalTextEvent({
+              openModalDetailsEvent({
                 entityId: event?.id,
               })
             "
             @keydown.enter="
-              openModalTextEvent({
+              openModalDetailsEvent({
                 entityId: event?.id,
               })
             "
@@ -83,7 +83,8 @@ const props = defineProps<{
 
 const { t } = useI18n();
 
-const { openModal: openModalTextEvent } = useModalHandlers("ModalTextEvent");
+const { openModal: openModalDetailsEvent } =
+  useModalHandlers("ModalDetailsEvent");
 
 const eventForLinkURL = computed(() => props.event);
 const { linkUrl: eventLinkUrl } = useLinkURL({

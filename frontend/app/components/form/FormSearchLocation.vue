@@ -1,10 +1,12 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <div class="px-4 sm:px-6 md:px-8 xl:px-24 2xl:px-36">
+    <!-- prettier-ignore-attribute :initial-values -->
     <Form
       id="search-location"
       @submit="handleSubmit"
       class="space-y-4"
+      :initial-values="(props.initialValues as Record<string, unknown>)"
       :schema="locationSchema"
       :submit-label="t('i18n.components.form_search_location.search_location')"
     >
@@ -59,8 +61,9 @@
 <script setup lang="ts">
 import { z } from "zod";
 
-defineProps<{
+const props = defineProps<{
   handleSubmit: (values: unknown) => Promise<void> | void;
+  initialValues?: Partial<FormDataLocation>;
 }>();
 
 const { t } = useI18n();

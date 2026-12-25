@@ -7,6 +7,7 @@ interface EventBase extends Entity {
   tagline?: string;
   iconUrl?: ContentImage;
   type: EventType;
+  locationType?: "physical" | "online";
   onlineLocationLink?: string;
   physicalLocation?: PhysicalLocation;
   socialLinks: EventSocialLink[];
@@ -154,4 +155,11 @@ export interface CreateEventInput {
   };
   times: EventTimeInput[];
   createdEventIds: string[];
+}
+
+export interface UpdateEventDetailsInput {
+  location_type?: "physical" | "online";
+  online_location_link?: string;
+  location?: CreateEventInput["location"];
+  times: EventTimeInput[];
 }
