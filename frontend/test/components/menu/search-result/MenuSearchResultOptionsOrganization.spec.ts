@@ -4,7 +4,7 @@ import { fireEvent, screen } from "@testing-library/vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
-import TooltipMenuSearchResultOrganization from "../../../../app/components/tooltip/menu-search-result/TooltipMenuSearchResultOrganization.vue";
+import MenuSearchResultOptionsOrganization from "../../../../app/components/menu/search-result/options/MenuSearchResultOptionsOrganization.vue";
 import { createMockOrganization } from "../../../mocks/factories";
 import render from "../../../render";
 
@@ -43,7 +43,7 @@ const stubs = {
   },
 };
 
-describe("TooltipMenuSearchResultOrganization", () => {
+describe("MenuSearchResultOptionsOrganization", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockIsUserSignedIn.value = false;
@@ -51,7 +51,7 @@ describe("TooltipMenuSearchResultOrganization", () => {
 
   it("opens the share modal for the selected organization", async () => {
     const organization = createMockOrganization({ id: "tooltip-org-id" });
-    await render(TooltipMenuSearchResultOrganization, {
+    await render(MenuSearchResultOptionsOrganization, {
       props: { organization },
       global: { stubs },
     });
@@ -65,7 +65,7 @@ describe("TooltipMenuSearchResultOrganization", () => {
 
   it("hides the support button when the user is not signed in", async () => {
     const organization = createMockOrganization({ id: "tooltip-org-id" });
-    await render(TooltipMenuSearchResultOrganization, {
+    await render(MenuSearchResultOptionsOrganization, {
       props: { organization },
       global: { stubs },
     });
@@ -81,7 +81,7 @@ describe("TooltipMenuSearchResultOrganization", () => {
       id: "tooltip-org-id",
       isSupportedByUser: false,
     });
-    await render(TooltipMenuSearchResultOrganization, {
+    await render(MenuSearchResultOptionsOrganization, {
       props: { organization },
       global: { stubs },
     });
@@ -103,16 +103,16 @@ describe("TooltipMenuSearchResultOrganization", () => {
       id: "tooltip-org-id",
       isSupportedByUser: true,
     });
-    await render(TooltipMenuSearchResultOrganization, {
+    await render(MenuSearchResultOptionsOrganization, {
       props: { organization },
       global: { stubs },
     });
 
     const button = screen.getByTestId(
-      "i18n.components.tooltip_menu_search_result_organization.remove_support_aria_label"
+      "i18n.components.menu_search_result_options_organization.remove_support_aria_label"
     );
     expect(button.textContent).toBe(
-      "i18n.components.tooltip.menu_search_result._global.remove_support"
+      "i18n.components.menu.search_result.options._global.unsupport"
     );
 
     await fireEvent.click(button);

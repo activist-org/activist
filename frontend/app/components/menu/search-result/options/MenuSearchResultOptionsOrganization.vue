@@ -8,7 +8,7 @@
         @keydown="handleTabPress(false, $event)"
         :ariaLabel="
           isSupportedByUser
-            ? 'i18n.components.tooltip_menu_search_result_organization.remove_support_aria_label'
+            ? 'i18n.components.menu_search_result_options_organization.remove_support_aria_label'
             : 'i18n._global.support_organization_aria_label'
         "
         class="flex max-h-10 w-full items-center"
@@ -16,7 +16,7 @@
         fontSize="lg"
         :label="
           isSupportedByUser
-            ? 'i18n.components.tooltip.menu_search_result._global.remove_support'
+            ? 'i18n.components.menu.search_result.options._global.unsupport'
             : 'i18n._global.support'
         "
         leftIcon="IconSupport"
@@ -24,7 +24,7 @@
       <!-- <BtnRouteInternal
         class="flex max-h-10 w-full"
         :cta="true"
-        label="i18n.components.tooltip.menu_search_result._global.join"
+        label="i18n.components.menu.search_result.options._global.join"
         leftIcon="IconJoin"
         linkTo="/"
         fontSize="lg"
@@ -40,7 +40,7 @@
         :cta="true"
         fontSize="lg"
         label="i18n._global.share"
-        :rightIcon="IconMap.SHARE"
+        :leftIcon="IconMap.SHARE"
       />
     </div>
   </TooltipBase>

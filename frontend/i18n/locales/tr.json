@@ -121,7 +121,6 @@
   "i18n.components.card_resource.navigate_to_resource_aria_label": "Bu kaynağın sayfasına gidin",
   "i18n.components.card_search_result_entity_event.event_img_alt_text": "Etkinliğin logosu {entity_name}.",
   "i18n.components.card_search_result_entity_event.navigate_to_event_aria_label": "Bu etkinliğin sayfasına gidin",
-  "i18n.components.card_search_result_entity_event.view_video": "Videoyu Oynat",
   "i18n.components.card_search_result_entity_group.group_img_alt_text": "Grubun logosu {entity_name}.",
   "i18n.components.card_search_result_entity_organization.organization_img_alt_text": "Organizasyonun logosu {entity_name}.",
   "i18n.components.card_search_result_entity_user.navigate_to_user_aria_label": "Bu kullanıcının sayfasına gidin",

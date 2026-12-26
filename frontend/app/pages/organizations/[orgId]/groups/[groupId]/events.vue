@@ -48,6 +48,7 @@
         :key="i"
         :event="u"
         :isReduced="true"
+        type="detailed"
       />
     </div>
     <EmptyState v-else pageType="events" :permission="false" />

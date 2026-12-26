@@ -401,13 +401,13 @@ class OrganizationListSerializer(serializers.ModelSerializer[Organization]):
     icon_url = ImageSerializer(required=False)
     is_supported_by_user = serializers.SerializerMethodField()
 
-    def get_is_supported_by_user(self, obj: Organization) -> bool:
+    def get_is_supported_by_user(self, org: Organization) -> bool:
         """
         Check whether an organization is supported by the user making the request.
 
         Parameters
         ----------
-        obj : Organization
+        org : Organization
             The organization to check supporters for.
 
         Returns
@@ -419,7 +419,7 @@ class OrganizationListSerializer(serializers.ModelSerializer[Organization]):
         if request is None or not request.user.id:
             return False
 
-        return bool(obj.user_supporters.filter(pk=request.user.pk).exists())
+        return bool(org.user_supporters.filter(pk=request.user.pk).exists())
 
     class Meta:
         model = Organization
