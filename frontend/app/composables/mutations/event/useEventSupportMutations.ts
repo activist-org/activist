@@ -4,7 +4,8 @@ export function useEventSupportMutations(
   options: OptionMutation = {}
 ) {
   const event = computed(() => unref(eventId));
-  const { invalidateEventCache, getKeyForEvent } = useEventCache();
+  const { invalidateEventCache, invalidateEventList, getKeyForEvent } =
+    useEventCache();
   const { invalidateUserCache } = useUserCache();
   const { handleError } = useAppError();
   const queryCache = useQueryCache();
@@ -37,8 +38,11 @@ export function useEventSupportMutations(
         handleError(err);
       },
       async onSuccess() {
-        await invalidateEventCache(event.value);
-        await invalidateUserCache();
+        await Promise.all([
+          invalidateEventCache(event.value),
+          invalidateEventList(),
+          invalidateUserCache(),
+        ]);
       },
     });
   const { mutate: deleteSupport, isLoading: loadingDeleteSupport } =
@@ -73,8 +77,11 @@ export function useEventSupportMutations(
         handleError(err);
       },
       async onSuccess() {
-        await invalidateEventCache(event.value);
-        await invalidateUserCache();
+        await Promise.all([
+          invalidateEventCache(event.value),
+          invalidateEventList(),
+          invalidateUserCache(),
+        ]);
       },
     });
 

@@ -2,7 +2,7 @@
 import { fireEvent, screen } from "@testing-library/vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import MenuSearchResult from "../../../app/components/menu/MenuSearchResult.vue";
+import MenuSearchResult from "../../../app/components/menu/search-result/MenuSearchResult.vue";
 import render from "../../render";
 
 const onClickOutsideMock = vi.fn();
@@ -18,13 +18,13 @@ globalThis.onClickOutside = (target: unknown, handler: () => void) => {
 
 const globalStubs = {
   Icon: { template: `<span data-testid="icon"></span>` },
-  TooltipMenuSearchResultEvent: {
+  MenuSearchResultOptionsEvent: {
     template: `<div data-testid="tooltip-event" @click="$emit('tab')"><slot /></div>`,
   },
-  TooltipMenuSearchResultOrganization: true,
-  TooltipMenuSearchResultGroup: true,
-  TooltipMenuSearchResultResource: true,
-  TooltipMenuSearchResultUser: true,
+  MenuSearchResultOptionsOrganization: true,
+  MenuSearchResultOptionsGroup: true,
+  MenuSearchResultOptionsResource: true,
+  MenuSearchResultOptionsUser: true,
 };
 
 type MockEvent = {

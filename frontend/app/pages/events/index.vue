@@ -165,6 +165,10 @@ useCustomInfiniteScroll({
   callback: changeFetchMore,
 });
 
+// Note: For a future implementation.
+// const { isLoading, changeFetchMore, loadingFetchMore } =
+//   useLoadingInfiniteScroll(filters, pending);
+
 const showEvents = computed(() => {
   if ((data?.value ?? []).length > 0) {
     if (loadingFetchMore.value) {

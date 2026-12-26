@@ -399,6 +399,27 @@ class OrganizationListSerializer(serializers.ModelSerializer[Organization]):
     texts = OrganizationTextSerializer(many=True, read_only=True)
     location = LocationSerializer()
     icon_url = ImageSerializer(required=False)
+    is_supported_by_user = serializers.SerializerMethodField()
+
+    def get_is_supported_by_user(self, org: Organization) -> bool:
+        """
+        Check whether an organization is supported by the user making the request.
+
+        Parameters
+        ----------
+        org : Organization
+            The organization to check supporters for.
+
+        Returns
+        -------
+        bool
+            Whether the user in the request supports the organization or not.
+        """
+        request = self.context.get("request")
+        if request is None or not request.user.id:
+            return False
+
+        return bool(org.user_supporters.filter(pk=request.user.pk).exists())
 
     class Meta:
         model = Organization
@@ -407,7 +428,16 @@ class OrganizationListSerializer(serializers.ModelSerializer[Organization]):
             "status_updated": {"read_only": True},
             "acceptance_date": {"read_only": True},
         }
-        fields = ["id", "name", "tagline", "location", "topics", "texts", "icon_url"]
+        fields = [
+            "id",
+            "name",
+            "tagline",
+            "location",
+            "topics",
+            "texts",
+            "icon_url",
+            "is_supported_by_user",
+        ]
 
 
 class OrganizationEventListSerializer(serializers.ModelSerializer[Organization]):
