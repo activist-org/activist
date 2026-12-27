@@ -66,6 +66,7 @@ const IconStub = {
 
 interface Command {
   id: number | string;
+  category?: string;
   path?: string;
   iconName: string;
   displayName: string;
@@ -102,12 +103,42 @@ const testCommands: Command[] = [
   },
 ];
 
+const supportedOrgs = [
+  {
+    id: `org-1`,
+    category: "Organizations",
+    path: `organizations/1`,
+    iconName: "ORGANIZATION",
+    displayName: "org1",
+  },
+  {
+    id: `org-2`,
+    category: "Organizations",
+    path: `organizations/2`,
+    iconName: "ORGANIZATION",
+    displayName: "org2",
+  },
+  {
+    id: `org-3`,
+    category: "Organizations",
+    path: `organizations/3`,
+    iconName: "ORGANIZATION",
+    displayName: "org3",
+  },
+  {
+    id: `org-4`,
+    category: "Organizations",
+    path: `organizations/4`,
+    iconName: "ORGANIZATION",
+    displayName: "org4",
+  },
+];
 // MARK: Helper
 
 const createWrapper = (props: { paletteData?: Command[] } = {}): VueWrapper =>
   mount(ModalCommandPalette, {
     props: {
-      paletteData: testCommands,
+      paletteData: [...testCommands, ...supportedOrgs],
       ...props,
     },
     global: {
@@ -277,6 +308,50 @@ describe("ModalCommandPalette component", () => {
 
       expect(modals.modals.ModalCreateEvent?.isOpen).toBe(true);
       expect(routerPushMock).not.toHaveBeenCalled();
+    });
+
+    // fixtures for the next tests
+    type CmdGroup = {
+      category: string;
+      visibleItems: Command[];
+      hiddenItems: number;
+      toggleExpand: Command;
+    };
+    type VM = {
+      selectedCommand: Command | null;
+      searchTerm: string;
+      commandGroups: CmdGroup[];
+    };
+    const getGroup = (vm: VM) =>
+      vm.commandGroups.find((group) => group.category === "Organizations");
+
+    it("can expand when there are more than 3 items", async () => {
+      const wrapper = createWrapper();
+      const vm = wrapper.vm as unknown as VM;
+
+      expect(getGroup(vm)?.visibleItems).toHaveLength(3);
+      expect(getGroup(vm)?.hiddenItems).toBe(1);
+      expect(wrapper.text()).toContain("Show 1 more result");
+
+      vm.selectedCommand = getGroup(vm)?.toggleExpand || null;
+      await wrapper.vm.$nextTick();
+
+      expect(getGroup(vm)?.visibleItems).toHaveLength(4);
+      expect(getGroup(vm)?.hiddenItems).toBe(0);
+      expect(wrapper.text()).toContain("Show less");
+      expect(routerPushMock).not.toHaveBeenCalled();
+    });
+
+    it("can collapse after being expanded", async () => {
+      const wrapper = createWrapper();
+      const vm = wrapper.vm as unknown as VM;
+      vm.selectedCommand = getGroup(vm)?.toggleExpand || null;
+      await wrapper.vm.$nextTick();
+      vm.selectedCommand = getGroup(vm)?.toggleExpand || null;
+      await wrapper.vm.$nextTick();
+
+      expect(getGroup(vm)?.visibleItems).toHaveLength(3);
+      expect(wrapper.text()).toContain("Show 1 more result");
     });
   });
 

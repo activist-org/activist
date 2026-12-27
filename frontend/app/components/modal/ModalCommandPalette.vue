@@ -10,8 +10,8 @@
     <div>
       <Combobox
         v-model="selectedCommand"
-        by="id"
         as="div"
+        by="id"
         class="flex flex-col"
       >
         <div
@@ -25,10 +25,10 @@
           <!-- MARK: Search text input. -->
           <ComboboxInput
             ref="paletteInput"
-            :displayValue="() => searchTerm"
             @change="searchTerm = $event.target.value"
             @keydown.escape="handleEscape"
             class="ml-1 h-5 w-full bg-transparent pl-1 focus:outline-none focus:ring-0"
+            :displayValue="() => searchTerm"
             :placeholder="t('i18n._global.search')"
           />
           <!-- prettier-ignore -->
@@ -48,8 +48,8 @@
             :key="group.category || 'ungrouped'"
           >
             <li
-              class="not-first:pt-4 pb-1 text-lg font-bold capitalize"
               v-if="group.category"
+              class="not-first:pt-4 pb-1 text-lg font-bold capitalize"
               role="presentation"
             >
               {{ group.category }}
@@ -77,7 +77,7 @@
                     class="link-text invisible w-16"
                     :class="{ visible: active }"
                   >
-                    {{ t("i18n.components.modal_command_palette.jump_to") }}
+                    {{ t("i18n._global.jump_to") }}
                   </span>
                 </div>
               </div>
@@ -176,10 +176,12 @@ const commandGroups = computed(() => {
   const groups = new Map<string, Command[]>();
   for (const cmd of filteredCommands.value) {
     let category = cmd.category ?? "";
-    category = category !== "" ? t(category) : "";
-    !groups.has(category)
-      ? groups.set(category, [cmd])
-      : groups.get(category)!.push(cmd);
+    category = category !== "" ? t(category) : category;
+    if (!groups.has(category)) {
+      groups.set(category, [cmd]);
+    } else {
+      groups.get(category)!.push(cmd);
+    }
   }
 
   const cGroups = [...groups].map(([category, items]) => {

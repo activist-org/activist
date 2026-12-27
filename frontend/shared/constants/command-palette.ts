@@ -3,7 +3,7 @@
 export const commandPaletteData = [
   {
     id: 1,
-    category: "i18n.components.modal_command_palette.jump_to",
+    category: "i18n._global.jump_to",
     path: "home",
     iconName: "HOME",
     displayName: "i18n._global.home",
@@ -11,21 +11,21 @@ export const commandPaletteData = [
 
   {
     id: 2,
-    category: "i18n.components.modal_command_palette.jump_to",
+    category: "i18n._global.jump_to",
     path: "events",
     iconName: "EVENT",
     displayName: "i18n._global.events",
   },
   {
     id: 3,
-    category: "i18n.components.modal_command_palette.jump_to",
+    category: "i18n._global.jump_to",
     path: "organizations",
     iconName: "ORGANIZATION",
     displayName: "i18n._global.organizations",
   },
   {
     id: 4,
-    category: "i18n.components.modal_command_palette.actions",
+    category: "i18n.constants.command_palette.actions",
     iconName: "EVENT",
     displayName: "i18n._global.create_event",
     action: {
@@ -34,15 +34,8 @@ export const commandPaletteData = [
     },
   },
   {
-    id: 4,
-    category: "organizations",
-    path: "organizations",
-    iconName: "ORGANIZATION",
-    displayName: "i18n._global.organizations",
-  },
-  {
     id: 5,
-    category: "i18n.components.modal_command_palette.actions",
+    category: "i18n.constants.command_palette.actions",
     iconName: "ORGANIZATION",
     displayName: "i18n._global.create_organization",
     action: {
