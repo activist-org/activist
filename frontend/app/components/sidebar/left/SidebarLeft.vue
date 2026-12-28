@@ -171,8 +171,7 @@ const applyTopShadow = ref(false);
 
 function setSidebarContentScrollable(): void {
   setTimeout(() => {
-    // eslint-disable-next-line vue/no-ref-as-operand
-    if (content && content.value) {
+    if (content.value) {
       sidebarContentScrollable.value =
         content.value.scrollHeight > content.value.clientHeight ? true : false;
     }
@@ -181,7 +180,7 @@ function setSidebarContentScrollable(): void {
 }
 
 function isAtTop(): void {
-  if (sidebarContentScrollable && content && content.value) {
+  if (content.value) {
     applyTopShadow.value = !(content.value.scrollTop === 0);
   }
 }

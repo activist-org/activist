@@ -3,7 +3,7 @@
   <header
     class="z-40 w-full bg-layer-1 pl-1 transition-all duration-200"
     :class="{
-      'rounded-md bg-layer-2 elem-shadow-sm': atTopShadow,
+      'bg-layer-2 elem-shadow-sm': atTopShadow,
     }"
   >
     <div class="flex items-center pb-2 pl-[0.85rem] pr-6 pt-3">

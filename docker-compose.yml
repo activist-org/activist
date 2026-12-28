@@ -91,7 +91,7 @@ services:
       retries: 5
       start_period: 60s
     volumes:
-      - ./backend/media:/app/media
+      - ./backend:/app
 
   filescan:
     env_file:
@@ -142,7 +142,7 @@ services:
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_USE_TLS=${EMAIL_USE_TLS}
     volumes:
-      - ./backend/media:/app/media
+      - ./backend:/app
 
   mailhog:
     image: mailhog/mailhog:latest
