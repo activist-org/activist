@@ -12,31 +12,46 @@ export function useGroupResourcesMutations(
 
   // Create new resource.
   const { mutate: createResource, isLoading: loadingCreateResource } =
-    useCustomMutation(
-      options.create,
-      (resourceData: ResourceInput) =>
+    useMutation({
+      ...options.create,
+      mutation: (resourceData: ResourceInput) =>
         createGroupResource(currentGroupId.value, resourceData as Resource),
-      invalidateGroupCache,
-      currentGroupId
-    );
+      async onSuccess() {
+        await invalidateGroupCache(currentGroupId.value);
+        options?.create?.onSuccess?.();
+      },
+      onError(err) {
+        handleError(err);
+      },
+    });
 
   // Update existing resource.
   const { mutate: updateResource, isLoading: loadingUpdateResource } =
-    useCustomMutation(
-      options.update,
-      (resource: ResourceInput) => updateGroupResource(resource),
-      invalidateGroupCache,
-      currentGroupId
-    );
+    useMutation({
+      ...options.update,
+      mutation: (resource: ResourceInput) => updateGroupResource(resource),
+      async onSuccess() {
+        await invalidateGroupCache(currentGroupId.value);
+        options.update?.onSuccess?.();
+      },
+      onError(err) {
+        handleError(err);
+      },
+    });
 
   // Delete existing resource.
   const { mutate: deleteResource, isLoading: loadingDeleteResource } =
-    useCustomMutation(
-      options.delete,
-      (resourceId: string) => deleteGroupResource(resourceId),
-      invalidateGroupCache,
-      currentGroupId
-    );
+    useMutation({
+      ...options.delete,
+      mutation: (resourceId: string) => deleteGroupResource(resourceId),
+      async onSuccess() {
+        await invalidateGroupCache(currentGroupId.value);
+        options.delete?.onSuccess?.();
+      },
+      onError(err) {
+        handleError(err);
+      },
+    });
 
   // Reorder multiple resource entries.
   const { mutate: reorderResources, isLoading: loadingReorderResources } =

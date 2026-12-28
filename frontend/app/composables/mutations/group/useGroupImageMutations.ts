@@ -6,7 +6,7 @@ export function useGroupImageMutations(
   options: OptionMutation = {}
 ) {
   const loading = ref(false);
-  const { error } = useAppError();
+  const { error, handleError } = useAppError();
 
   const currentGroupId = computed(() => unref(groupId));
   const { invalidateGroupImageCache } = useGroupCache();
@@ -16,43 +16,58 @@ export function useGroupImageMutations(
     mutate: updateImage,
     mutateAsync: updateImageAsync,
     isLoading: loadingUpdateImage,
-  } = useCustomMutation(
-    options.update,
-    (contentImage: ContentImage) =>
+  } = useMutation({
+    ...options.update,
+    mutation: (contentImage: ContentImage) =>
       updateGroupImage(currentGroupId.value, contentImage),
-    invalidateGroupImageCache,
-    currentGroupId
-  );
+    async onSuccess() {
+      await invalidateGroupImageCache(currentGroupId.value);
+      options.update?.onSuccess?.();
+    },
+    onError(err) {
+      handleError(err);
+    },
+  });
 
   // Upload new images.
   const {
     mutate: uploadImages,
     mutateAsync: uploadImagesAsync,
     isLoading: loadingUploadImages,
-  } = useCustomMutation(
-    options.create,
-    ({
+  } = useMutation({
+    ...options.create,
+    mutation: ({
       images,
       sequences,
     }: {
       images: UploadableFile[];
       sequences?: number[];
     }) => uploadGroupImages(currentGroupId.value, images, sequences),
-    invalidateGroupImageCache,
-    currentGroupId
-  );
+    async onSuccess() {
+      await invalidateGroupImageCache(currentGroupId.value);
+      options.create?.onSuccess?.();
+    },
+    onError(err) {
+      handleError(err);
+    },
+  });
 
   // Delete existing image.
   const {
     mutate: deleteImg,
     mutateAsync: deleteImageAsync,
     isLoading: loadingDeleteImage,
-  } = useCustomMutation(
-    options.delete,
-    (imageId: string) => deleteImage(imageId),
-    invalidateGroupImageCache,
-    currentGroupId
-  );
+  } = useMutation({
+    ...options.delete,
+    mutation: (imageId: string) => deleteImage(imageId),
+    async onSuccess() {
+      await invalidateGroupImageCache(currentGroupId.value);
+      options.delete?.onSuccess?.();
+    },
+    onError(err) {
+      handleError(err);
+    },
+  });
 
   watch(
     [loadingUpdateImage, loadingUploadImages, loadingDeleteImage],
