@@ -37,5 +37,7 @@ function setMiddleware(
 }
 
 export default function applyMiddleware(pages: NuxtPage[]) {
+  setMiddleware(/\/events\/.+/, "event", pages, "name");
   setMiddleware(/home/, "user-only", pages, "name");
+  setMiddleware(/\/organizations\/.+/, "organization", pages, "name");
 }

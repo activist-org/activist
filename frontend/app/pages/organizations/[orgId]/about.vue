@@ -33,8 +33,8 @@
           fontSize="sm"
           iconSize="1.45em"
           label="i18n._global.join_organization"
+          :leftIcon="IconMap.ARROW_RIGHT"
           :linkTo="organization.texts[0]?.getInvolvedUrl"
-          :rightIcon="IconMap.ARROW_RIGHT"
         />
         <BtnAction
           v-if="organization"
@@ -55,7 +55,7 @@
           :hideLabelOnMobile="false"
           iconSize="1.45em"
           :label="shareButtonLabel"
-          :rightIcon="IconMap.SHARE"
+          :leftIcon="IconMap.SHARE"
         />
       </div>
     </HeaderAppPageOrganization>

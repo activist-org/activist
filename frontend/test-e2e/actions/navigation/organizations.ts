@@ -115,7 +115,7 @@ export async function navigateToOrganizationSubpage(
       faq: "i18n._global.faq",
       affiliates: "i18n.composables.use_menu_entries_state.affiliates",
       tasks: "i18n.composables.use_menu_entries_state.tasks",
-      discussions: "i18n._global.discussions",
+      discussions: "i18n.composables.use_menu_entries_state.discussions",
       settings: "i18n._global.settings",
     };
 

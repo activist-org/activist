@@ -41,6 +41,7 @@
         :group="g"
         :isPrivate="false"
         :isReduced="true"
+        type="detailed"
       />
     </div>
     <EmptyState v-else class="py-4" pageType="groups" :permission="false" />

@@ -6,8 +6,16 @@ export function mapUser(res: UserResponse): UserResponse {
   return {
     id: res.id,
     username: res.username,
-    userSupportedEvents: res.userSupportedEvents ?? [],
-    userSupportedOrgs: res.userSupportedOrgs ?? [],
+    // Everything in these lists is supported by the user, so mark it as such for
+    // the support buttons in the search result menus on the home page.
+    userSupportedEvents: (res.userSupportedEvents ?? []).map((event) => ({
+      ...event,
+      isSupportedByUser: true,
+    })),
+    userSupportedOrgs: (res.userSupportedOrgs ?? []).map((org) => ({
+      ...org,
+      isSupportedByUser: true,
+    })),
   };
 }
 

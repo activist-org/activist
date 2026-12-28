@@ -33,7 +33,7 @@
         <!-- MARK: Search results output. -->
         <ComboboxOptions
           v-if="filteredCommands.length > 0"
-          class="max-h-40 overflow-y-auto pt-2"
+          class="overflow-y-auto pt-2"
           static
         >
           <!-- MARK: Individual search result/s. -->
@@ -90,11 +90,11 @@ const props = defineProps<{
 const { t } = useI18n();
 
 interface Command {
-  id: number;
-  path: string;
+  id: number | string;
+  path?: string;
   iconName: string;
   displayName: string;
-  action: () => void;
+  action?: { type: string; target: string };
 }
 
 const modalName = "ModalCommandPalette";
@@ -123,7 +123,9 @@ const closeCommandPalette = () => {
 };
 
 watch(selectedCommand, (val) => {
-  if (val) {
+  if (val?.action && val?.action.type == "openModal") {
+    modals.openModal(val.action.target);
+  } else if (val?.path) {
     router.push(`/${val.path}`);
   }
 });

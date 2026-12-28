@@ -104,10 +104,12 @@ services:
     ports:
       - "${FILESCAN_PORT}:${FILESCAN_PORT}"
     healthcheck:
+      # The filescan service image ships wget (not curl), so probe with wget.
+      # uvicorn is configured to listen on IPv4 only. localhost resolves to IPv6 in the container so 127.0.0.1 is used.
       test:
         [
           "CMD-SHELL",
-          "curl -f http://localhost:${FILESCAN_PORT}/health || exit 1",
+          "wget -q --spider http://127.0.0.1:${FILESCAN_PORT}/health || exit 1",
         ]
       interval: 10s
       timeout: 5s

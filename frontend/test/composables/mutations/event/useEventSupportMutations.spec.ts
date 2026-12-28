@@ -15,11 +15,13 @@ const {
   createEventUserSupport,
   deleteEventUserSupport,
   invalidateEventCache,
+  invalidateEventList,
   invalidateUserCache,
 } = vi.hoisted(() => ({
   createEventUserSupport: vi.fn(),
   deleteEventUserSupport: vi.fn(),
   invalidateEventCache: vi.fn(),
+  invalidateEventList: vi.fn(),
   invalidateUserCache: vi.fn(),
 }));
 
@@ -35,6 +37,7 @@ vi.mock("../../../../app/services/event/support", () => ({
 vi.mock("../../../../app/composables/cache/useEventCache", () => ({
   useEventCache: () => ({
     invalidateEventCache,
+    invalidateEventList,
     getKeyForEvent: (id: string) => ["event", id],
   }),
 }));
@@ -54,6 +57,7 @@ describe("useEventSupportMutations", () => {
       createEventUserSupport,
       deleteEventUserSupport,
       invalidateEventCache,
+      invalidateEventList,
       invalidateUserCache,
     ]);
   });
@@ -67,12 +71,13 @@ describe("useEventSupportMutations", () => {
       expect(createEventUserSupport).toHaveBeenCalledWith("event-123");
     });
 
-    it("invalidates the event and user cache on success", async () => {
+    it("invalidates the event, event list and user cache on success", async () => {
       const { createSupport } = useEventSupportMutations(eventId);
 
       await createSupport();
 
       expect(invalidateEventCache).toHaveBeenCalledWith("event-123");
+      expect(invalidateEventList).toHaveBeenCalled();
       expect(invalidateUserCache).toHaveBeenCalled();
     });
 
@@ -137,12 +142,13 @@ describe("useEventSupportMutations", () => {
       expect(deleteEventUserSupport).toHaveBeenCalledWith("event-123");
     });
 
-    it("invalidates the event and user cache on success", async () => {
+    it("invalidates the event, event list and user cache on success", async () => {
       const { deleteSupport } = useEventSupportMutations(eventId);
 
       await deleteSupport();
 
       expect(invalidateEventCache).toHaveBeenCalledWith("event-123");
+      expect(invalidateEventList).toHaveBeenCalled();
       expect(invalidateUserCache).toHaveBeenCalled();
     });
 

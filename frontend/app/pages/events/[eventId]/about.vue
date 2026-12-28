@@ -51,7 +51,7 @@
           :hideLabelOnMobile="false"
           iconSize="1.45em"
           :label="shareButtonLabel"
-          :rightIcon="IconMap.SHARE"
+          :leftIcon="IconMap.SHARE"
         />
         <BtnAction
           @click="downloadCalendarEntry"
@@ -61,7 +61,7 @@
           fontSize="sm"
           iconSize="1.25em"
           label="i18n.pages.events.about.subscribe_to_event"
-          :rightIcon="IconMap.DATE"
+          :leftIcon="IconMap.DATE"
         />
       </div>
     </HeaderAppPageEvent>

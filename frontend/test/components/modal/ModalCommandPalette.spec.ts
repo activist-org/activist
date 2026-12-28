@@ -2,9 +2,11 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import { mount } from "@vue/test-utils";
+import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import ModalCommandPalette from "../../../app/components/modal/ModalCommandPalette.vue";
+import { useModals } from "../../../app/stores/modals";
 import { IconMap } from "../../../shared/constants/iconMap";
 
 // Mock vue-router's useRouter so we can intercept router.push calls.
@@ -63,11 +65,11 @@ const IconStub = {
 // MARK: Test Data
 
 interface Command {
-  id: number;
-  path: string;
+  id: number | string;
+  path?: string;
   iconName: string;
   displayName: string;
-  action: () => void;
+  action?: { type: string; target: string };
 }
 
 const testCommands: Command[] = [
@@ -76,21 +78,27 @@ const testCommands: Command[] = [
     path: "organizations",
     iconName: "SEARCH",
     displayName: "Organizations",
-    action: vi.fn(),
   },
   {
     id: 2,
     path: "events",
     iconName: "SEARCH",
     displayName: "Events",
-    action: vi.fn(),
   },
   {
     id: 3,
     path: "resources",
     iconName: "SEARCH",
     displayName: "Resources",
-    action: vi.fn(),
+  },
+  {
+    id: 4,
+    iconName: "EVENT",
+    displayName: "Create Event",
+    action: {
+      type: "openModal",
+      target: "ModalCreateEvent",
+    },
   },
 ];
 
@@ -182,7 +190,7 @@ describe("ModalCommandPalette component", () => {
       await wrapper.vm.$nextTick();
 
       // "Events" and "Resources" contain "e"; "Organizations" does not.
-      expect(vm.filteredCommands).toHaveLength(2);
+      expect(vm.filteredCommands).toHaveLength(3);
     });
 
     it("returns empty array when no commands match", async () => {
@@ -251,6 +259,23 @@ describe("ModalCommandPalette component", () => {
       };
 
       vm.selectedCommand = null;
+      expect(routerPushMock).not.toHaveBeenCalled();
+    });
+
+    it("opens create modals when the user selects them", async () => {
+      const pinia = createPinia();
+      setActivePinia(pinia);
+
+      const modals = useModals();
+      const wrapper = createWrapper();
+
+      const vm = wrapper.vm as unknown as {
+        selectedCommand: Command | null;
+      };
+      vm.selectedCommand = testCommands[3];
+      await wrapper.vm.$nextTick();
+
+      expect(modals.modals.ModalCreateEvent?.isOpen).toBe(true);
       expect(routerPushMock).not.toHaveBeenCalled();
     });
   });

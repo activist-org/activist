@@ -15,11 +15,13 @@ const {
   createOrganizationUserSupport,
   deleteOrganizationUserSupport,
   invalidateOrganizationCache,
+  invalidateOrganizationList,
   invalidateUserCache,
 } = vi.hoisted(() => ({
   createOrganizationUserSupport: vi.fn(),
   deleteOrganizationUserSupport: vi.fn(),
   invalidateOrganizationCache: vi.fn(),
+  invalidateOrganizationList: vi.fn(),
   invalidateUserCache: vi.fn(),
 }));
 
@@ -35,6 +37,7 @@ vi.mock("../../../../app/services/communities/organization/support", () => ({
 vi.mock("../../../../app/composables/cache/useOrganizationCache", () => ({
   useOrganizationCache: () => ({
     invalidateOrganizationCache,
+    invalidateOrganizationList,
     getKeyForOrganization: (id: string) => ["organization", id],
   }),
 }));
@@ -54,6 +57,7 @@ describe("useOrganizationSupportMutations", () => {
       createOrganizationUserSupport,
       deleteOrganizationUserSupport,
       invalidateOrganizationCache,
+      invalidateOrganizationList,
       invalidateUserCache,
     ]);
   });
@@ -67,12 +71,13 @@ describe("useOrganizationSupportMutations", () => {
       expect(createOrganizationUserSupport).toHaveBeenCalledWith("org-123");
     });
 
-    it("invalidates the organization and user cache on success", async () => {
+    it("invalidates the organization, organization list and user cache on success", async () => {
       const { createSupport } = useOrganizationSupportMutations(orgId);
 
       await createSupport();
 
       expect(invalidateOrganizationCache).toHaveBeenCalledWith("org-123");
+      expect(invalidateOrganizationList).toHaveBeenCalled();
       expect(invalidateUserCache).toHaveBeenCalled();
     });
 
@@ -139,12 +144,13 @@ describe("useOrganizationSupportMutations", () => {
       expect(deleteOrganizationUserSupport).toHaveBeenCalledWith("org-123");
     });
 
-    it("invalidates the organization and user cache on success", async () => {
+    it("invalidates the organization, organization list and user cache on success", async () => {
       const { deleteSupport } = useOrganizationSupportMutations(orgId);
 
       await deleteSupport();
 
       expect(invalidateOrganizationCache).toHaveBeenCalledWith("org-123");
+      expect(invalidateOrganizationList).toHaveBeenCalled();
       expect(invalidateUserCache).toHaveBeenCalled();
     });
 

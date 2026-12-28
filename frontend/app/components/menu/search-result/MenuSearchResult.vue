@@ -8,7 +8,7 @@
     data-testid="menu-button"
   >
     <Icon :name="IconMap.DOTS_THREE_VERTICAL" size="1.25em" />
-    <TooltipMenuSearchResultEvent
+    <MenuSearchResultOptionsEvent
       v-if="event"
       v-show="showTooltip"
       @blur="showTooltip = false"
@@ -17,7 +17,7 @@
       class="max-md:right-0 max-md:top-8 absolute lg:bottom-6 lg:left-4"
       :event="event"
     />
-    <TooltipMenuSearchResultOrganization
+    <MenuSearchResultOptionsOrganization
       v-if="organization"
       v-show="showTooltip"
       @blur="showTooltip = false"
@@ -26,7 +26,7 @@
       class="max-md:right-0 max-md:top-8 absolute lg:bottom-6 lg:left-4"
       :organization="organization"
     />
-    <TooltipMenuSearchResultGroup
+    <MenuSearchResultOptionsGroup
       v-if="group"
       v-show="showTooltip"
       @blur="showTooltip = false"
@@ -35,7 +35,7 @@
       class="max-md:right-0 max-md:top-8 absolute lg:bottom-6 lg:left-4"
       :group="group"
     />
-    <TooltipMenuSearchResultResource
+    <MenuSearchResultOptionsResource
       v-if="resource"
       v-show="showTooltip"
       @blur="showTooltip = false"
@@ -44,7 +44,7 @@
       class="max-md:right-0 max-md:top-8 absolute lg:bottom-6 lg:left-4"
       :resource="resource"
     />
-    <TooltipMenuSearchResultUser
+    <MenuSearchResultOptionsUser
       v-if="user"
       v-show="showTooltip"
       @blur="showTooltip = false"

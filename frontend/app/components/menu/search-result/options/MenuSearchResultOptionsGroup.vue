@@ -9,22 +9,29 @@
         label="i18n._global.support"
         leftIcon="IconSupport"
         fontSize="lg"
-        ariaLabel="i18n.components.tooltip_menu_search_result_user.support_user_aria_label"
+        ariaLabel="i18n._global.support_organization_aria_label"
+      /> -->
+      <!-- <BtnRouteInternal
+        class="flex max-h-10 w-full"
+        :cta="true"
+        label="i18n.components.menu.search_result.options._global.join"
+        leftIcon="IconJoin"
+        linkTo="/"
+        fontSize="lg"
+        ariaLabel="i18n._global.join_organization_aria_label"
       /> -->
       <BtnAction
-        @click="openModalSharePage({ user: user })"
+        v-if="group"
+        @click="openModalSharePage({ group: group })"
         @keydown="handleTabPress(true, $event)"
-        @keydown.enter="openModalSharePage({ user: user })"
-        :ariaLabel="
-          t(
-            'i18n.components.tooltip_menu_search_result_user.share_user_aria_label'
-          )
-        "
+        @keydown.enter="openModalSharePage({ group: group })"
+        ariaLabel="i18n._global.share_organization_aria_label"
         class="flex max-h-10 w-full items-center"
         :cta="true"
+        data-testid="share-button"
         fontSize="lg"
         label="i18n._global.share"
-        :rightIcon="IconMap.SHARE"
+        :leftIcon="IconMap.SHARE"
       />
     </div>
   </TooltipBase>
@@ -32,12 +39,11 @@
 
 <script setup lang="ts">
 defineProps<{
-  user: UserActivist;
+  group?: Group;
 }>();
-
-const { t } = useI18n();
-const { openModal: openModalSharePage } = useModalHandlers("ModalSharePage");
 
 const emit = defineEmits(["tab"]);
 const { handleTabPress } = useTabNavigationEmit(emit);
+
+const { openModal: openModalSharePage } = useModalHandlers("ModalSharePage");
 </script>

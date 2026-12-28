@@ -20,7 +20,7 @@
         :cta="true"
         fontSize="lg"
         label="i18n._global.share"
-        :rightIcon="IconMap.SHARE"
+        :leftIcon="IconMap.SHARE"
       />
     </div>
   </TooltipBase>

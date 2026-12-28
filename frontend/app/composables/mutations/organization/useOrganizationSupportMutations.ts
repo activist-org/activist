@@ -5,8 +5,11 @@ export function useOrganizationSupportMutations(
   options: OptionMutation = {}
 ) {
   const organization = computed(() => unref(orgId));
-  const { invalidateOrganizationCache, getKeyForOrganization } =
-    useOrganizationCache();
+  const {
+    invalidateOrganizationCache,
+    invalidateOrganizationList,
+    getKeyForOrganization,
+  } = useOrganizationCache();
   const { invalidateUserCache } = useUserCache();
   const { handleError } = useAppError();
   const queryCache = useQueryCache();
@@ -41,8 +44,11 @@ export function useOrganizationSupportMutations(
         handleError(err);
       },
       async onSuccess() {
-        await invalidateOrganizationCache(organization.value);
-        await invalidateUserCache();
+        await Promise.all([
+          invalidateOrganizationCache(organization.value),
+          invalidateOrganizationList(),
+          invalidateUserCache(),
+        ]);
       },
     });
   const { mutate: deleteSupport, isLoading: loadingDeleteSupport } =
@@ -75,8 +81,11 @@ export function useOrganizationSupportMutations(
         handleError(err);
       },
       async onSuccess() {
-        await invalidateOrganizationCache(organization.value);
-        await invalidateUserCache();
+        await Promise.all([
+          invalidateOrganizationCache(organization.value),
+          invalidateOrganizationList(),
+          invalidateUserCache(),
+        ]);
       },
     });
 

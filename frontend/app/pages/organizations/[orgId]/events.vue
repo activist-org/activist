@@ -84,6 +84,7 @@
         :key="i"
         :event="e"
         :isReduced="true"
+        type="detailed"
       />
       <div ref="bottomSentinel" class="h-px">
         <Loading

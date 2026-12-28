@@ -35,20 +35,12 @@
     </template>
     <template #desktop-meta-tags>
       <MetaTagLocation v-if="location" :location="location" />
-      <MetaTagVideo
-        v-else-if="onlineLocation"
-        label="i18n.components.card_search_result_entity_event.view_video"
-        :link="onlineLocation"
-      />
+      <MetaTagVideo v-else-if="onlineLocation" :link="onlineLocation" />
       <MetaTagDate v-if="event.id != ''" :date="date" />
     </template>
     <template #mobile-meta-tags>
       <MetaTagLocation v-if="location" :location="location" />
-      <MetaTagVideo
-        v-if="onlineLocation"
-        label="i18n.components.card_search_result_entity_event.view_video"
-        :link="onlineLocation"
-      />
+      <MetaTagVideo v-if="onlineLocation" :link="onlineLocation" />
       <MetaTagDate v-if="event.id != ''" :date="date" />
     </template>
     <template #organizations>

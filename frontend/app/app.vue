@@ -37,11 +37,38 @@ const { meta_k, ctrl_k } = useMagicKeys({
 
 const colorMode = useColorMode();
 const isDark = computed(() => colorMode.value === "dark");
-const paletteData = computed(() =>
-  commandPaletteData.filter(
-    (command) => command.id != 7 || isUserSignedIn.value
-  )
-);
+const { data: user } = useGetUser();
+
+const supportedOrgs = computed(() => [
+  ...(user.value?.userSupportedOrgs ?? []).map((org) => ({
+    id: `org-${org.id}`,
+    path: `organizations/${org.id}`,
+    iconName: "ORGANIZATION",
+    displayName: org.name,
+  })),
+]);
+const supportedEvents = computed(() => [
+  ...(user.value?.userSupportedEvents ?? []).map((evt) => ({
+    id: `event-${evt.id}`,
+    path: `events/${evt.id}`,
+    iconName: "EVENT",
+    displayName: evt.name,
+  })),
+]);
+
+const combinedPaletteData = computed(() => [
+  ...supportedOrgs.value,
+  ...supportedEvents.value,
+]);
+
+const paletteData = computed(() => [
+  ...commandPaletteData.filter(
+    (command) =>
+      (command.path != "home" && command.category != "create_modals") ||
+      isUserSignedIn.value
+  ),
+  ...combinedPaletteData.value,
+]);
 
 whenever(meta_k ?? ref(false), () => {
   if (isMacOS) {

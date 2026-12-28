@@ -68,7 +68,7 @@
               class="w-full"
               :cta="true"
               fontSize="lg"
-              label="i18n.components.empty_state.create_organization"
+              label="i18n._global.create_organization"
               linkTo="/organizations/create"
             />
             <BtnRouteInternal
@@ -86,7 +86,7 @@
               class="w-full"
               :cta="true"
               fontSize="lg"
-              label="i18n.components.empty_state.create_event"
+              label="i18n._global.create_event"
               linkTo="/events/create"
             />
             <BtnRouteInternal

@@ -51,7 +51,7 @@ const useMenuEntriesState = () => {
     //   `${IconMap.TASK}`
     // ),
     // createMenuEntry(
-    //   "i18n._global.discussions",
+    //   "i18n.composables.use_menu_entries_state.discussions",
     //   "organizations",
     //   `${IconMap.DISCUSSION}`
     // ),
@@ -79,7 +79,7 @@ const useMenuEntriesState = () => {
     //   `${IconMap.TASK}`
     // ),
     // createMenuEntry(
-    //   "i18n._global.discussion",
+    //   "i18n.composables.use_menu_entries_state.discussion",
     //   "events",
     //   `${IconMap.DISCUSSION}`
     // ),
