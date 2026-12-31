@@ -80,6 +80,8 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      # Writes Python bytecode caches to the container's filesystem.
+      - PYTHONPYCACHEPREFIX=/tmp/pycache
     healthcheck:
       test:
         [
@@ -143,6 +145,8 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      # Writes Python bytecode caches to the container's filesystem.
+      - PYTHONPYCACHEPREFIX=/tmp/pycache
     volumes:
       - ./backend:/app
 
@@ -158,8 +162,7 @@ services:
       - .env.dev
     build:
       context: ./frontend
-    container_name:
-      nuxt_frontend
+    container_name: nuxt_frontend
       # Use USE_PREVIEW=true to run pre-built version (faster for E2E tests).
       # Use USE_PREVIEW=false or unset for dev mode (default).
     command: sh -c "
