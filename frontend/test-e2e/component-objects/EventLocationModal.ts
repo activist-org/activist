@@ -10,12 +10,12 @@ export const newEventLocationModal = (page: Page) => {
     root,
     heading: root.getByRole("heading", {
       name: getEnglishText(
-        "i18n.components.form_event_location.edit_event_location"
+        "i18n.components.modal_location_event.edit_event_location"
       ),
     }),
     submitButton: root.getByRole("button", {
       name: getEnglishText(
-        "i18n.components.form_event_location.update_location"
+        "i18n.components.modal_location_event.update_location"
       ),
     }),
     onlineLinkField: root.getByRole("textbox", {

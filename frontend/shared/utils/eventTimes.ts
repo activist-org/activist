@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Pure converters between API event times and the details modal's form rows.
+// Pure converters between API event times and the schedule form's rows.
 
 import type { EventTime, EventTimeInput } from "#shared/types/event";
 
@@ -43,7 +43,7 @@ export function formRowsToEventTimeInput(
 
 type ScheduleRowLike = { allDay: boolean; start: Date; end?: Date };
 
-export function rowInterval(row: ScheduleRowLike): [number, number] | null {
+function rowInterval(row: ScheduleRowLike): [number, number] | null {
   if (row.allDay) {
     const dayStart = new Date(row.start);
     dayStart.setUTCHours(0, 0, 0, 0);

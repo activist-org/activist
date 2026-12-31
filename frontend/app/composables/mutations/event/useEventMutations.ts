@@ -19,7 +19,7 @@ export const useEventMutations = (options: OptionMutation = {}) => {
     },
   });
 
-  const { mutate: update, isLoading: updateLoading } = useMutation({
+  const { mutate: update, isLoading: loadingUpdateEvent } = useMutation({
     ...options.update,
     mutation: (vars: { eventId: string; data: UpdateEventDetailsInput }) =>
       updateEvent(vars.eventId, vars.data),
@@ -41,7 +41,7 @@ export const useEventMutations = (options: OptionMutation = {}) => {
 
   return {
     loading,
-    updateLoading,
+    loadingUpdateEvent,
     error,
     create,
     createAsync,

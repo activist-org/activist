@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <div class="flex flex-col gap-y-6">
-    <h2>
-      {{ t("i18n.components.form_event_schedule.edit_event_schedule") }}
+    <h2 v-if="title">
+      {{ t(title) }}
     </h2>
 
     <div class="px-4 sm:px-6 md:px-8 xl:px-24 2xl:px-36">
@@ -14,7 +14,8 @@
         :initial-values="(initialValues as Record<string, unknown>)"
         :isLoading="isLoading"
         :schema="schema"
-        :submit-label="t('i18n.components.form_event_schedule.update_schedule')"
+        :submit-aria-label="submitLabel"
+        :submit-label="t(submitLabel)"
       >
         <FormListItem
           v-slot="{ fields, push, remove, error }"
@@ -23,11 +24,15 @@
         >
           <!-- Form submits on Enter, which the buttons and calendars here use. -->
           <div @keydown.enter.stop class="mt-2 space-y-3">
-            <li
+            <div
               v-for="(field, idx) in fields.value"
               :key="field.key"
+              :aria-label="
+                t('i18n.components.form_event_schedule.day', { day: idx + 1 })
+              "
               class="flex flex-col gap-4 rounded-md border border-section-div p-3 sm:flex-row sm:items-center"
               :data-testid="`event-time-${idx}`"
+              role="group"
             >
               <FormItem
                 v-slot="{ id, value, handleChange, handleBlur }"
@@ -42,7 +47,11 @@
                   :model-value="value.value as boolean"
                 />
               </FormItem>
-              <div class="w-full flex-1">
+              <div
+                :aria-label="t('i18n.components.form_event_schedule.starts')"
+                class="w-full flex-1"
+                role="group"
+              >
                 <FormItem
                   v-slot="{ id, value, handleChange, errorMessage }"
                   :label="t('i18n.components.form_event_schedule.starts')"
@@ -90,7 +99,7 @@
                 :entity="event"
                 type="button"
               />
-            </li>
+            </div>
             <FormErrorMessage :message="error" />
             <BtnAction
               @click="addScheduleRow(push, fields)"
@@ -113,6 +122,8 @@ import { z } from "zod";
 const props = defineProps<{
   event: CommunityEvent;
   handleSubmit: (values: UpdateEventDetailsInput) => void;
+  submitLabel: string;
+  title?: string;
   isLoading?: boolean;
 }>();
 

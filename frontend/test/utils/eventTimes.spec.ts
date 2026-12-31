@@ -7,7 +7,6 @@ import {
   hasOverlappingTimes,
   hasValidTimeRanges,
   makeScheduleRow,
-  rowInterval,
 } from "../../shared/utils/eventTimes";
 
 describe("utils/eventTimes", () => {
@@ -56,19 +55,35 @@ describe("utils/eventTimes", () => {
     expect(input[0]).toEqual({ all_day: true, date: "2030-01-01" });
   });
 
-  it("rowInterval spans the whole UTC day for an all-day row", () => {
+  it("hasOverlappingTimes spans the whole UTC day for an all-day row", () => {
+    const allDay = { allDay: true, start: new Date("2030-01-01T09:00:00Z") };
+    const timedRow = (start: string, end: string) => ({
+      allDay: false,
+      start: new Date(start),
+      end: new Date(end),
+    });
+
     expect(
-      rowInterval({ allDay: true, start: new Date("2030-01-01T09:00:00Z") })
-    ).toEqual([
-      new Date("2030-01-01T00:00:00.000Z").getTime(),
-      new Date("2030-01-01T23:59:59.999Z").getTime(),
-    ]);
+      hasOverlappingTimes([
+        allDay,
+        timedRow("2030-01-01T00:00:00Z", "2030-01-01T01:00:00Z"),
+      ])
+    ).toBe(true);
+    expect(
+      hasOverlappingTimes([
+        allDay,
+        timedRow("2030-01-02T00:00:00Z", "2030-01-02T01:00:00Z"),
+      ])
+    ).toBe(false);
   });
 
-  it("rowInterval returns null for a timed row missing its end", () => {
+  it("hasOverlappingTimes ignores a timed row missing its end", () => {
     expect(
-      rowInterval({ allDay: false, start: new Date("2030-01-01T09:00:00Z") })
-    ).toBeNull();
+      hasOverlappingTimes([
+        { allDay: true, start: new Date("2030-01-01T00:00:00Z") },
+        { allDay: false, start: new Date("2030-01-01T09:00:00Z") },
+      ])
+    ).toBe(false);
   });
 
   it("hasValidTimeRanges allows an all-day row without an end", () => {

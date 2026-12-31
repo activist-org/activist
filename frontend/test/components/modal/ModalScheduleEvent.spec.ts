@@ -23,7 +23,7 @@ mockNuxtImport("useEventMutations", async () => {
       updateSpy(vars);
       options.update?.onSuccess?.();
     },
-    updateLoading: ref(false),
+    loadingUpdateEvent: ref(false),
   });
 });
 mockNuxtImport("useModalHandlers", () => () => ({

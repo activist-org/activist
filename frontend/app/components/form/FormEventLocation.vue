@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <div class="flex flex-col gap-y-6">
-    <h2>
-      {{ t("i18n.components.form_event_location.edit_event_location") }}
+    <h2 v-if="title">
+      {{ t(title) }}
     </h2>
 
     <div class="px-4 sm:px-6 md:px-8 xl:px-24 2xl:px-36">
@@ -29,8 +29,8 @@
         :initial-values="(initialValues as Record<string, unknown>)"
         :isLoading="isLoading"
         :schema="schema"
-        submit-aria-label="i18n.components.form_event_location.update_location"
-        :submit-label="t('i18n.components.form_event_location.update_location')"
+        :submit-aria-label="submitLabel"
+        :submit-label="t(submitLabel)"
       >
         <FormItem
           v-if="locationType === 'online'"
@@ -77,6 +77,8 @@ import { z } from "zod";
 const props = defineProps<{
   event: CommunityEvent;
   handleSubmit: (values: UpdateEventDetailsInput) => void;
+  submitLabel: string;
+  title?: string;
   isLoading?: boolean;
 }>();
 

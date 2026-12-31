@@ -5,7 +5,9 @@
       v-if="event"
       :event="event"
       :handleSubmit="handleSubmit"
-      :isLoading="updateLoading"
+      :isLoading="loadingUpdateEvent"
+      submitLabel="i18n.components.modal_location_event.update_location"
+      title="i18n.components.modal_location_event.edit_event_location"
     />
   </ModalBase>
 </template>
@@ -21,7 +23,7 @@ const props = defineProps<{
 const eventId = computed(() => props.entityId);
 
 const { data: event } = useGetEvent(eventId);
-const { update, updateLoading } = useEventMutations({
+const { update, loadingUpdateEvent } = useEventMutations({
   update: {
     onSuccess: () => {
       handleCloseModal();
