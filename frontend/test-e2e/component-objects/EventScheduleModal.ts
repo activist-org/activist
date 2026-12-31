@@ -10,7 +10,7 @@ export const newEventScheduleModal = (page: Page) => {
     root,
     heading: root.getByRole("heading", {
       name: getEnglishText(
-        "i18n.components.modal_schedule_event.edit_event_schedule"
+        "i18n.components.form_event_schedule.edit_event_schedule"
       ),
     }),
     submitButton: page.locator("#event-schedule-edit-submit"),
@@ -19,7 +19,7 @@ export const newEventScheduleModal = (page: Page) => {
     addDayButton: root.getByRole("button", {
       name: new RegExp(
         getEnglishText(
-          "i18n.components.modal_schedule_event.add_day_aria_label"
+          "i18n.components.form_event_schedule.add_day_aria_label"
         ),
         "i"
       ),
@@ -31,7 +31,7 @@ export const newEventScheduleModal = (page: Page) => {
     scheduleStartField: (idx: number) =>
       root.locator(`[id="form-item-times.${idx}.start"]`),
     overlapError: root.getByText(
-      getEnglishText("i18n.components.modal_schedule_event.overlapping_times")
+      getEnglishText("i18n.components.form_event_schedule.overlapping_times")
     ),
   };
 };

@@ -10,16 +10,16 @@ export const newEventLocationModal = (page: Page) => {
     root,
     heading: root.getByRole("heading", {
       name: getEnglishText(
-        "i18n.components.modal_location_event.edit_event_location"
+        "i18n.components.form_event_location.edit_event_location"
       ),
     }),
     submitButton: root.getByRole("button", {
       name: getEnglishText(
-        "i18n.components.modal_location_event.update_location"
+        "i18n.components.form_event_location.update_location"
       ),
     }),
     onlineLinkField: root.getByRole("textbox", {
-      name: getEnglishText("i18n.components.modal_location_event.online_link"),
+      name: getEnglishText("i18n.components.form_event_location.online_link"),
     }),
     onlineLocationTypeOption: root.getByRole("radio", {
       name: getEnglishText(
