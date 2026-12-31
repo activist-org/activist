@@ -101,6 +101,10 @@ async function fillAndSearch(
   page: Page,
   { city, street }: { city: string; street: string }
 ) {
+  await modal.citySearchField.fill(city);
+  await modal.streetSearchField.fill(street);
+
+  // Selecting a country moves focus back to its input a frame later, so do it last.
   const countryButton = modal.locationSearchForm.getByRole("button", {
     name: new RegExp(getEnglishText("i18n._global.country"), "i"),
   });
@@ -109,9 +113,6 @@ async function fillAndSearch(
   await expect(firstCountry).toBeVisible({ timeout: 10000 });
   await firstCountry.click();
   await expect(page.getByRole("option").first()).toBeHidden({ timeout: 5000 });
-
-  await modal.citySearchField.fill(city);
-  await modal.streetSearchField.fill(street);
 
   const responsePromise = page.waitForResponse(/nominatim\.openstreetmap\.org/);
   await modal.locationSearchButton.click();

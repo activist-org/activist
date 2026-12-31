@@ -92,10 +92,11 @@ test.describe(
 
       await aboutPage.locationEditIcon.click();
       await locationModal.physicalLocationTypeOption.click();
-      await locationModal.countryField.fill("United Kingdom");
-      await locationModal.countryOption("United Kingdom").click();
       await locationModal.cityField.fill("london");
       await locationModal.streetField.fill("10 downing st");
+      // Selecting a country moves focus back to its input a frame later, so do it last.
+      await locationModal.countryField.fill("United Kingdom");
+      await locationModal.countryOption("United Kingdom").click();
       await locationModal.searchButton.click();
       await locationModal.searchResult(address).check();
       await locationModal.submitButton.click();
