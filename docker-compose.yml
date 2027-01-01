@@ -80,6 +80,8 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      # Writes Python bytecode caches to the container's filesystem.
+      - PYTHONPYCACHEPREFIX=/tmp/pycache
     healthcheck:
       test:
         [
@@ -92,6 +94,8 @@ services:
       start_period: 60s
     volumes:
       - ./backend:/app
+      # The container uses the venv from the image.
+      - backend_venv:/app/.venv
 
   filescan:
     env_file:
@@ -143,8 +147,12 @@ services:
       - EMAIL_HOST_USER=${EMAIL_HOST_USER}
       - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
       - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      # Writes Python bytecode caches to the container's filesystem.
+      - PYTHONPYCACHEPREFIX=/tmp/pycache
     volumes:
       - ./backend:/app
+      # The container uses the venv from the image.
+      - db_worker_venv:/app/.venv
 
   mailhog:
     image: mailhog/mailhog:latest
@@ -158,8 +166,7 @@ services:
       - .env.dev
     build:
       context: ./frontend
-    container_name:
-      nuxt_frontend
+    container_name: nuxt_frontend
       # Use USE_PREVIEW=true to run pre-built version (faster for E2E tests).
       # Use USE_PREVIEW=false or unset for dev mode (default).
     command: sh -c "
@@ -175,6 +182,9 @@ services:
       fi"
     volumes:
       - ./frontend:/app
+      # The container keeps its own musl packages.
+      - frontend_node_modules:/app/node_modules
+      - frontend_nuxt:/app/.nuxt
     ports:
       - "${FRONTEND_PORT}:${FRONTEND_PORT}"
       - "24678:24678"
@@ -197,3 +207,7 @@ services:
 
 volumes:
   pgdata:
+  db_worker_venv:
+  backend_venv:
+  frontend_node_modules:
+  frontend_nuxt:
