@@ -195,7 +195,7 @@ This directory's structure should mirror the frontend directory structure as a w
 
 ### 2. Use the render method in `frontend/test/render.ts`.
 
-This render method has been customized to allow our major Nuxt plugins to work in the Vitest environment. If you are curious you can check [render.ts](frontend/test/render.ts) and [setup.ts](frontend/test/render.ts) in the `frontend/test` directory to see how this works.
+This render method has been customized to allow our major Nuxt plugins to work in the Vitest environment. If you are curious you can check [render.ts](frontend/test/render.ts) and [setup.ts](frontend/test/setup.ts) in the `frontend/test` directory to see how this works.
 
 ### 3. Avoid using mocking when possible:
 
