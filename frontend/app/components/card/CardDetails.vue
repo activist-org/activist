@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
-  <div class="card-style p-5">
+  <div class="card-style p-5" data-testid="card-details">
     <div class="relative w-full flex-col">
       <ModalQRCodeBtn
         v-if="event"
@@ -14,24 +14,9 @@
         type="icon"
       />
       <div class="flex-col space-y-3">
-        <div class="flex items-center gap-5">
-          <h3 class="text-left font-display">
-            {{ t("i18n.components.card_details.header") }}
-          </h3>
-          <IconEdit
-            @click="
-              openModalTextEvent({
-                entityId: event?.id,
-              })
-            "
-            @keydown.enter="
-              openModalTextEvent({
-                entityId: event?.id,
-              })
-            "
-            :entity="event"
-          />
-        </div>
+        <h3 class="text-left font-display">
+          {{ t("i18n.components.card_details.header") }}
+        </h3>
         <div v-if="event" class="flex-col space-y-6 py-2">
           <div class="flex items-center gap-3">
             <MetaTagOrganization :organization="event.orgs" />
@@ -54,22 +39,50 @@
             :numAttending="event.attendees ? event.attendees.length : 0"
             :label="t('i18n.components.card_details.attending')"
           /> -->
-          <a
-            v-if="event.onlineLocationLink"
-            class="link-text ml-2 flex items-center gap-2 font-extrabold"
-            :href="event.onlineLocationLink"
-            target="_blank"
-          >
-            <Icon :name="IconMap.EXTERNAL_LINK" />
-            <p class="link-text inline-link-underline ml-2 font-extrabold">
-              {{ event.onlineLocationLink }}
+          <div class="flex items-center gap-5">
+            <a
+              v-if="event.onlineLocationLink"
+              class="link-text ml-2 flex items-center gap-2 font-extrabold"
+              :href="event.onlineLocationLink"
+              target="_blank"
+            >
+              <Icon :name="IconMap.EXTERNAL_LINK" />
+              <p class="link-text inline-link-underline ml-2 font-extrabold">
+                {{ event.onlineLocationLink }}
+              </p>
+            </a>
+            <MetaTagLocation
+              v-if="event.physicalLocation"
+              :location="
+                event.physicalLocation.addressOrName.split(',')[0] ?? ''
+              "
+            />
+            <p
+              v-if="!event.onlineLocationLink && !event.physicalLocation"
+              class="text-distinct-text"
+            >
+              {{ t("i18n.components.card_details.no_location") }}
             </p>
-          </a>
-          <MetaTagLocation
-            v-if="event.physicalLocation"
-            :location="event.physicalLocation.addressOrName.split(',')[0] ?? ''"
-          />
-          <MetaTagDates v-if="event.times" :dates="event.times" />
+            <IconEdit
+              @click="openModalLocationEvent({ entityId: event.id })"
+              aria-labelledby="edit-event-location-label"
+              :entity="event"
+            />
+            <span id="edit-event-location-label" hidden>
+              {{ t("i18n.components.card_details.edit_location_aria_label") }}
+            </span>
+          </div>
+          <div class="flex items-center gap-5">
+            <MetaTagDates v-if="event.times" :dates="event.times" />
+            <IconEdit
+              @click="openModalScheduleEvent({ entityId: event.id })"
+              aria-labelledby="edit-event-schedule-label"
+              :entity="event"
+            />
+            <span id="edit-event-schedule-label" hidden>
+              {{ t("i18n.components.card_details.edit_schedule_aria_label") }}
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -83,7 +96,10 @@ const props = defineProps<{
 
 const { t } = useI18n();
 
-const { openModal: openModalTextEvent } = useModalHandlers("ModalTextEvent");
+const { openModal: openModalLocationEvent } =
+  useModalHandlers("ModalLocationEvent");
+const { openModal: openModalScheduleEvent } =
+  useModalHandlers("ModalScheduleEvent");
 
 const eventForLinkURL = computed(() => props.event);
 const { linkUrl: eventLinkUrl } = useLinkURL({

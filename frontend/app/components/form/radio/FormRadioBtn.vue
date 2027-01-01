@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <div
-    class="relative flex h-9 w-full items-center border border-interactive px-2 py-7 font-bold first:rounded-l-md last:rounded-r-md"
+    class="relative flex h-14 w-full items-center border border-interactive px-2 font-bold first:rounded-l-md last:rounded-r-md"
     :class="{
       'style-menu-option-cta': optionIsChecked(value) && !customColor,
       [customColorClass]: optionIsChecked(value) && customColor,
@@ -13,7 +13,8 @@
       v-bind="$attrs"
       @change="emit('update:modelValue', value)"
       :checked="optionIsChecked(value)"
-      class="hidden"
+      class="absolute inset-0 size-full cursor-pointer appearance-none focus-brand"
+      :name="name"
       type="radio"
       :value="value"
     />
@@ -32,6 +33,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export interface Props {
   label?: string;
+  name?: string;
   value?: unknown;
   modelValue?: unknown;
   error?: string;
@@ -51,6 +53,7 @@ const optionIsChecked = (optionValue: unknown): boolean => {
 
 const props = withDefaults(defineProps<Props>(), {
   label: "",
+  name: undefined,
   error: "",
   customColor: "",
   compareBy: "id",

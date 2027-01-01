@@ -101,6 +101,10 @@ async function fillAndSearch(
   page: Page,
   { city, street }: { city: string; street: string }
 ) {
+  await modal.citySearchField.fill(city);
+  await modal.streetSearchField.fill(street);
+
+  // Selecting a country moves focus back to its input a frame later, so do it last.
   const countryButton = modal.locationSearchForm.getByRole("button", {
     name: new RegExp(getEnglishText("i18n._global.country"), "i"),
   });
@@ -109,9 +113,6 @@ async function fillAndSearch(
   await expect(firstCountry).toBeVisible({ timeout: 10000 });
   await firstCountry.click();
   await expect(page.getByRole("option").first()).toBeHidden({ timeout: 5000 });
-
-  await modal.citySearchField.fill(city);
-  await modal.streetSearchField.fill(street);
 
   const responsePromise = page.waitForResponse(/nominatim\.openstreetmap\.org/);
   await modal.locationSearchButton.click();
@@ -220,13 +221,11 @@ test.describe(
         street: "Unter den Linden 1",
       });
 
-      // FormRadioBtn renders a hidden <input type="radio"> and a <label> with
-      // the result text. The labels are technically zero-height due to the
-      // component's h-9/py-7 CSS conflict, so use toContainText on the
-      // parent container rather than toBeVisible on the individual label.
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
+      await expect(
+        modal.locationResultsGroup.getByRole("radio", {
+          name: "Berlin, Germany",
+        })
+      ).toBeVisible();
 
       await page.unrouteAll();
     });
@@ -278,16 +277,9 @@ test.describe(
         street: "Unter den Linden 1",
       });
 
-      await expect(modal.locationResultsGroup).toContainText("Berlin", {
-        timeout: 10000,
-      });
-      // The radio <input> has class="hidden" and the label may be outside
-      // the modal's overflow:hidden area. Dispatching "change" directly on
-      // the input fires the Vue @change handler without viewport constraints.
       await modal.locationResultsGroup
-        .locator("input[type=radio]")
-        .first()
-        .dispatchEvent("change");
+        .getByRole("radio", { name: "Berlin, Germany" })
+        .check();
 
       // Use locationNextButton to avoid strict mode violation (two submit
       // buttons on this step: search form + location picker form).

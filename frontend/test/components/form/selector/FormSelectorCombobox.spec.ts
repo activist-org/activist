@@ -46,6 +46,14 @@ describe("FormSelectorCombobox", () => {
     expect(chip).toBeNull();
   });
 
+  it("names the textbox itself, as the wrapper shares its id", async () => {
+    await renderCombobox();
+
+    expect(screen.getByRole("textbox").getAttribute("aria-label")).toBe(
+      "Topics"
+    );
+  });
+
   it("maps selectedOptions values to chips using the options prop", async () => {
     await renderCombobox({
       selectedOptions: ["one", "two"],

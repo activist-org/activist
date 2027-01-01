@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, screen, waitFor } from "@testing-library/vue";
+import { useForm } from "vee-validate";
 import { describe, expect, it } from "vitest";
+import { defineComponent, h, ref } from "vue";
 
+import FormItem from "../../../app/components/form/FormItem.vue";
 import FormTemplate from "../../../app/components/form/FormTemplate.vue";
 import { getEnglishText } from "../../../shared/utils/i18n";
 import render from "../../render";
@@ -35,6 +38,40 @@ describe("FormItem component", () => {
 
     const nameInput = screen.getByLabelText("Name");
     expect(nameInput.id).toBe("form-item-name");
+  });
+
+  // MARK: Name Change
+
+  it("follows its field when the name changes, as when a list row is removed", async () => {
+    const name = ref("items.0");
+    const Host = defineComponent({
+      setup() {
+        useForm({ initialValues: { items: ["first", "second"] } });
+        return () =>
+          h(
+            FormItem,
+            { name: name.value },
+            {
+              default: ({
+                id,
+                value,
+              }: {
+                id: string;
+                value: { value: string };
+              }) => h("output", { id }, value.value),
+            }
+          );
+      },
+    });
+    await render(Host);
+    expect(screen.getByRole("status").textContent).toBe("first");
+
+    name.value = "items.1";
+
+    await waitFor(() =>
+      expect(screen.getByRole("status").textContent).toBe("second")
+    );
+    expect(screen.getByRole("status").id).toBe("form-item-items.1");
   });
 
   // MARK: Error Message Display

@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
+import { mount } from "@vue/test-utils";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import ModalLocationEvent from "../../../app/components/modal/location/ModalLocationEvent.vue";
+import { createMockEvent } from "../../mocks/factories";
+
+const { eventData, updateSpy, closeSpy } = vi.hoisted(() => ({
+  eventData: { value: undefined as CommunityEvent | undefined },
+  updateSpy: vi.fn(),
+  closeSpy: vi.fn(),
+}));
+
+mockNuxtImport("useGetEvent", async () => {
+  const { ref } = await import("vue");
+  return () => ({ data: ref(eventData.value) });
+});
+mockNuxtImport("useEventMutations", async () => {
+  const { ref } = await import("vue");
+  return (options: OptionMutation) => ({
+    update: (vars: unknown) => {
+      updateSpy(vars);
+      options.update?.onSuccess?.();
+    },
+    loadingUpdateEvent: ref(false),
+  });
+});
+mockNuxtImport("useModalHandlers", () => () => ({
+  handleCloseModal: closeSpy,
+}));
+
+const createForm = () =>
+  mount(ModalLocationEvent, {
+    props: { entityId: "event-1" },
+    global: {
+      stubs: {
+        ModalBase: { template: "<div><slot /></div>" },
+        FormEventLocation: {
+          name: "FormEventLocation",
+          props: ["event", "handleSubmit", "isLoading"],
+          template: "<form />",
+        },
+      },
+    },
+  }).findComponent({ name: "FormEventLocation" });
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  eventData.value = createMockEvent({ id: "event-1" });
+});
+
+describe("ModalLocationEvent", () => {
+  it("waits for the event before showing the form", () => {
+    eventData.value = undefined;
+
+    expect(createForm().exists()).toBe(false);
+  });
+
+  it("saves the event and closes", () => {
+    const values = { location_type: "physical" };
+
+    createForm().props("handleSubmit")(values);
+
+    expect(updateSpy).toHaveBeenCalledExactlyOnceWith({
+      eventId: "event-1",
+      data: values,
+    });
+    expect(closeSpy).toHaveBeenCalledOnce();
+  });
+});

@@ -6,7 +6,7 @@
         {{ t("i18n.components._global.participate") }}
       </h3>
       <IconEdit
-        v-if="isUserSignedIn"
+        v-if="isUserSignedIn && event"
         @click="
           () =>
             openModalTextEvent({

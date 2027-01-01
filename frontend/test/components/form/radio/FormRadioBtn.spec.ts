@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { render, screen } from "@testing-library/vue";
 import { mount } from "@vue/test-utils";
 import { describe, it, expect } from "vitest";
 
@@ -16,6 +17,13 @@ describe("FormRadioBtn", () => {
     });
 
     expect(wrapper.text()).toBe("My Option");
+  });
+
+  it("exposes a radio named by its label", () => {
+    render(FormRadioBtn, { props: { label: "My Option", value: "option1" } });
+
+    const radio = screen.getByRole("radio", { name: "My Option" });
+    expect(radio.classList.contains("hidden")).toBe(false);
   });
 
   it("is unchecked by default when modelValue does not match", () => {

@@ -97,10 +97,19 @@ describe("CardGetInvolvedEvent", () => {
 
   it("shows the edit icon when the user is signed in", async () => {
     mockisUserSignedIn.value = true;
+    eventData.value = createMockEvent();
 
     await render(CardGetInvolvedEvent, { global: { stubs } });
 
     expect(screen.getByTestId("icon-edit")).toBeTruthy();
+  });
+
+  it("hides the edit icon until the event has loaded", async () => {
+    mockisUserSignedIn.value = true;
+
+    await render(CardGetInvolvedEvent, { global: { stubs } });
+
+    expect(screen.queryByTestId("icon-edit")).toBeNull();
   });
 
   it("hides the edit icon when the user is not signed in", async () => {

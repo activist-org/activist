@@ -12,12 +12,15 @@
       :custom-color="option.customColor || customColor"
       :label="option.label"
       :model-value="modelValue"
+      :name="groupName"
       :value="option.value"
     />
   </div>
 </template>
 
 <script setup lang="ts">
+import { v4 as uuidv4 } from "uuid";
+
 export interface Props {
   label?: string;
   options: RadioOption[];
@@ -30,6 +33,8 @@ export interface Props {
 withDefaults(defineProps<Props>(), {
   vertical: false,
 });
+
+const groupName = uuidv4();
 
 const emit = defineEmits(["update:modelValue"]);
 const updateValue = (value: unknown) => {

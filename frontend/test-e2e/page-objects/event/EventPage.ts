@@ -3,7 +3,9 @@ import type { Page } from "@playwright/test";
 
 import { getEnglishText } from "#shared/utils/i18n";
 import { newEditModal } from "~/test-e2e/component-objects/EditModal";
+import { newEventLocationModal } from "~/test-e2e/component-objects/EventLocationModal";
 import { newEventMenu } from "~/test-e2e/component-objects/EventMenu";
+import { newEventScheduleModal } from "~/test-e2e/component-objects/EventScheduleModal";
 import { newQRCodeModal } from "~/test-e2e/component-objects/QRCodeModal";
 import { newShareModal } from "~/test-e2e/component-objects/ShareModal";
 import { newSidebarLeft } from "~/test-e2e/component-objects/SidebarLeft";
@@ -39,6 +41,8 @@ export const newEventPage = (page: Page) => ({
   shareModal: newShareModal(page),
   qrCodeModal: newQRCodeModal(page),
   editModal: newEditModal(page),
+  locationModal: newEventLocationModal(page),
+  scheduleModal: newEventScheduleModal(page),
   socialLinksModal: newSocialLinksModal(page),
 
   // MARK: Lazy-loaded Subpages

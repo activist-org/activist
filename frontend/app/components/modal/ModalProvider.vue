@@ -30,6 +30,12 @@ const modalRegistry: Record<string, Component> = {
   ModalCommandPalette: defineAsyncComponent(
     () => import("./ModalCommandPalette.vue")
   ),
+  ModalLocationEvent: defineAsyncComponent(
+    () => import("./location/ModalLocationEvent.vue")
+  ),
+  ModalScheduleEvent: defineAsyncComponent(
+    () => import("./schedule/ModalScheduleEvent.vue")
+  ),
   ModalFaqEntryEvent: defineAsyncComponent(
     () => import("./faq-entry/ModalFaqEntryEvent.vue")
   ),

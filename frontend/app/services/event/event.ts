@@ -12,6 +12,7 @@ export function mapEvent(res: EventResponse): EventResponse {
     createdBy: res.createdBy,
     iconUrl: res.iconUrl,
     type: res.type,
+    locationType: res.locationType,
     onlineLocationLink: res.onlineLocationLink,
     physicalLocation: res.physicalLocation,
     socialLinks: res.socialLinks ?? [],
@@ -104,6 +105,26 @@ export async function createEvent(
   try {
     const res = await post<EventResponse, typeof data>(
       `${eventBaseUrl}/events`,
+      data,
+      {
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+    return mapEvent(res);
+  } catch (e) {
+    throw errorHandler(e);
+  }
+}
+
+// MARK: Update
+
+export async function updateEvent(
+  eventId: string,
+  data: UpdateEventDetailsInput
+): Promise<EventResponse> {
+  try {
+    const res = await put<EventResponse, typeof data>(
+      `${eventBaseUrl}/events/${eventId}`,
       data,
       {
         headers: { "Content-Type": "application/json" },
