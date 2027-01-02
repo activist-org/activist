@@ -1,11 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { Map, Marker, LayerSpecification } from "maplibre-gl";
+import type {
+  Map,
+  MapMouseEvent,
+  Marker,
+  LayerSpecification,
+} from "maplibre-gl";
 
 import MapLibreGlDirections from "@maplibre/maplibre-gl-directions";
+import { Popup } from "maplibre-gl";
 import { ref } from "vue";
 
+import { formatRouteDuration, getRouteDuration } from "./routeDuration";
+
 export const useRouting = () => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
 
   const bikeDirectionsIcon = `/icons/map/bike_directions.png`;
   const walkDirectionsIcon = `/icons/map/walk_directions.png`;
@@ -13,6 +21,9 @@ export const useRouting = () => {
   const mapRef = ref<Map | null>(null);
   const markerRef = ref<Marker | null>(null);
   const mapLayersRef = ref<LayerSpecification[]>([]);
+  let routeDurationPopup: Popup | undefined;
+  let routeSelectionHandler: ((event: MapMouseEvent) => void) | undefined;
+  let routeDurationGeneration = 0;
 
   interface RouteProfileOption {
     FOOT: string;
@@ -145,6 +156,7 @@ export const useRouting = () => {
           const updateSelectedProfile = () => {
             toggleLayerHandler(map);
 
+            const waypoints = directionsRef.value?.waypoints ?? [];
             if (directionsRef.value) {
               directionsRef.value.destroy();
             }
@@ -160,6 +172,9 @@ export const useRouting = () => {
             );
 
             newDirections.interactive = true;
+            if (waypoints.length > 0) {
+              newDirections.setWaypoints(waypoints);
+            }
 
             const marker = markerRef.value as unknown as Marker;
             if (!marker) {
@@ -263,6 +278,7 @@ export const useRouting = () => {
     layers: LayerSpecification[],
     selectedRoute: RouteProfile
   ) => {
+    const generation = ++routeDurationGeneration;
     layers.push({
       id: "maplibre-gl-directions-route-line-direction-arrow",
       type: "symbol",
@@ -288,6 +304,105 @@ export const useRouting = () => {
       requestOptions: { alternatives: "true" },
       layers,
     });
+
+    routeDurationPopup?.remove();
+    routeDurationPopup = undefined;
+    if (routeSelectionHandler) {
+      map.off("click", routeSelectionHandler);
+    }
+
+    let routes: readonly unknown[] = [];
+    let selectedRouteIndex = 0;
+    const clearRouteDuration = () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      routeDurationPopup?.remove();
+      routeDurationPopup = undefined;
+    };
+    const updateRouteDuration = () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      const duration = getRouteDuration(routes, selectedRouteIndex);
+      const formattedDuration = formatRouteDuration(duration, locale.value);
+      const destination = directions.waypoints.at(-1);
+      if (formattedDuration === undefined || !destination) {
+        clearRouteDuration();
+        return;
+      }
+
+      const content = document.createElement("div");
+      content.className =
+        "rounded bg-layer-1 px-2 py-1 text-sm font-semibold text-base-text shadow-md";
+      content.setAttribute("role", "status");
+      content.textContent = formattedDuration;
+      routeDurationPopup = new Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 16,
+      })
+        .setDOMContent(content)
+        .setLngLat(destination)
+        .addTo(map);
+    };
+    directions.on("fetchroutesstart", () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      routes = [];
+      clearRouteDuration();
+    });
+    directions.on("fetchroutesend", (event) => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      routes = event.data.directions?.routes ?? [];
+      selectedRouteIndex = 0;
+      updateRouteDuration();
+    });
+    directions.on("addwaypoint", () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      if (directions.waypoints.length < 2) {
+        clearRouteDuration();
+      }
+    });
+    directions.on("removewaypoint", () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      if (directions.waypoints.length < 2) {
+        clearRouteDuration();
+      }
+    });
+    directions.on("setwaypoints", () => {
+      if (generation !== routeDurationGeneration) {
+        return;
+      }
+      if (directions.waypoints.length < 2) {
+        clearRouteDuration();
+      }
+    });
+
+    routeSelectionHandler = (event) => {
+      const routeFeature = map
+        .queryRenderedFeatures(event.point, {
+          layers: [
+            "maplibre-gl-directions-alt-routeline",
+            "maplibre-gl-directions-routeline",
+          ],
+        })
+        .find((feature) => feature.properties?.routeIndex !== undefined);
+      const routeIndex = Number(routeFeature?.properties?.routeIndex);
+      if (Number.isInteger(routeIndex) && routeIndex >= 0) {
+        selectedRouteIndex = routeIndex;
+        updateRouteDuration();
+      }
+    };
+    map.on("click", routeSelectionHandler);
+
     setMapLayers(layers);
     setDirections(directions);
     return directions;
