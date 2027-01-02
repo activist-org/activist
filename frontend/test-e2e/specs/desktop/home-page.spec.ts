@@ -76,9 +76,18 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
       {
         submenu: infoMenu,
         options: [
-          { link: infoMenu.helpOption, path: "/help" },
-          { link: infoMenu.documentationOption, path: "/docs" },
-          { link: infoMenu.legalOption, path: "/legal" },
+          {
+            link: infoMenu.helpOption,
+            url: "https://docs.activist.org/activist/product/mvp/faq",
+          },
+          {
+            link: infoMenu.documentationOption,
+            url: "https://docs.activist.org/activist",
+          },
+          {
+            link: infoMenu.legalOption,
+            url: "https://docs.activist.org/activist/organization/legal",
+          },
         ],
       },
       {
@@ -91,12 +100,20 @@ test.describe("Home Page", { tag: ["@desktop", "@unauth"] }, () => {
     ];
 
     for (const { submenu, options } of submenus) {
-      for (const { link, path } of options) {
+      for (const option of options) {
+        const { link } = option;
         await submenu.toggleOpenButton.click();
-        await link.click();
 
-        await page.waitForURL(`**${path}`);
-        expect(page.url()).toContain(path);
+        if ("url" in option) {
+          await expect(link).toHaveAttribute("href", option.url);
+          await expect(link).toHaveAttribute("target", "_blank");
+          await page.goto("/events");
+          continue;
+        }
+
+        await link.click();
+        await page.waitForURL(`**${option.path}`);
+        expect(page.url()).toContain(option.path);
 
         await page.goto("/events");
       }

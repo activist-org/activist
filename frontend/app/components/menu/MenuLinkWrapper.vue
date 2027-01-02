@@ -8,7 +8,9 @@
       'style-menu-option': !selected && isAddStyles,
       'p-2': isAddStyles,
     }"
-    :to="localePath(`${to}`)"
+    :to="isExternal ? to : localePath(`${to}`)"
+    :target="isExternal ? '_blank' : undefined"
+    :rel="isExternal ? 'noopener noreferrer' : undefined"
   >
     <slot />
   </NuxtLink>
@@ -27,15 +29,16 @@
 </template>
 
 <script setup lang="ts">
-const localePath = useLocalePath();
-
 export interface Props {
   to?: string;
   selected: boolean;
   isAddStyles?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   isAddStyles: true,
 });
+
+const localePath = useLocalePath();
+const isExternal = computed(() => /^https?:\/\//.test(props.to ?? ""));
 </script>

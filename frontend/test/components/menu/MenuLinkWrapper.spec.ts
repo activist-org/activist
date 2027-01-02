@@ -29,10 +29,20 @@ describe("MenuLinkWrapper", () => {
     const link = screen.getByRole("link", { name: /settings/i });
 
     expect(link).toBeTruthy();
+    expect(link.getAttribute("target")).toBeNull();
 
     const classTokens = (link as HTMLElement).className.split(/\s+/);
     expect(classTokens).toContain("group");
     expect(classTokens).toContain("p-2"); // default isAddStyles = true
+  });
+
+  it("opens external links in a new tab", async () => {
+    await renderLink({ to: "https://docs.activist.org/activist" });
+    const link = screen.getByRole("link", { name: /settings/i });
+
+    expect(link.getAttribute("href")).toBe("https://docs.activist.org/activist");
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
   it("applies CTA styles when selected = true", async () => {
