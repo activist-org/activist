@@ -273,7 +273,28 @@ export const useClusterMap = () => {
     pointerTooltipCreate: (value: unknown) => PopupContent
   ) => {
     const selectedRoute = setSelectedRoute();
-    map.on("load", () => {
+    let disposed = false;
+    let onZoom: (() => void) | undefined;
+    let onMoveEnd: (() => void) | undefined;
+    let onClick: (() => void) | undefined;
+    const cleanup = () => {
+      disposed = true;
+      map.off("remove", cleanup);
+      map.off("load", onLoad);
+      if (onZoom) {
+        map.off("zoom", onZoom);
+      }
+      if (onMoveEnd) {
+        map.off("moveend", onMoveEnd);
+      }
+      if (onClick) {
+        map.off("click", onClick);
+      }
+    };
+    const onLoad = () => {
+      if (disposed) {
+        return;
+      }
       // Cleanup existing sources/layers.
       if (map.getSource("pointers")) {
         map.removeSource("pointers");
@@ -283,9 +304,10 @@ export const useClusterMap = () => {
           map.removeLayer(layerId);
         }
       });
-      map.on("click", () => {
+      onClick = () => {
         resetDirectionsControl();
-      });
+      };
+      map.on("click", onClick);
 
       // MARK: Process Events
       const features: Feature<Point, GeoJsonProperties>[] = pointers.map(
@@ -411,17 +433,25 @@ export const useClusterMap = () => {
       // Optional: Add custom HTML markers for clusters.
       const markers: { [key: string]: Marker } = {};
       let markersOnScreen: { [key: string]: Marker } = {};
+      let wasDeclustered: boolean | undefined;
 
-      map.on("zoomend", () => {
-        const currentZoom = map.getZoom();
-
-        if (currentZoom < DECLUSTER_ZOOM) {
-          map.setLayoutProperty("clusters", "visibility", "visible");
-          map.setLayoutProperty("unclustered-points", "visibility", "none");
-        } else {
-          map.setLayoutProperty("clusters", "visibility", "none");
-          map.setLayoutProperty("unclustered-points", "visibility", "visible");
+      onZoom = () => {
+        const isDeclustered = map.getZoom() >= DECLUSTER_ZOOM;
+        if (isDeclustered === wasDeclustered) {
+          return;
         }
+        wasDeclustered = isDeclustered;
+
+        map.setLayoutProperty(
+          "clusters",
+          "visibility",
+          isDeclustered ? "none" : "visible"
+        );
+        map.setLayoutProperty(
+          "unclustered-points",
+          "visibility",
+          isDeclustered ? "visible" : "none"
+        );
 
         // Force re-render of markers.
         const { markersOnScreen: newMarkersOnScreen } = updateMarkers(
@@ -434,9 +464,10 @@ export const useClusterMap = () => {
           pointerTooltipCreate
         );
         markersOnScreen = newMarkersOnScreen;
-      });
+      };
+      map.on("zoom", onZoom);
 
-      map.on("moveend", () => {
+      onMoveEnd = () => {
         const { markersOnScreen: newMarkersOnScreen } = updateMarkers(
           map,
           markers,
@@ -447,8 +478,12 @@ export const useClusterMap = () => {
           pointerTooltipCreate
         );
         markersOnScreen = newMarkersOnScreen;
-      });
+      };
+      map.on("moveend", onMoveEnd);
       map.once("idle", () => {
+        if (disposed) {
+          return;
+        }
         const { markersOnScreen: newMarkersOnScreen } = updateMarkers(
           map,
           markers,
@@ -460,7 +495,9 @@ export const useClusterMap = () => {
         );
         markersOnScreen = newMarkersOnScreen;
       });
-    });
+    };
+    map.on("remove", cleanup);
+    map.once("load", onLoad);
   };
 
   return {
