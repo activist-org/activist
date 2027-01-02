@@ -8,10 +8,7 @@
       :imgUrl="bootstrapEnvelopeUrl"
       imgAltText="i18n.pages.contact.contact_img_alt_text"
     >
-      <div
-        v-if="!emailSent"
-        class="items-center space-y-4 text-left md:items-start"
-      >
+      <div class="items-center space-y-4 text-left md:items-start">
         <h1 class="pb-2 font-bold">
           {{ t("i18n.pages.contact.header") }}
         </h1>
@@ -216,55 +213,23 @@
             >
               {{ t("i18n.pages.contact.send") }}
             </button>
+            <p v-if="emailComposerOpened" role="status">
+              {{ t("i18n.pages.contact.email_composer_opened") }}
+            </p>
           </form>
         </div>
-      </div>
-      <div
-        v-else
-        class="flex flex-col items-center justify-center space-y-4 pb-8 text-center md:items-start md:space-y-6 md:text-start"
-      >
-        <h1 class="pb-2 font-bold">
-          {{ t("i18n.pages.contact.thanks_1") }}
-        </h1>
-        <div class="flex flex-row space-x-3 py-2 text-start">
-          <Icon
-            class="mt-[2px] text-link-text"
-            :name="IconMap.CIRCLE_INFO"
-            size="1.25em"
-          />
-          <p>
-            {{ t("i18n.pages.contact.subheader_1") }}
-            <a
-              class="link-text items-center focus-brand"
-              href="https://matrix.to/#/#activist_community:matrix.org"
-              target="_blank"
-            >
-              {{ t("i18n._global.public_matrix_chat_rooms") }}
-              <Icon
-                :name="IconMap.EXTERNAL_LINK"
-                size="1em"
-                style="vertical-align: baseline"
-              />
-            </a>
-            !
-          </p>
-        </div>
-        <p>
-          {{ t("i18n.pages.contact.thanks_2") }}
-        </p>
-        <BtnRouteInternal
-          ariaLabel="i18n._global.return_home_aria_label"
-          :cta="false"
-          fontSize="lg"
-          label="i18n._global.return_home"
-          linkTo="/"
-        />
       </div>
     </PageDocs>
   </div>
 </template>
 
 <script setup lang="ts">
+import { createContactMailto } from "../utils/contactEmail";
+
+definePageMeta({
+  alias: ["/help/contact"],
+});
+
 const { t } = useI18n();
 
 const bootstrapEnvelopeUrl = BOOTSTRAP_ENVELOPE_URL;
@@ -278,8 +243,7 @@ const emailValidated = ref(true);
 const subjectValidated = ref(true);
 const messageValidated = ref(true);
 const buttonDisabled = ref(true);
-// const mail = useMail();
-const emailSent = ref(false);
+const emailComposerOpened = ref(false);
 
 const validateEmail = () => {
   if (!email.value.match(/.*@\w+\.\w+/)) {
@@ -348,12 +312,13 @@ const sendEmail = async () => {
     subject.value.trim().length > 0 &&
     message.value.trim().length > 0
   ) {
-    // await mail.send({
-    //   from: "contact@activist.org",
-    //   subject: `activist contact form: ${subject.value}`,
-    //   text: message.value,
-    // });
-    // emailSent.value = true;
+    window.location.href = createContactMailto({
+      name: name.value.trim(),
+      email: email.value.trim(),
+      subject: subject.value.trim(),
+      message: message.value.trim(),
+    });
+    emailComposerOpened.value = true;
   }
 };
 </script>

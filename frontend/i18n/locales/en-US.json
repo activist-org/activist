@@ -531,6 +531,7 @@
   "i18n.pages.auth.sign_up.terms_of_service_pt_2": "activist terms and conditions",
   "i18n.pages.contact.contact_img_alt_text": "An envelope that's closed indicating a message to be sent.",
   "i18n.pages.contact.email_label": "Email",
+  "i18n.pages.contact.email_composer_opened": "Thanks for reaching out! Your email app should open with your message ready to send. If it doesn't, email team@activist.org directly.",
   "i18n.pages.contact.email_placeholder": "example{'@'}mail.com",
   "i18n.pages.contact.error_empty": "cannot be empty.",
   "i18n.pages.contact.header": "We'd love to hear from you!",
