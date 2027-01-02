@@ -97,6 +97,26 @@ describe("utils/i18n", () => {
     }
   });
 
+  it("Russian includes translations for home and support actions", () => {
+    expect(getLocaleText(LOCALE_CODE.RUSSIAN)).toMatchObject({
+      "i18n.components.menu.search_result.options._global.unsupport":
+        "Отозвать поддержку",
+      "i18n.components.menu_search_result_options_event.remove_support_aria_label":
+        "Отменить поддержку этого мероприятия",
+      "i18n.components.menu_search_result_options_organization.remove_support_aria_label":
+        "Отменить поддержку этой организации",
+      "i18n.pages._global.about.sign_in_to_support":
+        "Войдите, чтобы поддерживать организации и мероприятия",
+      "i18n.pages.home.index.load_more": "Загрузить ещё",
+      "i18n.pages.home.index.load_more_events_aria_label":
+        "Загрузить ещё мероприятия",
+      "i18n.pages.home.index.load_more_organizations_aria_label":
+        "Загрузить ещё организации",
+      "i18n.pages.home.index.supported_events_and_organizations":
+        "Организации и мероприятия, которые вы поддерживаете",
+    });
+  });
+
   // MARK: Edge Cases
 
   it("getLocaleText returns undefined for invalid locale code", () => {
