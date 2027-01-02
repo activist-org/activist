@@ -3,7 +3,7 @@
 # [File Scan Service](https://github.com/activist-org/activist/tree/main/services/filescan/)
 
 > [!IMPORTANT]
-> See [MALWARE_DETECTED_RUNBOOK.md](./MALWARE_DETECTED_RUNBOOK) for incident processes.
+> See [MALWARE_DETECTED_RUNBOOK.md](./MALWARE_DETECTED_RUNBOOK.md) for incident processes.
 
 [FastAPI-based](https://github.com/fastapi/fastapi) service that accepts file uploads over HTTP and scans them with ClamAV. Other scan types can be easily added.
 
@@ -68,7 +68,7 @@ When malware is detected and quarantined, this service also emits a structured s
 - Access to this endpoint is controlled via a shared secret header (`X-Internal-Token`) and is intended only for trusted internal services, not public clients.
 - The backend then translates accepted events into operator alerts (e.g. console emails in development, real notification channels in staging/production, depending on configuration).
 
-The JSON envelope for these events is described by `SecurityEventEnvelopeSerializer` in the backend (see `backend/core/serializers.py`), but the ingest view in `backend/core/internal_events.py` also performs additional runtime validation before dispatching alerts. For a concrete example payload, and details of the email alert behaviour, see **[INTEGRATION_NOTES.md](./INTEGRATION_NOTES.md)**.
+The JSON envelope for these events is described by `SecurityEventEnvelopeSerializer` in the backend (see `backend/core/serializers.py`), but the ingest view in `backend/core/internal_events.py` also performs additional runtime validation before dispatching alerts. For a concrete example payload, and details of the email alert behaviour, see **[backend security event ingestion](#backend-security-event-ingestion)**.
 
 <sub><a href="#top">Back to top.</a></sub>
 
