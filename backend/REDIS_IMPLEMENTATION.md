@@ -2,7 +2,7 @@
 
 This file is meant to document the potential one day addition of [Redis](https://redis.io/) to the activist backend. At time of creation, the team decided that adding in Redis is an extra service that we don't have capacity to maintain. The plan is to add it at some point, but only after simpler performance improvements have been implemented and exhausted.
 
-An initial change that's needed is that [django-redis](https://github.com/jazzband/django-redis) should be added to the backend dependencies by adding it to [backend/requirements.in](./requirements.in) and [backend/requirements-dev.in](./requirements-dev.in). The commands within those files are then ran to add it to the respective `.txt` files.
+An initial change that's needed is to add [django-redis](https://github.com/jazzband/django-redis) to the backend dependencies in [`backend/pyproject.toml`](pyproject.toml). The backend now uses `uv` rather than the old `requirements.in`/`requirements-dev.in` files: from `backend/`, run `uv add django-redis` to update both the project dependencies and `uv.lock`.
 
 ## File Changes
 
