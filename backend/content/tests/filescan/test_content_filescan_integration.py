@@ -172,20 +172,21 @@ def test_content_filescan_integration_large_clean_image_still_passes_filescan(
     img = TestImage.new("RGB", (1500, 1500), color="blue")
     buf = io.BytesIO()
     img.save(buf, format="JPEG")
-    buf.seek(0)
-    file = SimpleUploadedFile(
-        "large_clean.jpg",
-        buf.getvalue(),
-        content_type="image/jpeg",
-    )
+    image_bytes = buf.getvalue()
 
     # Sanity check that we're under the configured limit so this is not rejected by size.
-    assert file.size < settings.IMAGE_UPLOAD_MAX_FILE_SIZE
+    assert len(image_bytes) < settings.IMAGE_UPLOAD_MAX_FILE_SIZE
 
-    data = _base_payload(str(org.id), file)
     max_attempts = 5
     response = None
     for attempt in range(max_attempts):
+        # A fresh upload object resets the stream for each retry.
+        file = SimpleUploadedFile(
+            "large_clean.jpg",
+            image_bytes,
+            content_type="image/jpeg",
+        )
+        data = _base_payload(str(org.id), file)
         response = client.post("/v1/content/images", data, format="multipart")
         if response.status_code == status.HTTP_201_CREATED:
             break
