@@ -97,6 +97,26 @@ describe("utils/i18n", () => {
     }
   });
 
+  it("Ukrainian includes translations for home and support actions", () => {
+    expect(getLocaleText(LOCALE_CODE.UKRAINIAN)).toMatchObject({
+      "i18n.components.menu.search_result.options._global.unsupport":
+        "Скасувати підтримку",
+      "i18n.components.menu_search_result_options_event.remove_support_aria_label":
+        "Скасувати вашу підтримку цієї події",
+      "i18n.components.menu_search_result_options_organization.remove_support_aria_label":
+        "Скасувати вашу підтримку цієї організації",
+      "i18n.pages._global.about.sign_in_to_support":
+        "Увійдіть, щоб підтримувати організації та події",
+      "i18n.pages.home.index.load_more": "Завантажити більше",
+      "i18n.pages.home.index.load_more_events_aria_label":
+        "Завантажити більше подій",
+      "i18n.pages.home.index.load_more_organizations_aria_label":
+        "Завантажити більше організацій",
+      "i18n.pages.home.index.supported_events_and_organizations":
+        "Підтримувані події та організації",
+    });
+  });
+
   // MARK: Edge Cases
 
   it("getLocaleText returns undefined for invalid locale code", () => {
