@@ -149,6 +149,29 @@ def test_scan_csam_detected(monkeypatch) -> None:
     assert body.get("source") == "csam"
 
 
+def test_scan_prefers_clamav_when_both_scanners_detect_malware(
+    monkeypatch, tmp_path
+) -> None:
+    monkeypatch.setattr("main.QUARANTINE_DIR", str(tmp_path))
+    monkeypatch.setattr("main.notify_malware_quarantined", lambda **_: None)
+    _mock_scan_with_clamav(
+        monkeypatch, (True, "ClamAV detected malware.", "ClamAV-signature")
+    )
+    _mock_scan_with_csam(
+        monkeypatch, (True, "CSAM detected.", "CSAM-signature")
+    )
+
+    with (TEST_FILES_DIR / "clean.txt").open("rb") as f:
+        response = client.post("/scan", files={"file": ("clean.txt", f, "text/plain")})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["malware_detected"] is True
+    assert body["detail"] == "ClamAV detected malware."
+    assert body["signature"] == "ClamAV-signature"
+    assert body["source"] == "clamav"
+
+
 def test_scan_large_clean_file_treated_as_clean(monkeypatch) -> None:
     _mock_scan_with_clamav(monkeypatch, CLEAN_RESULT)
     _mock_scan_with_csam(monkeypatch, CLEAN_RESULT_CSAM)
