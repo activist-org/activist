@@ -64,7 +64,8 @@ class Command(BaseCommand):
                 self.stdout.write(
                     f"Database unavailable on attempt {retry + 1}/{max_retries}: {error}"
                 )
-                time.sleep(poll_seconds)
+                if retry + 1 < max_retries:
+                    time.sleep(poll_seconds)
 
             else:
                 break

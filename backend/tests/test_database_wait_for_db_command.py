@@ -51,10 +51,11 @@ class TestWaitForDBManagementCommand:
         # Assert sleep was called twice (between retries).
         assert mock_sleep.call_count == 2
 
+    @patch("time.sleep")
     @patch("sys.exit")
     @patch("django.db.backends.base.base.BaseDatabaseWrapper.ensure_connection")
     def test_database_wait_for_db_command_timeout(
-        self, mock_ensure_connection, mock_exit
+        self, mock_ensure_connection, mock_exit, mock_sleep
     ):
         """
         Test that command exits with error when db is not available after max retries.
@@ -67,5 +68,7 @@ class TestWaitForDBManagementCommand:
         call_command("wait_for_db", poll_seconds=0.1, max_retries=2)
 
         assert mock_ensure_connection.call_count == 2
+        # Do not delay shutdown after the final failed attempt.
+        mock_sleep.assert_called_once_with(0.1)
         # Assert sys.exit(1) was called.
         mock_exit.assert_called_once_with(1)
