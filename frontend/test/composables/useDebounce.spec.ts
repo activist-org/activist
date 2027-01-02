@@ -163,7 +163,7 @@ describe("useDebounce", () => {
     });
   });
 
-  it.skip("handles errors thrown by the callback without breaking the debounce", () => {
+  it("handles errors thrown by the callback without breaking the debounce", () => {
     const error = new Error("callback failed");
     const callback = vi.fn();
 
@@ -176,7 +176,7 @@ describe("useDebounce", () => {
     const debounced = debounce(callback, 100);
 
     debounced("save");
-    vi.advanceTimersByTime(100);
+    expect(() => vi.advanceTimersByTime(100)).toThrow(error);
 
     debounced("retry");
     vi.advanceTimersByTime(100);
@@ -191,7 +191,7 @@ describe("useDebounce", () => {
     expect(callback.mock.results[1].type).toBe("return");
   });
 
-  it.skip("can be scheduled again after a callback error", () => {
+  it("can be scheduled again after a callback error", () => {
     const error = new Error("first failure");
     const callback = vi.fn();
 
@@ -205,7 +205,7 @@ describe("useDebounce", () => {
     const debounced = debounce(callback, 100);
 
     debounced("attempt-1");
-    vi.advanceTimersByTime(100);
+    expect(() => vi.advanceTimersByTime(100)).toThrow(error);
 
     debounced("attempt-2");
     vi.advanceTimersByTime(100);
