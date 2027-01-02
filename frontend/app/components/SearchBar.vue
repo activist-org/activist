@@ -13,11 +13,11 @@
             sidebar.collapsed == false || sidebar.collapsedSwitch == false
           "
         >
-          <label class="sr-only" for="input-search">
+          <label class="sr-only" :for="searchInputId">
             {{ t("i18n._global.search") }}
           </label>
           <input
-            id="input-search"
+            :id="searchInputId"
             ref="input"
             @blur="onFocusLost"
             @focus="onFocus"
@@ -81,11 +81,11 @@
       :name="expanded ? `${IconMap.X_LG}` : `${IconMap.SEARCH}`"
       size="1em"
     />
-    <label class="hidden md:block" for="input-search">
+    <label class="sr-only md:not-sr-only" :for="searchInputId">
       {{ t("i18n._global.search") }}
     </label>
     <input
-      id="input-search"
+      :id="searchInputId"
       @input="handleChange"
       class="bg-transparent focus:outline-none"
       :class="{ hidden: !expanded }"
@@ -99,6 +99,7 @@
 
 <script setup lang="ts">
 import { useActiveElement, useMagicKeys, whenever } from "@vueuse/core";
+import { useId } from "vue";
 
 export interface Props {
   location: SearchBarLocationType;
@@ -124,6 +125,7 @@ watch(
   { immediate: true }
 );
 
+const searchInputId = `search-input-${useId()}`;
 const input = ref();
 const hotkeyIndicators = ref();
 const isInputFocused = ref(false);
