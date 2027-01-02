@@ -10,6 +10,7 @@ import applyMiddleware from "./applyMiddleware";
 import head from "./head";
 import modules from "./modules";
 import { MAX_IMAGE_UPLOAD_REQUEST_SIZE_IN_BYTES } from "./shared/constants/uploadLimits";
+import { getScriptSrcDirective } from "./shared/security/contentSecurityPolicy";
 import locales from "./shared/utils/locales";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
@@ -164,14 +165,8 @@ export default defineNuxtConfig({
               "'sha256-egNyWPabcEfOY1nlLJYuKx6bWZ6K6yD2yvQRcn1UpY0='",
             ],
         "style-src-attr": ["'unsafe-inline'"],
-        "script-src": [
-          "'self'",
-          "https:",
-          "'unsafe-inline'",
-          "'strict-dynamic'",
-          "'nonce-{{nonce}}'", // Nuxt Security injects the nonce here
-          "'unsafe-eval'",
-        ],
+        // Nuxt Security injects the nonce in production; dev tooling needs eval and inline scripts.
+        "script-src": getScriptSrcDirective(isDev),
         /**
          * Header: "upgrade-insecure-requests" forces http requests to use https.
          *
