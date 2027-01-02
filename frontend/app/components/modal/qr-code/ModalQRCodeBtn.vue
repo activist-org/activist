@@ -29,11 +29,13 @@
     <MetaTagSocialMedia
       @click="handleOpenModal()"
       @keydown.enter="handleOpenModal()"
+      @keydown.space.prevent="handleOpenModal()"
       class="dark:hover:distinct-text text-primary-text focus-brand hover:text-distinct-text"
       :iconName="IconMap.QR_CODE"
       iconSize="1.5em"
-      tabindex="0"
       :text="t('i18n.components.modal_qr_code_btn.qr_code')"
+      role="button"
+      tabindex="0"
     />
     <p
       v-if="reasonForSuggesting"
