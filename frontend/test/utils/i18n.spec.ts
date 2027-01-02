@@ -41,6 +41,19 @@ describe("utils/i18n", () => {
     expect(Object.values(LOCALE_CODE).length).toEqual(locales.length);
   });
 
+  it("Spanish includes translations for support actions", () => {
+    const spanish = getLocaleText(LOCALE_CODE.SPANISH);
+    expect(
+      spanish["i18n.components.menu.search_result.options._global.unsupport"]
+    ).toBe("Dejar de apoyar");
+    expect(
+      spanish["i18n.components.menu_search_result_options_event.remove_support_aria_label"]
+    ).toBe("Retirar tu apoyo a este evento");
+    expect(
+      spanish["i18n.components.menu_search_result_options_organization.remove_support_aria_label"]
+    ).toBe("Retirar tu apoyo a esta organización");
+  });
+
   it("all locale files contain string key-value pairs", () => {
     const locales = [
       LOCALE_CODE.ENGLISH,
