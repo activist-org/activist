@@ -7,11 +7,8 @@ Note: This test is in this directory to assure that the DB resets don't affect o
 
 from unittest.mock import patch
 
-import pytest
 from django.core.management import call_command
 from django.db import OperationalError
-
-pytestmark = pytest.mark.django_db
 
 
 class TestWaitForDBManagementCommand:
