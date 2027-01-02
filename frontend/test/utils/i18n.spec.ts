@@ -37,6 +37,26 @@ describe("utils/i18n", () => {
     }
   });
 
+  it("Indonesian includes translations for home and support actions", () => {
+    expect(getLocaleText(LOCALE_CODE.INDONESIAN)).toMatchObject({
+      "i18n.components.menu.search_result.options._global.unsupport":
+        "Batalkan dukungan",
+      "i18n.components.menu_search_result_options_event.remove_support_aria_label":
+        "Hapus dukungan Anda untuk acara ini",
+      "i18n.components.menu_search_result_options_organization.remove_support_aria_label":
+        "Hapus dukungan Anda untuk organisasi ini",
+      "i18n.pages._global.about.sign_in_to_support":
+        "Masuk untuk mendukung organisasi dan acara",
+      "i18n.pages.home.index.load_more": "Muat lebih banyak",
+      "i18n.pages.home.index.load_more_events_aria_label":
+        "Muat lebih banyak acara",
+      "i18n.pages.home.index.load_more_organizations_aria_label":
+        "Muat lebih banyak organisasi",
+      "i18n.pages.home.index.supported_events_and_organizations":
+        "Acara dan organisasi yang didukung",
+    });
+  });
+
   it("LOCALE_CODE and locales have the same length", () => {
     expect(Object.values(LOCALE_CODE).length).toEqual(locales.length);
   });
