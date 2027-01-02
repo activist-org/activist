@@ -96,28 +96,15 @@ To test the GitHub Actions workflow locally before pushing to GitHub:
 
 This uses the [Act](https://github.com/nektos/act) tool to simulate GitHub Actions on your local machine. It will execute the same workflow that would run in CI/CD, allowing you to verify your configuration changes work correctly.
 
-### Running with ZAP Desktop UI
+### Running a scan with locally installed ZAP (macOS)
 
-If you prefer a graphical interface for exploring the scan results or want more interactive control:
+The `run_with_zap_desktop.sh` helper requires OWASP ZAP to be installed in `/Applications` on macOS. It starts the installed ZAP process in daemon mode and drives a scan through the local API; it does **not** launch an interactive UI or run ZAP in Docker. The helper scans `https://www.activist.org/en/` and saves reports in `zap-reports/` under the directory where you run the command.
 
 ```bash
-# Start ZAP with the desktop UI.
 ./.zap/run_with_zap_desktop.sh
 ```
 
-This launches the ZAP Desktop application in a Docker container, with:
-
-- Pre-configured proxy settings
-- The target application loaded
-- Access to the full ZAP interface for manual testing
-- Persistence of ZAP session data
-
-You can use the desktop UI to:
-
-- Explore discovered endpoints
-- Examine specific alerts in detail
-- Run targeted scans on specific functionality
-- Use manual testing tools like the intercepting proxy
+For interactive exploration, launch the ZAP application manually and use its UI; this helper is for an automated API-driven scan.
 
 ### GitHub Actions Integration
 
