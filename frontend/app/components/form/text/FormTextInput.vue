@@ -42,7 +42,6 @@
         @pointerdown="handlePointerDown"
         class="form-text-input box-content h-5 w-full bg-transparent py-3 pl-3 pr-[0.625rem] text-primary-text placeholder-distinct-text outline-none disabled:cursor-not-allowed"
         :placeholder="shrinkLabel ? '' : label"
-        role="textbox"
         :type="type"
         :value="modelValue"
         v-bind="$attrs"

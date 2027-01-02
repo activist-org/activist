@@ -118,6 +118,14 @@ describe("FormTextInput component", () => {
   // MARK: Basic Rendering
 
   const defaultProps = { id: "test-input", label: "Test Label" };
+  it("preserves the native searchbox role for search inputs", async () => {
+    await render(FormTextInput, {
+      props: { id: "search-input", label: "Search", type: "search" },
+    });
+
+    expect(screen.getByRole("searchbox")).toBeTruthy();
+  });
+
   it("renders input and label correctly", async () => {
     await render(TestWrapper, { props: defaultProps });
 
