@@ -147,7 +147,7 @@ def test_content_filescan_integration_malware_eicar_upload_rejected_by_filescan(
             and attempt < max_attempts - 1
         ):
             time.sleep(0.5)
-            break
+            continue
 
     assert response is not None
     assert response.status_code == status.HTTP_400_BAD_REQUEST
