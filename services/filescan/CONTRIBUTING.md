@@ -17,7 +17,7 @@ The steps below are for **local development** only. In production the service is
 
 When running as part of the wider project (e.g. via docker-compose), ensure the project’s `.env` file includes:
 
-- **`FILESCAN_PORT`**: Port the filescan service listens on inside the container that docker-compose maps to the host. Default is `9101`. Used by the main [docker-compose.yml](../../docker-compose.yml) for the `filescan` service port mapping and `healthcheck`. The backend reaches the service via `FILESCAN_BASE_URL` or `FILESCAN_URL` (see the [HTTP client documentation](./README.md#http-client)); in the integration override these are set to `http://filescan:9101` (and `.../scan`), matching the default port.
+- **`FILESCAN_PORT`**: Port the filescan service listens on inside the container that docker-compose maps to the host. Default is `9101`. Used by the main [docker-compose.yml](../../docker-compose.yml) for the `filescan` service port mapping and `healthcheck`. The backend client defaults to `http://filescan:9101/scan` (see the [HTTP client documentation](./README.md#http-client) for URL overrides), matching the default service port.
 
 From `services/filescan` run the following:
 
