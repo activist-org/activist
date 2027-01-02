@@ -171,7 +171,7 @@ Build backend and filescan (run after changing their code or dependencies). For 
 
 ```bash
 docker compose --env-file .env.dev \
-  -f docker-compose.yml -f docker-compose.filescan_integration.yml \
+  -f docker-compose.yml \
   build --no-cache backend filescan
 ```
 
@@ -183,7 +183,7 @@ Start the db, backend, and filescan in the background (initial start, or after a
 
 ```bash
 docker compose --env-file .env.dev \
-  -f docker-compose.yml -f docker-compose.filescan_integration.yml \
+  -f docker-compose.yml \
   up -d db backend filescan
 ```
 
@@ -197,9 +197,9 @@ Run inside the **running** backend container. These tests do not call the real f
 
 ```bash
 docker compose --env-file .env.dev \
-  -f docker-compose.yml -f docker-compose.filescan_integration.yml \
+  -f docker-compose.yml \
   exec backend \
-  uv run pytest -W ignore content/tests/image/test_image_serializer.py content/tests/image/test_image_upload.py
+  uv run pytest -W ignore content/tests/image/test_content_image_serializer.py content/tests/image/test_content_image_upload.py
 ```
 
 <sub><a href="#top">Back to top.</a></sub>
@@ -210,9 +210,9 @@ Run inside the **running** backend container. These tests make real HTTP calls t
 
 ```bash
 docker compose --env-file .env.dev \
-  -f docker-compose.yml -f docker-compose.filescan_integration.yml \
+  -f docker-compose.yml \
   exec backend \
-  uv run pytest -W ignore content/tests/filescan/test_image_filescan_integration.py -v
+  uv run pytest -W ignore content/tests/filescan/test_content_filescan_integration.py -v
 ```
 
 **Note:** Both test commands use `-W ignore` so that deprecation and other warnings (e.g. from factory_boy, pagination) do not clutter the output. Remove `-W ignore` if you need to see warnings.
