@@ -68,6 +68,19 @@ describe("utils/i18n", () => {
     }
   });
 
+  it("French includes translations for support actions", () => {
+    const french = getLocaleText(LOCALE_CODE.FRENCH);
+    expect(french["i18n.components.menu.search_result.options._global.unsupport"]).toBe(
+      "Ne plus soutenir"
+    );
+    expect(
+      french["i18n.components.menu_search_result_options_event.remove_support_aria_label"]
+    ).toBe("Retirer votre soutien à cet événement");
+    expect(
+      french["i18n.components.menu_search_result_options_organization.remove_support_aria_label"]
+    ).toBe("Retirer votre soutien à cette organisation");
+  });
+
   it("different locales have different translations", () => {
     const en = getLocaleText(LOCALE_CODE.ENGLISH);
     const fr = getLocaleText(LOCALE_CODE.FRENCH);
