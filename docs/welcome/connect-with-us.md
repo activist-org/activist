@@ -11,7 +11,7 @@ Feature requests should also be sent via our open-source codebase [on GitHub](ht
 
 For other inquiries simply email us at [team@activist.org](mailto:team@activist.org).&#x20;
 
-In all communication, we ask that you respect our [community code of conduct](../../.github/CODE\_OF\_CONDUCT.md).
+In all communication, we ask that you respect our [community code of conduct](../organization/community/code-of-conduct.md).
 
 ## Connect
 
