@@ -47,6 +47,8 @@
 <script setup lang="ts">
 import type { LocationQueryRaw } from "vue-router";
 
+import { normalizeEventViewType } from "../../../shared/utils/routeUtils";
+
 const { t } = useI18n();
 const route = useRoute();
 
@@ -55,7 +57,7 @@ const MAP_VIEW = ViewType.MAP;
 const CALENDAR_VIEW = ViewType.CALENDAR;
 
 const viewType = ref<ViewTypeValueType>(
-  (route.query.view as ViewTypeValueType) || ViewType.LIST
+  normalizeEventViewType(route.query.view)
 );
 const router = useRouter();
 const loadingFetchMore = ref(false);
@@ -180,12 +182,6 @@ const showEvents = computed(() => {
 });
 
 watchEffect(() => {
-  const q = route.query.view;
-  if (
-    typeof q === "string" &&
-    Object.values(ViewType).includes(q as ViewTypeValueType)
-  ) {
-    viewType.value = q as ViewTypeValueType;
-  }
+  viewType.value = normalizeEventViewType(route.query.view);
 });
 </script>

@@ -1,9 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { LocationQueryValue } from "vue-router";
 
+import { ViewType } from "#shared/constants/viewType";
 import locales from "#shared/utils/locales";
 
 const localCodes = locales.map((l) => l.code);
+
+const supportedEventViewTypes = [
+  ViewType.LIST,
+  ViewType.MAP,
+  ViewType.CALENDAR,
+] as const;
+
+export function normalizeEventViewType(view: unknown): ViewTypeValueType {
+  if (
+    typeof view === "string" &&
+    supportedEventViewTypes.includes(
+      view as (typeof supportedEventViewTypes)[number]
+    )
+  ) {
+    return view as ViewTypeValueType;
+  }
+  return ViewType.LIST;
+}
 
 /**
  * Normalize a given path by removing leading and trailing slashes.

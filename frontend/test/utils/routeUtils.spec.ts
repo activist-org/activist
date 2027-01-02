@@ -134,6 +134,19 @@ describe("utils/routeUtils", () => {
   // MARK: Route Query to Filter Form Data
   // @see https://github.com/activist-org/activist/issues/1738
 
+  describe("normalizeEventViewType", () => {
+    it("uses supported event views and falls back for unsupported query values", async () => {
+      const mod = await import("../../shared/utils/routeUtils");
+
+      expect(mod.normalizeEventViewType("map")).toBe("map");
+      expect(mod.normalizeEventViewType("calendar")).toBe("calendar");
+      expect(mod.normalizeEventViewType("list")).toBe("list");
+      expect(mod.normalizeEventViewType("grid")).toBe("list");
+      expect(mod.normalizeEventViewType(["map"])).toBe("list");
+      expect(mod.normalizeEventViewType(undefined)).toBe("list");
+    });
+  });
+
   describe("routeQueryToEventsFilterFormData", () => {
     it("syncs query params to form data", async () => {
       const mod = await import("../../shared/utils/routeUtils");
