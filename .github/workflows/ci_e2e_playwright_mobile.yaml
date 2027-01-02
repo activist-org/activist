@@ -35,6 +35,7 @@ jobs:
   frontend-e2e-mobile:
     name: E2E Mobile Chrome
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Cleanup Old Checkout
