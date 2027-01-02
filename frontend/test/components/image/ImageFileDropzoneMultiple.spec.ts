@@ -132,6 +132,27 @@ describe("MultipleImageDropzone", () => {
     expect((filesDroppedEmits![0][0] as FileUploadMix[]).length).toBe(2);
   });
 
+  it("hides the dropzone when the current files exceed the upload limit", async () => {
+    const wrapper = mount(MultipleImageDropzone, {
+      props: {
+        modelValue: [
+          createFileUploadMix("a.png", "blob:a"),
+          createFileUploadMix("b.jpg", "blob:b"),
+          createFileUploadMix("c.png", "blob:c"),
+        ],
+        uploadLimit: 2,
+      },
+      global: {
+        stubs: {
+          draggable: true,
+          Icon: true,
+        },
+      },
+    });
+
+    expect(wrapper.findComponent(FileDropZone).exists()).toBe(false);
+  });
+
   it("shows multiple limit warning when limit is reached", async () => {
     const fileMixes = [
       createFileUploadMix("a.png", "blob:a"),
